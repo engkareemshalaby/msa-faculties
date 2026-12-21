@@ -22,6 +22,11 @@ return [
         'background' => '#F5F7FA',
     ],
 
+    'branding' => [
+        'logo_compact' => 'images/branding/msa-logo.png',
+        'logo_wide' => 'images/branding/msa-logo-wide.png',
+    ],
+
     'media' => [
         'disk' => 'public',
         'max_upload_kb' => 15360,

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="{{ $currentFaculty?->faviconUrl() ?? asset(config('cms.branding.logo_compact')) }}">
     <title>@yield('title', __('cms.nav.dashboard')) — {{ __('cms.app.name') }}</title>
 
     @if($isRtl ?? false)
@@ -215,8 +216,9 @@
     </main>
 
     <footer class="app-footer small text-muted d-flex flex-wrap justify-content-between align-items-center py-2 px-3">
-        <div>
-            <strong>{{ __('cms.app.university') }}</strong> — {{ __('cms.app.subtitle') }}
+        <div class="d-flex align-items-center gap-2">
+            <img src="{{ asset(config('cms.branding.logo_compact')) }}" alt="{{ __('cms.app.university') }}" class="msa-footer-crest">
+            <span><strong>{{ __('cms.app.university') }}</strong> — {{ __('cms.app.subtitle') }}</span>
         </div>
         <div>
             {{ __('cms.app.demo_notice') }}

@@ -1,12 +1,13 @@
 @php($user = auth()->user())
 <aside class="app-sidebar msa-sidebar shadow" data-bs-theme="dark">
     <div class="sidebar-brand">
-        <a href="{{ route('admin.dashboard') }}" class="brand-link text-decoration-none d-flex align-items-center gap-2">
-            <span class="msa-brand-crest">MSA</span>
-            <span class="brand-text fw-semibold text-white">
-                <span class="d-block lh-1" style="font-size:0.92rem;">{{ __('cms.app.university') }}</span>
-                <span class="d-block text-white-50 mt-1" style="font-size:0.68rem;">Faculties CMS</span>
-            </span>
+        <a href="{{ route('admin.dashboard') }}" class="brand-link text-decoration-none" title="{{ __('cms.app.name') }}">
+            <img src="{{ asset(config('cms.branding.logo_wide')) }}"
+                 alt="{{ __('cms.app.university') }}"
+                 class="msa-brand-logo-wide">
+            <img src="{{ asset(config('cms.branding.logo_compact')) }}"
+                 alt="{{ __('cms.app.university') }}"
+                 class="msa-brand-logo-compact">
         </a>
     </div>
 
