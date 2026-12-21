@@ -58,7 +58,36 @@ class MediaController extends Controller
             'mediaItems' => $media,
             'folders' => $folders,
             'maxUploadKb' => $this->mediaService->maxUploadKb(),
+            'viewMode' => $request->query('view') === 'list' ? 'list' : 'grid',
         ]);
+    }
+
+    public function bulk(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['integer'],
+            'action' => ['required', 'in:delete'],
+        ]);
+
+        $items = Media::query()->accessibleForCurrentTenant()->whereIn('id', $validated['ids'])->get();
+        $deleted = 0;
+
+        foreach ($items as $item) {
+            try {
+                $this->assertCanModifyMedia($item);
+                if ($item->referenceCount() === 0) {
+                    $item->delete();
+                    $deleted++;
+                }
+            } catch (\Throwable) {
+                continue;
+            }
+        }
+
+        $this->logger->log('media_bulk_delete', null, 'Bulk deleted '.$deleted.' media asset(s)');
+
+        return back()->with('success', __('cms.messages.bulk_completed', ['count' => $deleted]));
     }
 
     public function store(Request $request): RedirectResponse

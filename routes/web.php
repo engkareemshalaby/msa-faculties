@@ -131,6 +131,7 @@ Route::prefix('admin')
         Route::get('/media', [MediaController::class, 'index'])->middleware('permission:media.view')->name('media.index');
         Route::get('/media/picker', [MediaController::class, 'picker'])->middleware('permission:media.view')->name('media.picker');
         Route::post('/media', [MediaController::class, 'store'])->middleware('permission:media.create')->name('media.store');
+        Route::post('/media/bulk', [MediaController::class, 'bulk'])->middleware('permission:media.delete')->name('media.bulk');
         Route::put('/media/{medium}', [MediaController::class, 'update'])->middleware('permission:media.edit')->name('media.update');
         Route::delete('/media/{medium}', [MediaController::class, 'destroy'])->middleware('permission:media.delete')->name('media.destroy');
         Route::post('/media/folders', [MediaController::class, 'storeFolder'])->middleware('permission:media.create')->name('media.folders.store');
@@ -158,6 +159,7 @@ Route::prefix('admin')
         Route::put('/menus/{menu}', [MenuController::class, 'update'])->middleware('permission:menus.edit')->name('menus.update');
         Route::delete('/menus/{menu}', [MenuController::class, 'destroy'])->middleware('permission:menus.delete')->name('menus.destroy');
         Route::post('/menus/{menu}/items', [MenuController::class, 'storeItem'])->middleware('permission:menus.edit')->name('menus.items.store');
+        Route::put('/menus/{menu}/items/{item}', [MenuController::class, 'updateItem'])->middleware('permission:menus.edit')->name('menus.items.update');
         Route::post('/menus/{menu}/items/reorder', [MenuController::class, 'reorderItems'])->middleware('permission:menus.edit')->name('menus.items.reorder');
         Route::delete('/menus/{menu}/items/{item}', [MenuController::class, 'destroyItem'])->middleware('permission:menus.edit')->name('menus.items.destroy');
 

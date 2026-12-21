@@ -132,6 +132,44 @@ class MenuController extends Controller
         return back()->with('success', __('cms.messages.created', ['item' => __('cms.nav.menus')]));
     }
 
+    public function updateItem(Request $request, Menu $menu, MenuItem $item): RedirectResponse
+    {
+        $this->assertBelongsToAccessibleTenant($menu);
+        if ($item->menu_id !== $menu->id) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'parent_id' => ['nullable', 'integer', 'exists:menu_items,id'],
+            'label_en' => ['required', 'string', 'max:150'],
+            'label_ar' => ['required', 'string', 'max:150'],
+            'type' => ['required', 'in:internal_page,internal_module,custom_url'],
+            'page_id' => ['nullable', 'integer', 'exists:pages,id'],
+            'url_en' => ['nullable', 'string', 'max:255'],
+            'url_ar' => ['nullable', 'string', 'max:255'],
+            'target' => ['required', 'in:_self,_blank'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $parentId = isset($validated['parent_id']) && (int) $validated['parent_id'] !== $item->id
+            ? (int) $validated['parent_id']
+            : null;
+
+        $item->update([
+            'parent_id' => $parentId,
+            'label_en' => $validated['label_en'],
+            'label_ar' => $validated['label_ar'],
+            'type' => $validated['type'],
+            'page_id' => $validated['page_id'] ?? null,
+            'url_en' => $validated['url_en'] ?? null,
+            'url_ar' => $validated['url_ar'] ?? null,
+            'target' => $validated['target'],
+            'is_active' => $request->boolean('is_active', true),
+        ]);
+
+        return back()->with('success', __('cms.messages.updated', ['item' => __('cms.nav.menus')]));
+    }
+
     public function reorderItems(Request $request, Menu $menu): JsonResponse
     {
         $this->assertBelongsToAccessibleTenant($menu);
