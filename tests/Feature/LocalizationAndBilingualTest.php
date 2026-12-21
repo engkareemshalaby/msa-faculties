@@ -33,6 +33,11 @@ class LocalizationAndBilingualTest extends TestCase
             ->assertSee('dir="rtl"', false)
             ->assertSee('جامعة MSA');
 
+        // Verify redesigned core modules render cleanly in Arabic RTL
+        foreach (['/admin/pages', '/admin/news', '/admin/events', '/admin/menus', '/admin/media?view=list', '/admin/roles', '/admin/settings'] as $uri) {
+            $this->actingAs($user)->get($uri)->assertOk()->assertSee('dir="rtl"', false);
+        }
+
         $this->actingAs($user)
             ->get('/locale/en')
             ->assertRedirect();

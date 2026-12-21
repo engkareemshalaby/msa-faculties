@@ -8,20 +8,14 @@
     <title>{{ $faculty->translated('name') }} — {{ __('cms.status.maintenance') }}</title>
     @vite([app()->getLocale() === 'ar' ? 'resources/css/admin-rtl.css' : 'resources/css/admin-ltr.css'])
 </head>
-<body>
-<div class="msa-auth-wrapper">
-    <div class="msa-auth-card p-5 text-center">
-        <div class="mb-3">
-            <img src="{{ $faculty->logoUrl() ?? asset(config('cms.branding.logo_compact')) }}"
-                 alt="{{ $faculty->translated('name') }}"
-                 style="height:72px;width:auto;object-fit:contain;">
-        </div>
+<body class="d-flex align-items-center justify-content-center min-vh-100 p-4">
+    <div class="msa-auth-box text-center" style="max-width:480px;">
+        <img src="{{ $faculty->logoUrl() ?? asset(config('cms.branding.logo_compact')) }}" alt="{{ $faculty->translated('name') }}" class="mb-3" style="height:72px;width:auto;object-fit:contain;">
         <h1 class="h4 fw-bold mb-2">{{ $faculty->translated('name') }}</h1>
-        <span class="badge badge-status-pending_review mb-3">{{ __('cms.status.maintenance') }}</span>
+        <div class="mb-3"><x-ui.status-badge status="maintenance" /></div>
         <p class="text-muted small mb-0">
             {{ $faculty->translated('maintenance_message') ?: 'This faculty portal is currently undergoing scheduled maintenance. Please check back shortly.' }}
         </p>
     </div>
-</div>
 </body>
 </html>

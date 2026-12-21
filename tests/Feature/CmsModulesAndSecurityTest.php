@@ -97,6 +97,22 @@ class CmsModulesAndSecurityTest extends TestCase
             ])->assertRedirect();
 
         $this->assertSame(1, $menu->items()->count());
+
+        // Test inline menu item update in visual navigation builder
+        $menuItem = $menu->items()->firstOrFail();
+        $this->actingAs($this->superAdmin)
+            ->withSession(['cms_active_faculty_id' => $this->faculty->id])
+            ->put('/admin/menus/'.$menu->id.'/items/'.$menuItem->id, [
+                'label_en' => 'Admissions & Aid',
+                'label_ar' => 'القبول والمنح',
+                'type' => 'custom_url',
+                'url_en' => '/admissions-aid',
+                'url_ar' => '/ar/admissions-aid',
+                'target' => '_self',
+                'is_active' => 1,
+            ])->assertRedirect();
+
+        $this->assertSame('Admissions & Aid', $menuItem->fresh()->label_en);
     }
 
     public function test_media_library_uploads_image_generates_variants_and_blocks_unsafe_files(): void
