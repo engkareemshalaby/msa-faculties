@@ -3,78 +3,69 @@
 @section('title', __('cms.nav.activity_logs'))
 @section('page_title', __('cms.nav.activity_logs'))
 @section('page_subtitle', __('cms.modules.activity_logs_subtitle'))
-@section('breadcrumbs') / {{ __('cms.nav.activity_logs') }} @endsection
+@section('breadcrumbs') <span>/</span> <span>{{ __('cms.nav.activity_logs') }}</span> @endsection
 
 @section('page_actions')
     @if(auth()->user()->hasPermission('activity_logs.export'))
-        <a href="{{ route('admin.activity-logs.export', request()->query()) }}" class="btn btn-sm btn-outline-primary">
-            <i class="fa-solid fa-file-csv me-1"></i>{{ __('cms.actions.export_csv') }}
-        </a>
+        <x-ui.button variant="secondary" size="sm" :href="route('admin.activity-logs.export', request()->query())" icon="download">{{ __('cms.actions.export_csv') }}</x-ui.button>
     @endif
 @endsection
 
 @section('content')
-<div class="card mb-3">
-    <div class="card-body py-2">
-        <form method="GET" class="row g-2 align-items-center">
-            <div class="col-md-3"><input type="search" name="search" value="{{ request('search') }}" class="form-control form-control-sm" placeholder="{{ __('cms.actions.search') }}..."></div>
-            <div class="col-md-3">
-                <select name="action_type" class="form-select form-select-sm">
-                    <option value="">All Actions</option>
-                    @foreach($actions as $act)
-                        <option value="{{ $act }}" @selected(request('action_type') === $act)>{{ $act }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-2"><input type="date" name="from" value="{{ request('from') }}" class="form-control form-control-sm"></div>
-            <div class="col-md-2"><input type="date" name="to" value="{{ request('to') }}" class="form-control form-control-sm"></div>
-            <div class="col-md-2 d-flex gap-1">
-                <button type="submit" class="btn btn-sm btn-primary w-100">{{ __('cms.actions.filter') }}</button>
-                <a href="{{ route('admin.activity-logs.index') }}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-rotate-left"></i></a>
-            </div>
-        </form>
-    </div>
-</div>
+<x-ui.filter-bar :action="route('admin.activity-logs.index')">
+    <input type="search" name="search" value="{{ request('search') }}" class="form-control form-control-sm" style="max-width:240px;" placeholder="{{ __('cms.actions.search') }}...">
+    <select name="action_type" class="form-select form-select-sm" style="width:auto;">
+        <option value="">{{ __('cms.ui.all_actions') }}</option>
+        @foreach($actions as $act)
+            <option value="{{ $act }}" @selected(request('action_type') === $act)>{{ $act }}</option>
+        @endforeach
+    </select>
+    <input type="date" name="from" value="{{ request('from') }}" class="form-control form-control-sm" style="width:auto;">
+    <input type="date" name="to" value="{{ request('to') }}" class="form-control form-control-sm" style="width:auto;">
+    <x-slot:end>
+        <x-ui.button type="submit" variant="secondary" size="sm">{{ __('cms.actions.filter') }}</x-ui.button>
+        @if(request()->hasAny(['search', 'action_type', 'from', 'to']))
+            <x-ui.button variant="ghost" size="sm" :href="route('admin.activity-logs.index')">{{ __('cms.actions.reset') }}</x-ui.button>
+        @endif
+    </x-slot:end>
+</x-ui.filter-bar>
 
-<div class="card">
-    <div class="table-responsive">
-        <table class="table msa-table table-hover small">
-            <thead>
-                <tr>
-                    <th>Timestamp</th>
-                    <th>Actor</th>
-                    <th>{{ __('cms.fields.faculty') }}</th>
-                    <th>Action</th>
-                    <th>Subject</th>
-                    <th>Details</th>
-                    <th>IP</th>
+@if($logs->isEmpty())
+    <div class="card"><x-ui.empty-state icon="activity" /></div>
+@else
+    <x-ui.table :paginator="$logs">
+        <thead>
+            <tr>
+                <th>{{ __('cms.ui.timestamp') }}</th>
+                <th>{{ __('cms.ui.actor') }}</th>
+                <th>{{ __('cms.fields.faculty') }}</th>
+                <th>{{ __('cms.ui.action') }}</th>
+                <th>{{ __('cms.ui.subject') }}</th>
+                <th>{{ __('cms.ui.details') }}</th>
+                <th>{{ __('cms.ui.ip_address') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($logs as $log)
+                <tr class="small">
+                    <td class="text-nowrap text-muted font-monospace">{{ $log->created_at?->format('Y-m-d H:i') }}</td>
+                    <td>
+                        <div class="fw-semibold">{{ $log->user?->name ?? 'System' }}</div>
+                        <div class="text-muted" style="font-size:0.72rem;">{{ $log->user?->email }}</div>
+                    </td>
+                    <td><span class="msa-faculty-chip">{{ $log->faculty?->code ?? __('cms.ui.global') }}</span></td>
+                    <td><x-ui.status-badge status="approved" :label="$log->action" /></td>
+                    <td class="font-monospace text-muted">{{ $log->shortSubjectType() }}@if($log->subject_id)#{{ $log->subject_id }}@endif</td>
+                    <td>
+                        <div>{{ $log->description }}</div>
+                        @if($log->new_values)
+                            <code class="d-block text-muted text-truncate" style="max-width:260px;">{{ json_encode($log->new_values) }}</code>
+                        @endif
+                    </td>
+                    <td class="font-monospace text-muted">{{ $log->ip_address }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                @forelse($logs as $log)
-                    <tr>
-                        <td class="text-nowrap text-muted">{{ $log->created_at?->format('Y-m-d H:i:s') }}</td>
-                        <td>
-                            <div class="fw-semibold">{{ $log->user?->name ?? 'System' }}</div>
-                            <div class="text-muted" style="font-size:0.72rem;">{{ $log->user?->email }}</div>
-                        </td>
-                        <td><span class="badge text-bg-light border">{{ $log->faculty?->code ?? 'Global' }}</span></td>
-                        <td><span class="badge badge-status-approved">{{ $log->action }}</span></td>
-                        <td class="font-monospace">{{ $log->shortSubjectType() }}@if($log->subject_id)#{{ $log->subject_id }}@endif</td>
-                        <td>
-                            <div>{{ $log->description }}</div>
-                            @if($log->new_values)
-                                <code class="d-block text-muted text-truncate" style="max-width:280px;">{{ json_encode($log->new_values) }}</code>
-                            @endif
-                        </td>
-                        <td class="font-monospace text-muted">{{ $log->ip_address }}</td>
-                    </tr>
-                @empty
-                    <tr><td colspan="7" class="text-center py-5 text-muted">{{ __('cms.empty.title') }}</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-    @if($logs->hasPages())<div class="card-footer">{{ $logs->links() }}</div>@endif
-</div>
+            @endforeach
+        </tbody>
+    </x-ui.table>
+@endif
 @endsection

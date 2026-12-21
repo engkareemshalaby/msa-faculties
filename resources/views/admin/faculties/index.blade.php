@@ -3,105 +3,95 @@
 @section('title', __('cms.nav.faculties'))
 @section('page_title', __('cms.nav.faculties'))
 @section('page_subtitle', __('cms.modules.faculties_subtitle'))
-@section('breadcrumbs') / {{ __('cms.nav.faculties') }} @endsection
+@section('breadcrumbs') <span>/</span> <span>{{ __('cms.nav.faculties') }}</span> @endsection
 
 @section('page_actions')
     @if(auth()->user()->hasPermission('faculties.create'))
-        <a href="{{ route('admin.faculties.create') }}" class="btn btn-sm btn-primary">
-            <i class="fa-solid fa-plus me-1"></i>{{ __('cms.actions.add_new') }}
-        </a>
+        <x-ui.button variant="primary" size="sm" :href="route('admin.faculties.create')" icon="plus">{{ __('cms.actions.add_new') }}</x-ui.button>
     @endif
 @endsection
 
 @section('content')
-<div class="card mb-3">
-    <div class="card-body py-2">
-        <form method="GET" class="row g-2 align-items-center">
-            <div class="col-md-5">
-                <input type="search" name="search" value="{{ request('search') }}" class="form-control form-control-sm" placeholder="{{ __('cms.actions.search') }}...">
-            </div>
-            <div class="col-md-3">
-                <select name="status" class="form-select form-select-sm">
-                    <option value="">{{ __('cms.fields.status') }}: All</option>
-                    <option value="active" @selected(request('status') === 'active')>{{ __('cms.status.active') }}</option>
-                    <option value="inactive" @selected(request('status') === 'inactive')>{{ __('cms.status.inactive') }}</option>
-                </select>
-            </div>
-            <div class="col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-sm btn-primary">{{ __('cms.actions.filter') }}</button>
-                <a href="{{ route('admin.faculties.index') }}" class="btn btn-sm btn-outline-secondary">{{ __('cms.actions.reset') }}</a>
-            </div>
-        </form>
-    </div>
-</div>
+<x-ui.filter-bar :action="route('admin.faculties.index')">
+    <input type="search" name="search" value="{{ request('search') }}" class="form-control form-control-sm" style="max-width:260px;" placeholder="{{ __('cms.actions.search') }}...">
+    <select name="status" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
+        <option value="">{{ __('cms.ui.all_statuses') }}</option>
+        <option value="active" @selected(request('status') === 'active')>{{ __('cms.status.active') }}</option>
+        <option value="inactive" @selected(request('status') === 'inactive')>{{ __('cms.status.inactive') }}</option>
+    </select>
+    <x-slot:end>
+        <x-ui.button type="submit" variant="secondary" size="sm">{{ __('cms.actions.filter') }}</x-ui.button>
+        @if(request()->hasAny(['search', 'status']))
+            <x-ui.button variant="ghost" size="sm" :href="route('admin.faculties.index')">{{ __('cms.actions.reset') }}</x-ui.button>
+        @endif
+    </x-slot:end>
+</x-ui.filter-bar>
 
-<div class="card">
-    <div class="table-responsive">
-        <table class="table msa-table table-hover">
-            <thead>
+@if($faculties->isEmpty())
+    <div class="card"><x-ui.empty-state icon="faculties" /></div>
+@else
+    <x-ui.table :paginator="$faculties">
+        <thead>
+            <tr>
+                <th>{{ __('cms.fields.faculty') }}</th>
+                <th>{{ __('cms.fields.domain') }}</th>
+                <th>{{ __('cms.nav.pages') }} / {{ __('cms.nav.news') }} / {{ __('cms.nav.programs') }}</th>
+                <th>{{ __('cms.fields.status') }}</th>
+                <th class="text-end">{{ __('cms.fields.actions') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($faculties as $faculty)
                 <tr>
-                    <th>{{ __('cms.fields.code') }}</th>
-                    <th>{{ __('cms.fields.faculty') }}</th>
-                    <th>{{ __('cms.fields.domain') }}</th>
-                    <th class="text-center">{{ __('cms.nav.pages') }} / {{ __('cms.nav.news') }} / {{ __('cms.nav.programs') }}</th>
-                    <th>{{ __('cms.fields.status') }}</th>
-                    <th class="text-end">{{ __('cms.fields.actions') }}</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($faculties as $faculty)
-                    <tr>
-                        <td>
-                            <span class="badge fw-bold text-white px-2 py-1" style="background:{{ $faculty->primary_color }};border-bottom:2px solid {{ $faculty->secondary_color }};">
-                                {{ $faculty->code }}
-                            </span>
-                        </td>
-                        <td>
-                            <div class="fw-semibold">{{ $faculty->name_en }}</div>
-                            <div class="text-muted small" dir="rtl">{{ $faculty->name_ar }}</div>
-                        </td>
-                        <td>
-                            <div class="small font-monospace">{{ $faculty->primaryDomain?->domain ?? '—' }}</div>
-                            <div class="small text-muted">
-                                Dev: <a href="{{ $faculty->localDevUrl() }}" target="_blank" class="text-decoration-none">/faculty/{{ $faculty->slug }}</a>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="msa-faculty-chip" style="border-inline-start:3px solid {{ $faculty->secondary_color }};">{{ $faculty->code }}</span>
+                            <div>
+                                <a href="{{ route('admin.faculties.edit', $faculty) }}" class="fw-semibold text-body d-block">{{ $faculty->name_en }}</a>
+                                <div class="text-muted small" dir="rtl">{{ $faculty->name_ar }}</div>
                             </div>
-                        </td>
-                        <td class="text-center small">
-                            <span class="badge text-bg-light border">{{ $faculty->pages_count }}</span>
-                            <span class="badge text-bg-light border">{{ $faculty->news_count }}</span>
-                            <span class="badge text-bg-light border">{{ $faculty->academic_programs_count }}</span>
-                        </td>
-                        <td>
-                            <span class="badge {{ $faculty->is_active ? 'badge-status-active' : 'badge-status-inactive' }}">
-                                {{ $faculty->is_active ? __('cms.status.active') : __('cms.status.inactive') }}
-                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="small font-monospace">{{ $faculty->primaryDomain?->domain ?? '—' }}</div>
+                        <a href="{{ $faculty->localDevUrl() }}" target="_blank" class="small text-muted font-monospace">/faculty/{{ $faculty->slug }}</a>
+                    </td>
+                    <td class="small text-muted">
+                        <span class="msa-faculty-chip">{{ $faculty->pages_count }}</span>
+                        <span class="msa-faculty-chip">{{ $faculty->news_count }}</span>
+                        <span class="msa-faculty-chip">{{ $faculty->academic_programs_count }}</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            <x-ui.status-badge :status="$faculty->is_active ? 'active' : 'inactive'" />
                             @if($faculty->maintenance_mode)
-                                <span class="badge badge-status-pending_review ms-1">{{ __('cms.status.maintenance') }}</span>
+                                <x-ui.status-badge status="maintenance" />
                             @endif
-                        </td>
-                        <td class="text-end text-nowrap">
-                            @if(auth()->user()->hasPermission('faculties.edit'))
-                                <a href="{{ route('admin.faculties.edit', $faculty) }}" class="btn btn-sm btn-outline-primary">
-                                    <i class="fa-solid fa-pen"></i>
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        @if(auth()->user()->hasPermission('faculties.edit'))
+                            <x-ui.action-menu>
+                                <a href="{{ route('admin.faculties.edit', $faculty) }}" class="dropdown-item">
+                                    <x-ui.icon name="edit" class="msa-icon msa-icon-sm" />{{ __('cms.actions.edit') }}
                                 </a>
-                                <form method="POST" action="{{ route('admin.faculties.toggle', $faculty) }}" class="d-inline">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="btn btn-sm btn-outline-secondary" title="{{ $faculty->is_active ? __('cms.actions.deactivate') : __('cms.actions.activate') }}">
-                                        <i class="fa-solid {{ $faculty->is_active ? 'fa-pause' : 'fa-play' }}"></i>
+                                <a href="{{ $faculty->localDevUrl() }}" target="_blank" class="dropdown-item">
+                                    <x-ui.icon name="eye" class="msa-icon msa-icon-sm" />{{ __('cms.actions.preview') }}
+                                </a>
+                                <hr class="dropdown-divider my-1">
+                                <form method="POST" action="{{ route('admin.faculties.toggle', $faculty) }}">
+                                    @csrf @method('PATCH')
+                                    <button type="submit" class="dropdown-item">
+                                        <x-ui.icon name="check" class="msa-icon msa-icon-sm" />
+                                        {{ $faculty->is_active ? __('cms.actions.deactivate') : __('cms.actions.activate') }}
                                     </button>
                                 </form>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="6" class="text-center py-5 text-muted">{{ __('cms.empty.title') }}</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-    @if($faculties->hasPages())
-        <div class="card-footer">{{ $faculties->links() }}</div>
-    @endif
-</div>
+                            </x-ui.action-menu>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </x-ui.table>
+@endif
 @endsection
