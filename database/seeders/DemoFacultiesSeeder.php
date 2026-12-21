@@ -551,5 +551,7 @@ class DemoFacultiesSeeder extends Seeder
                 ]
             );
         }
+
+        $this->call(EngineeringShowcaseSeeder::class);
     }
 }

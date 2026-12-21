@@ -9,6 +9,7 @@ use App\Models\News;
 use App\Models\Page;
 use App\Models\Role;
 use App\Models\User;
+use Database\Seeders\DemoFacultiesSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -117,5 +118,23 @@ class TenantIsolationAndDomainsTest extends TestCase
             ->assertOk()
             ->assertSee('/faculty/engineering/about')
             ->assertDontSee('secret-draft');
+    }
+
+    public function test_engineering_showcase_template_renders_bilingual_content(): void
+    {
+        $this->seed(DemoFacultiesSeeder::class);
+
+        $this->get('/faculty/engineering')
+            ->assertOk()
+            ->assertSee('Architectural Systems Engineering')
+            ->assertSee('Mechatronics Systems Engineering')
+            ->assertSee('University of Greenwich');
+
+        $this->withSession(['locale' => 'ar'])
+            ->get('/faculty/engineering')
+            ->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('كلية الهندسة')
+            ->assertSee('هندسة النظم المعمارية');
     }
 }

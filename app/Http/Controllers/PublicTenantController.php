@@ -2,9 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcademicProgram;
+use App\Models\Accreditation;
+use App\Models\AnalyticsSetting;
+use App\Models\Department;
 use App\Models\Event;
+use App\Models\Facility;
+use App\Models\Faculty;
+use App\Models\Faq;
+use App\Models\Menu;
 use App\Models\News;
 use App\Models\Page;
+use App\Models\Research;
 use App\Models\SeoSetting;
 use App\Services\TenantContext;
 use Illuminate\Http\Response;
@@ -21,7 +30,100 @@ class PublicTenantController extends Controller
             abort(404);
         }
 
-        return view('public.faculty-placeholder', ['faculty' => $faculty]);
+        return $this->renderFacultyHome($faculty);
+    }
+
+    public function renderFacultyHome(Faculty $faculty): View
+    {
+        $departments = Department::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->withCount('academicPrograms')
+            ->orderBy('sort_order')
+            ->get();
+
+        $programs = AcademicProgram::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with('department')
+            ->orderBy('sort_order')
+            ->get();
+
+        $facilities = Facility::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with('department')
+            ->orderBy('sort_order')
+            ->limit(6)
+            ->get();
+
+        $accreditations = Accreditation::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('sort_order')
+            ->get();
+
+        $news = News::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with(['category', 'featuredImage'])
+            ->orderByDesc('is_featured')
+            ->orderByDesc('published_at')
+            ->limit(4)
+            ->get();
+
+        $events = Event::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('starts_at')
+            ->limit(4)
+            ->get();
+
+        $research = Research::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with('department')
+            ->orderByDesc('publication_year')
+            ->limit(4)
+            ->get();
+
+        $faqs = Faq::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('sort_order')
+            ->limit(6)
+            ->get();
+
+        $primaryMenu = Menu::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('is_active', true)
+            ->with(['rootItems.children'])
+            ->first();
+
+        $seo = SeoSetting::query()->where('faculty_id', $faculty->id)->first();
+        $consentRequired = AnalyticsSetting::query()
+            ->where(fn ($q) => $q->where('faculty_id', $faculty->id)->orWhereNull('faculty_id'))
+            ->where('is_enabled', true)
+            ->where('consent_required', true)
+            ->exists();
+
+        $template = $faculty->homepage_layout['template'] ?? ($faculty->slug === 'engineering' ? 'engineering_architectural' : 'academic_flagship');
+
+        return view('public.templates.engineering', [
+            'faculty' => $faculty,
+            'template' => $template,
+            'departments' => $departments,
+            'programs' => $programs,
+            'facilities' => $facilities,
+            'accreditations' => $accreditations,
+            'news' => $news,
+            'events' => $events,
+            'research' => $research,
+            'faqs' => $faqs,
+            'primaryMenu' => $primaryMenu,
+            'seo' => $seo,
+            'consentRequired' => $consentRequired,
+        ]);
     }
 
     public function robots(): Response

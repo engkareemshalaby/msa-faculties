@@ -27,6 +27,21 @@ return [
         'logo_wide' => 'images/branding/msa-logo-wide.png',
     ],
 
+    'public_templates' => [
+        'engineering_architectural' => [
+            'name_en' => 'Engineering Architectural (Precision Blueprint)',
+            'name_ar' => 'القالب الهندسي المعماري',
+        ],
+        'academic_flagship' => [
+            'name_en' => 'Academic Flagship (Classic Institutional)',
+            'name_ar' => 'القالب الأكاديمي الكلاسيكي',
+        ],
+        'stem_innovation' => [
+            'name_en' => 'STEM & Innovation (Modern Tech)',
+            'name_ar' => 'قالب العلوم والابتكار الحديث',
+        ],
+    ],
+
     'media' => [
         'disk' => 'public',
         'max_upload_kb' => 15360,

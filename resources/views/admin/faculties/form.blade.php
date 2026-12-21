@@ -116,6 +116,17 @@
                                 <input type="file" name="favicon" class="form-control form-control-sm" accept="image/png,image/webp,.ico">
                             </x-ui.form-field>
                         </div>
+                        <div class="col-12">
+                            <x-ui.form-field :label="__('cms.ui.template')">
+                                <select name="homepage_layout[template]" class="form-select">
+                                    @foreach(config('cms.public_templates', []) as $tplKey => $tplMeta)
+                                        <option value="{{ $tplKey }}" @selected(old('homepage_layout.template', $faculty->homepage_layout['template'] ?? 'academic_flagship') === $tplKey)>
+                                            {{ app()->getLocale() === 'ar' ? $tplMeta['name_ar'] : $tplMeta['name_en'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </x-ui.form-field>
+                        </div>
                         <div class="col-md-6">
                             <x-ui.form-field :label="__('cms.fields.email')">
                                 <input type="email" name="email" value="{{ old('email', $faculty->email) }}" class="form-control">

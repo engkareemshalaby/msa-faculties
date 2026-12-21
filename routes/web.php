@@ -45,7 +45,7 @@ Route::get('/', function (Request $request, TenantContext $tenantContext) {
             return response()->view('public.maintenance', ['faculty' => $faculty], 503);
         }
 
-        return view('public.faculty-placeholder', ['faculty' => $faculty]);
+        return app(PublicTenantController::class)->renderFacultyHome($faculty);
     }
 
     return auth()->check()
