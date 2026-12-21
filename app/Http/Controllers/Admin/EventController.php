@@ -27,11 +27,14 @@ class EventController extends Controller
     public function index(Request $request): View
     {
         $viewMode = $request->query('view') === 'calendar' ? 'calendar' : 'list';
-        $query = Event::query()->forCurrentTenant()->with(['faculty', 'author']);
+        $query = Event::query()->forCurrentTenant()->with(['faculty', 'author', 'featuredImage']);
 
         if ($request->filled('search')) {
             $like = '%'.trim((string) $request->query('search')).'%';
             $query->where(fn ($q) => $q->where('title_en', 'like', $like)->orWhere('title_ar', 'like', $like));
+        }
+        if ($request->filled('faculty_id') && Auth::user()?->canAccessFaculty((int) $request->query('faculty_id'))) {
+            $query->where('faculty_id', (int) $request->query('faculty_id'));
         }
         if ($request->filled('status')) {
             $query->where('status', $request->query('status'));
@@ -39,7 +42,11 @@ class EventController extends Controller
 
         $events = $viewMode === 'calendar'
             ? $query->orderBy('starts_at')->get()
-            : $query->orderByDesc('starts_at')->paginate(15)->withQueryString();
+            : match ($request->query('sort')) {
+                'oldest' => $query->orderBy('starts_at')->paginate(15)->withQueryString(),
+                'title_asc' => $query->orderBy('title_en')->paginate(15)->withQueryString(),
+                default => $query->orderByDesc('starts_at')->paginate(15)->withQueryString(),
+            };
 
         return view('admin.events.index', [
             'events' => $events,

@@ -35,6 +35,9 @@ class NewsController extends Controller
             $like = '%'.trim((string) $request->query('search')).'%';
             $query->where(fn ($q) => $q->where('title_en', 'like', $like)->orWhere('title_ar', 'like', $like));
         }
+        if ($request->filled('faculty_id') && Auth::user()?->canAccessFaculty((int) $request->query('faculty_id'))) {
+            $query->where('faculty_id', (int) $request->query('faculty_id'));
+        }
         if ($request->filled('status')) {
             $query->where('status', $request->query('status'));
         }
@@ -42,7 +45,14 @@ class NewsController extends Controller
             $query->onlyTrashed();
         }
 
-        $news = $query->latest()->paginate(15)->withQueryString();
+        match ($request->query('sort')) {
+            'oldest' => $query->oldest(),
+            'title_asc' => $query->orderBy('title_en'),
+            'title_desc' => $query->orderByDesc('title_en'),
+            default => $query->latest(),
+        };
+
+        $news = $query->paginate(15)->withQueryString();
 
         return view('admin.news.index', ['newsItems' => $news]);
     }
