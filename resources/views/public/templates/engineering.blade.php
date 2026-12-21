@@ -160,7 +160,7 @@
             </button>
         </div>
 
-        <div class="row g-5 py-5">
+        <div class="row g-4 g-lg-5 py-5">
             <div class="col-lg-4">
                 <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'أقسام الموقع' : 'Navigation' }}</div>
                 <div class="d-flex flex-column gap-2 mt-3">
@@ -207,7 +207,7 @@
 {{-- 1. HERO: Architectural Blueprint + 3D Interactive Vector Stage --}}
 <section class="pub-hero pub-blueprint">
     <div class="container">
-        <div class="row g-5 align-items-center">
+        <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
                 <div class="pub-hero-eyebrow">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
@@ -381,7 +381,7 @@
 {{-- 4. SCROLL STORYTELLING: 5-YEAR ENGINEERING JOURNEY --}}
 <section id="journey" class="pub-section border-top border-bottom" style="background-color: var(--pub-surface-soft);">
     <div class="container">
-        <div class="row g-5 align-items-start">
+        <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-5 sticky-lg-top" style="top: 100px;" data-reveal>
                 <div class="pub-section-eyebrow">{{ $isAr ? 'قصة التميز الهندسي' : 'Curriculum Storytelling' }}</div>
                 <h2 class="pub-section-title">{{ $isAr ? 'من السنة الإعدادية إلى مهندس معتمد دوليًا' : 'From Freshman Blueprint to Dual-Degree Engineer' }}</h2>
@@ -475,7 +475,7 @@
 {{-- 7. NEWSROOM BENTO + UPCOMING EVENTS --}}
 <section id="news" class="pub-section">
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
             <div class="col-lg-7" data-reveal>
                 <div class="pub-section-eyebrow">{{ $isAr ? 'أخبار الكلية' : 'Faculty Newsroom' }}</div>
                 <h2 class="pub-section-title mb-4">{{ $isAr ? 'أحدث الإنجازات والإعلانات' : 'Latest News & Breakthroughs' }}</h2>
@@ -538,7 +538,7 @@
 {{-- 8. INTERACTIVE FAQ + ADMISSIONS CTA --}}
 <section id="faqs" class="pub-section bg-white border-top">
     <div class="container">
-        <div class="row g-5 align-items-start">
+        <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-7" data-reveal>
                 <div class="pub-section-eyebrow">{{ $isAr ? 'إجابات سريعة' : 'Prospective Students' }}</div>
                 <h2 class="pub-section-title mb-4">{{ $isAr ? 'الأسئلة الشائعة حول كلية الهندسة' : 'Frequently Asked Questions' }}</h2>

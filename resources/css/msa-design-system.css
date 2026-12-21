@@ -92,6 +92,12 @@ html[dir="rtl"] {
 }
 
 /* Base Typography */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 body {
     font-family: var(--bs-font-sans-serif);
     font-size: 0.875rem;
@@ -100,7 +106,6 @@ body {
     color: var(--msa-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
 }
 
 a {

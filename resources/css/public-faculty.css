@@ -25,12 +25,27 @@ html[dir="rtl"] {
     --bs-font-sans-serif: 'Tajawal', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 body {
     font-family: var(--bs-font-sans-serif);
     background-color: var(--pub-bg);
     color: var(--pub-text);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+}
+
+.pub-utility,
+.pub-header,
+.pub-hero,
+.pub-stats-band,
+.pub-section,
+.pub-footer {
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 a {
@@ -95,7 +110,23 @@ a {
 .pub-brand img {
     height: 40px;
     width: auto;
+    max-width: 100%;
     object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+    .pub-brand img {
+        height: 32px;
+        max-width: 185px;
+    }
+
+    .pub-hero {
+        padding: 2.75rem 0 3.25rem;
+    }
+
+    .pub-hero-3d-canvas {
+        padding: 1.1rem;
+    }
 }
 
 .pub-brand-divider {
