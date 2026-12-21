@@ -299,7 +299,7 @@ function initRichEditors() {
             license_key: 'gpl',
             skin: false,
             content_css: false,
-            content_style: `${contentUiCss}\n${contentCss}\nbody { font-family: ${dir === 'rtl' ? "'Alexandria', sans-serif" : "'Inter', sans-serif"}; font-size: 14px; line-height: 1.7; padding: 12px; ${isDark ? 'background:#111A2B;color:#F1F5F9;' : 'color:#172033;'} }`,
+            content_style: `${contentUiCss}\n${contentCss}\nbody { font-family: ${dir === 'rtl' ? "'Tajawal', sans-serif" : "'Inter', sans-serif"}; font-size: 14px; line-height: 1.7; padding: 12px; ${isDark ? 'background:#111A2B;color:#F1F5F9;' : 'color:#172033;'} }`,
             directionality: dir,
             height: Number(textarea.getAttribute('data-height')) || 360,
             menubar: false,

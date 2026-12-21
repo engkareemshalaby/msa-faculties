@@ -55,11 +55,11 @@
     --bs-border-color: var(--msa-border);
     --bs-link-color: #1F3048;
     --bs-link-hover-color: #0B172A;
-    --bs-font-sans-serif: 'Inter', 'Alexandria', system-ui, -apple-system, sans-serif;
+    --bs-font-sans-serif: 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
 }
 
 html[dir="rtl"] {
-    --bs-font-sans-serif: 'Alexandria', 'Inter', system-ui, -apple-system, sans-serif;
+    --bs-font-sans-serif: 'Tajawal', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 [data-bs-theme="dark"] {

@@ -13,7 +13,7 @@ A production-ready, centralized multi-tenant Content Management System built for
   - Server-side permission enforcement (`permission:*` middleware & `Gate::before`), protected system roles, and privilege escalation prevention.
 - **Full Arabic & English Bilingual Support (RTL/LTR)**:
   - Persistent user + session + cookie language switching (`/locale/en`, `/locale/ar`).
-  - Dedicated Vite builds for LTR (`admin-ltr.css`) and RTL (`admin-rtl.css`) using locally bundled **Inter** (English) and **Alexandria** (Arabic) fonts — zero external CDN calls.
+  - Dedicated Vite builds for LTR (`admin-ltr.css`) and RTL (`admin-rtl.css`) using locally bundled **Inter** (English) and **Tajawal** (Arabic) fonts — zero external CDN calls.
   - Bilingual database columns (`*_en` / `*_ar`) for titles, descriptions, rich content, SEO metadata, slugs, menus, and media alt/caption fields.
 - **MSA Navy & Gold Academic Identity**:
   - Primary Navy `#0B1F3A`, Accent Gold `#C8A45D`, Light Canvas `#F5F7FA`, full Light/Dark mode persistence, reduced-motion support, collapsible sidebar, animated KPI counters, Chart.js visualizations, and local TinyMCE 6 rich-text editor integrated with the Media Library.
