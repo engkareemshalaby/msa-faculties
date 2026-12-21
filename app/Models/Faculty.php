@@ -198,12 +198,24 @@ class Faculty extends Model
 
     public function logoUrl(): ?string
     {
-        return $this->logo_path ? Storage::disk('public')->url($this->logo_path) : null;
+        if (! $this->logo_path) {
+            return null;
+        }
+
+        return str_starts_with($this->logo_path, 'images/')
+            ? asset($this->logo_path)
+            : Storage::disk('public')->url($this->logo_path);
     }
 
     public function faviconUrl(): ?string
     {
-        return $this->favicon_path ? Storage::disk('public')->url($this->favicon_path) : null;
+        if (! $this->favicon_path) {
+            return null;
+        }
+
+        return str_starts_with($this->favicon_path, 'images/')
+            ? asset($this->favicon_path)
+            : Storage::disk('public')->url($this->favicon_path);
     }
 
     public function localDevUrl(): string

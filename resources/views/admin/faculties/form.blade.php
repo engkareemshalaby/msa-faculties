@@ -219,14 +219,23 @@
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-body small">
-                <div class="fw-semibold mb-1">{{ __('cms.ui.local_dev_url') }}</div>
-                <a href="{{ $faculty->localDevUrl() }}" target="_blank" class="font-monospace d-block text-break mb-3">{{ $faculty->localDevUrl() }}</a>
-                <div class="fw-semibold mb-1">{{ __('cms.ui.seo_endpoints') }}</div>
-                <div class="font-monospace d-flex flex-column gap-1">
-                    <a href="{{ url('/faculty/'.$faculty->slug.'/sitemap.xml') }}" target="_blank">/faculty/{{ $faculty->slug }}/sitemap.xml</a>
-                    <a href="{{ url('/faculty/'.$faculty->slug.'/robots.txt') }}" target="_blank">/faculty/{{ $faculty->slug }}/robots.txt</a>
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                @if($faculty->logoUrl())
+                    <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="mb-3" style="width:96px;height:96px;object-fit:contain;">
+                @endif
+                <div class="d-flex justify-content-center gap-2 mb-3">
+                    <span class="msa-faculty-chip"><span class="rounded-circle d-inline-block" style="width:10px;height:10px;background:{{ $faculty->primary_color }};"></span>{{ $faculty->primary_color }}</span>
+                    <span class="msa-faculty-chip"><span class="rounded-circle d-inline-block" style="width:10px;height:10px;background:{{ $faculty->secondary_color }};"></span>{{ $faculty->secondary_color }}</span>
+                </div>
+                <div class="small text-start">
+                    <div class="fw-semibold mb-1">{{ __('cms.ui.local_dev_url') }}</div>
+                    <a href="{{ $faculty->localDevUrl() }}" target="_blank" class="font-monospace d-block text-break mb-3">{{ $faculty->localDevUrl() }}</a>
+                    <div class="fw-semibold mb-1">{{ __('cms.ui.seo_endpoints') }}</div>
+                    <div class="font-monospace d-flex flex-column gap-1">
+                        <a href="{{ url('/faculty/'.$faculty->slug.'/sitemap.xml') }}" target="_blank">/faculty/{{ $faculty->slug }}/sitemap.xml</a>
+                        <a href="{{ url('/faculty/'.$faculty->slug.'/robots.txt') }}" target="_blank">/faculty/{{ $faculty->slug }}/robots.txt</a>
+                    </div>
                 </div>
             </div>
         </div>

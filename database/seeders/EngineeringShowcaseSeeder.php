@@ -35,10 +35,13 @@ class EngineeringShowcaseSeeder extends Seeder
             'short_name_ar' => 'الهندسة',
             'description_en' => 'Shaping tomorrow’s infrastructure, intelligent machines, and sustainable cities through six 5-year B.Sc. programs dual-validated with the University of Greenwich, UK.',
             'description_ar' => 'نصنع مهندسي المستقبل في البنية التحتية والأنظمة الذكية والعمارة المستدامة عبر ستة برامج بكالوريوس لمدة 5 سنوات بشهادة مزدوجة معتمدة من جامعة جرينتش البريطانية.',
+            'logo_path' => 'images/branding/faculties/engineering.png',
+            'favicon_path' => 'images/branding/faculties/engineering.png',
             'primary_color' => '#062B4B',
-            'secondary_color' => '#C88A36',
+            'secondary_color' => '#DCA127',
             'homepage_layout' => [
                 'template' => 'engineering_architectural',
+                'svg_theme' => 'engineering',
                 'uk_partner_en' => 'Validated by the University of Greenwich, UK',
                 'uk_partner_ar' => 'بشهادة مزدوجة معتمدة من جامعة جرينتش — المملكة المتحدة',
                 'stats' => [

@@ -137,4 +137,32 @@ class TenantIsolationAndDomainsTest extends TestCase
             ->assertSee('كلية الهندسة')
             ->assertSee('هندسة النظم المعمارية');
     }
+
+    public function test_all_eleven_official_msa_faculties_render_with_official_logos_and_colors(): void
+    {
+        $this->seed(DemoFacultiesSeeder::class);
+
+        $expected = [
+            'dentistry' => ['#095683', 'images/branding/faculties/dentistry.png'],
+            'physical-therapy' => ['#718637', 'images/branding/faculties/physical-therapy.png'],
+            'pharmacy' => ['#0F8F46', 'images/branding/faculties/pharmacy.png'],
+            'biotechnology' => ['#45499F', 'images/branding/faculties/biotechnology.png'],
+            'nutrition' => ['#BC9D85', 'images/branding/faculties/nutrition.png'],
+            'engineering' => ['#DCA127', 'images/branding/faculties/engineering.png'],
+            'cs' => ['#6FCCDD', 'images/branding/faculties/cs.png'],
+            'arts-design' => ['#AB4C9D', 'images/branding/faculties/arts-design.png'],
+            'management' => ['#08799B', 'images/branding/faculties/management.png'],
+            'mass-communication' => ['#F15A25', 'images/branding/faculties/mass-communication.png'],
+            'languages' => ['#AB1F24', 'images/branding/faculties/languages.png'],
+        ];
+
+        $this->assertSame(11, Faculty::query()->whereIn('slug', array_keys($expected))->count());
+
+        foreach ($expected as $slug => [$hex, $logo]) {
+            $this->get('/faculty/'.$slug)
+                ->assertOk()
+                ->assertSee($hex, false)
+                ->assertSee($logo, false);
+        }
+    }
 }

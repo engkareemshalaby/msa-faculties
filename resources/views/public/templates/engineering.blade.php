@@ -11,6 +11,11 @@
     $ukPartner = $isAr
         ? ($layout['uk_partner_ar'] ?? 'بشهادة مزدوجة معتمدة من جامعة جرينتش — المملكة المتحدة')
         : ($layout['uk_partner_en'] ?? 'Dual-Validated with the University of Greenwich, UK');
+    $isEngineering = $faculty->slug === 'engineering';
+    $svgTheme = $layout['svg_theme'] ?? ($isEngineering ? 'engineering' : 'creative');
+    $facultyAccent = $faculty->secondary_color ?: '#C88A36';
+    $programCount = max($programs->count(), 1);
+    $durationYears = (int) ($programs->first()?->duration_years ?: 4);
 
     $majorIcons = [
         'ASE' => '<path d="M3 21h18"/><path d="M6 21V9l6-5 6 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 4V2"/>',
@@ -21,7 +26,7 @@
         'MSE' => '<path d="M12 2v4"/><path d="m6.8 15-3.5 2"/><path d="m20.7 17-3.5-2"/><circle cx="12" cy="12" r="4"/><path d="M12 16v6"/><path d="M8 22h8"/>',
     ];
 
-    $journeySteps = [
+    $journeySteps = $isEngineering ? [
         [
             'yr' => '01',
             'title_en' => 'Unified Engineering Foundation',
@@ -57,6 +62,35 @@
             'desc_en' => 'Defend your graduation prototype before University of Greenwich external examiners and graduate with two accredited degrees.',
             'desc_ar' => 'مناقشة مشروع التخرج أمام ممتحنين خارجيين من جامعة جرينتش والتخرج بشهادتين معتمدتين (مصرية وبريطانية).',
         ],
+    ] : [
+        [
+            'yr' => '01',
+            'title_en' => 'Core Disciplinary Foundations',
+            'title_ar' => 'التأسيس الأكاديمي والعلمي',
+            'desc_en' => 'Master essential theoretical frameworks, modern digital tools, and critical academic methodologies in '.$faculty->name_en.'.',
+            'desc_ar' => 'بناء أساس علمي ومعرفي راسخ في مبادئ التخصص والأدوات الرقمية الحديثة داخل '.$faculty->name_ar.'.',
+        ],
+        [
+            'yr' => '02',
+            'title_en' => 'Specialized Track & Applied Labs',
+            'title_ar' => 'التخصص الدقيق والتطبيق العملي',
+            'desc_en' => 'Deepen domain expertise through studio practice, specialized laboratories, clinical/field simulations, and team projects.',
+            'desc_ar' => 'التعمق في المسار الأكاديمي عبر المعامل المتخصصة والمحاكاة التطبيقية والمشروعات الجماعية.',
+        ],
+        [
+            'yr' => '03',
+            'title_en' => 'Field Training & Industry Integration',
+            'title_ar' => 'التدريب الميداني والبحث التطبيقي',
+            'desc_en' => 'Connect academic mastery with structured internships, clinical/corporate placements, and faculty-mentored research.',
+            'desc_ar' => 'ربط الدراسة بسوق العمل عبر التدريب الميداني المعتمد والمشاركة في المسابقات والأبحاث العلمية.',
+        ],
+        [
+            'yr' => '04',
+            'title_en' => 'Honours Graduation Project & Global Readiness',
+            'title_ar' => 'مشروع التخرج والجاهزية الدولية',
+            'desc_en' => 'Present an externally benchmarked graduation portfolio or thesis aligned with international academic quality standards.',
+            'desc_ar' => 'مناقشة مشروع التخرج وفق المعايير الدولية للانطلاق نحو المسار المهني أو الدراسات العليا.',
+        ],
     ];
 @endphp
 <!DOCTYPE html>
@@ -78,20 +112,22 @@
     <style>
         :root {
             --pub-navy: {{ $faculty->primary_color ?: '#062B4B' }};
-            --pub-gold: {{ $faculty->secondary_color ?: '#C88A36' }};
+            --pub-gold: #C88A36;
+            --pub-accent: {{ $facultyAccent }};
         }
     </style>
 </head>
 <body>
-{{-- Top Reading Progress Ribbon --}}
+{{-- Top Reading Progress Ribbon & Faculty Identity Bar --}}
 <div id="pubScrollProgress" class="pub-scroll-progress" aria-hidden="true"></div>
+<div class="pub-accent-bar" aria-hidden="true"></div>
 
 {{-- Utility Top Strip --}}
 <div class="pub-utility py-2">
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-3">
             <span class="d-inline-flex align-items-center gap-2">
-                <span style="width:7px;height:7px;border-radius:99px;background:var(--pub-gold);"></span>
+                <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
                 <span>{{ $ukPartner }}</span>
             </span>
         </div>
@@ -111,11 +147,16 @@
 <header id="pubHeader" class="pub-header">
     <div class="container pub-header-inner">
         <a href="{{ $faculty->localDevUrl() }}" class="pub-brand">
-            <img src="{{ $faculty->logoUrl() ?? asset(config('cms.branding.logo_wide')) }}" alt="{{ __('cms.app.university') }}">
-            <span class="pub-brand-divider d-none d-sm-block"></span>
-            <div class="d-none d-sm-block">
+            <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="{{ __('cms.app.university') }}">
+            @if($faculty->logoUrl())
+                <span class="pub-brand-divider"></span>
+                <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal">
+            @else
+                <span class="pub-brand-divider d-none d-sm-block"></span>
+            @endif
+            <div class="d-none d-md-block">
                 <div class="pub-brand-faculty">{{ $faculty->translated('name') }}</div>
-                <div class="pub-brand-sub">{{ $isAr ? 'جامعة أكتوبر للعلوم الحديثة والآداب' : 'MSA University' }}</div>
+                <div class="pub-brand-sub">{{ $isAr ? 'جامعة أكتوبر للعلوم الحديثة والآداب' : 'MSA University' }} &middot; <span style="color: var(--pub-accent); font-weight: 700;">{{ $faculty->code }}</span></div>
             </div>
         </a>
 
@@ -152,8 +193,11 @@
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center pb-4 border-bottom border-secondary-subtle">
             <div class="d-flex align-items-center gap-3">
-                <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="MSA" style="height:40px;">
-                <span class="badge text-bg-dark border border-warning-subtle">{{ $faculty->translated('name') }}</span>
+                @if($faculty->logoUrl())
+                    <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal rounded-circle bg-white p-1">
+                @endif
+                <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="MSA" style="height:36px;">
+                <span class="badge text-bg-dark" style="border: 1px solid var(--pub-accent);">{{ $faculty->translated('name') }}</span>
             </div>
             <button type="button" class="pub-btn-ghost-dark" data-pub-menu-close>
                 {{ $isAr ? 'إغلاق' : 'Close' }} &times;
@@ -164,10 +208,10 @@
             <div class="col-lg-4">
                 <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'أقسام الموقع' : 'Navigation' }}</div>
                 <div class="d-flex flex-column gap-2 mt-3">
-                    <a href="#programs" class="pub-fs-link"><span>{{ $isAr ? 'البرامج الأكاديمية (6 تخصصات)' : 'Academic Programs (6 Majors)' }}</span><span>&rarr;</span></a>
-                    <a href="#journey" class="pub-fs-link"><span>{{ $isAr ? 'رحلة الطالب خلال 5 سنوات' : 'The 5-Year Engineering Journey' }}</span><span>&rarr;</span></a>
-                    <a href="#facilities" class="pub-fs-link"><span>{{ $isAr ? 'المعامل والاستوديوهات' : 'Laboratories & Studios' }}</span><span>&rarr;</span></a>
-                    <a href="#accreditation" class="pub-fs-link"><span>{{ $isAr ? 'الشهادة البريطانية والاعتماد' : 'UK Validation & Accreditation' }}</span><span>&rarr;</span></a>
+                    <a href="#programs" class="pub-fs-link"><span>{{ $isAr ? 'البرامج الأكاديمية ('.$programCount.')' : 'Academic Programs ('.$programCount.')' }}</span><span>&rarr;</span></a>
+                    <a href="#journey" class="pub-fs-link"><span>{{ $isAr ? 'المسار الأكاديمي ('.$durationYears.' سنوات)' : 'Academic Pathway ('.$durationYears.' Years)' }}</span><span>&rarr;</span></a>
+                    <a href="#facilities" class="pub-fs-link"><span>{{ $isAr ? 'المعامل والمرافق التعليمية' : 'Laboratories & Facilities' }}</span><span>&rarr;</span></a>
+                    <a href="#accreditation" class="pub-fs-link"><span>{{ $isAr ? 'الاعتماد الأكاديمي والشراكات' : 'Validation & Accreditation' }}</span><span>&rarr;</span></a>
                     <a href="#news" class="pub-fs-link"><span>{{ $isAr ? 'الأخبار والفعاليات' : 'Newsroom & Events' }}</span><span>&rarr;</span></a>
                     <a href="#research" class="pub-fs-link"><span>{{ $isAr ? 'الأبحاث المحكمة' : 'Applied Research' }}</span><span>&rarr;</span></a>
                     <a href="#faqs" class="pub-fs-link"><span>{{ $isAr ? 'الأسئلة الشائعة' : 'FAQs & Admissions' }}</span><span>&rarr;</span></a>
@@ -175,7 +219,7 @@
             </div>
 
             <div class="col-lg-5">
-                <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'التخصصات الهندسية الستة' : 'Six Specialized Majors' }}</div>
+                <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'البرامج والتخصصات' : 'Degree Programs' }}</div>
                 <div class="row g-2 mt-2">
                     @foreach($programs as $prog)
                         <div class="col-sm-6">
@@ -191,7 +235,7 @@
             <div class="col-lg-3">
                 <div class="pub-dark-card">
                     <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'القبول والتواصل' : 'Admissions Desk' }}</div>
-                    <h3 class="h5 fw-bold text-white mb-2">{{ $isAr ? 'ابدأ رحلتك الهندسية' : 'Start Your Engineering Degree' }}</h3>
+                    <h3 class="h5 fw-bold text-white mb-2">{{ $isAr ? 'ابدأ رحلتك في '.$faculty->translated('short_name') : 'Start Your Degree in '.$faculty->translated('short_name') }}</h3>
                     <p class="small text-white-50 mb-4">{{ $ukPartner }}</p>
                     <div class="small text-white-50 mb-3">
                         @if($faculty->email)<div>{{ $faculty->email }}</div>@endif
@@ -209,16 +253,28 @@
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="pub-hero-eyebrow">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
-                    <span>{{ $ukPartner }}</span>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    @if($faculty->logoUrl())
+                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
+                    @endif
+                    <div class="pub-hero-eyebrow mb-0">
+                        <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);flex-shrink:0;"></span>
+                        <span>{{ $ukPartner }}</span>
+                    </div>
                 </div>
 
                 <h1 class="pub-hero-title">
-                    @if($isAr)
-                        نصمم <span style="color: var(--pub-gold-bright);">البنية التحتية</span> والأنظمة الذكية لمستقبل مستدام
+                    @if($isEngineering)
+                        @if($isAr)
+                            نصمم <span style="color: var(--pub-gold-bright);">البنية التحتية</span> والأنظمة الذكية لمستقبل مستدام
+                        @else
+                            Engineering <span style="color: var(--pub-gold-bright);">Precision</span>, Intelligent Systems &amp; Sustainable Cities
+                        @endif
                     @else
-                        Engineering <span style="color: var(--pub-gold-bright);">Precision</span>, Intelligent Systems &amp; Sustainable Cities
+                        {{ $faculty->translated('name') }}
+                        <span class="d-block mt-1" style="color: var(--pub-accent); font-size: 0.62em; font-weight: 700;">
+                            {{ $isAr ? 'التميز الأكاديمي والابتكار بجامعة MSA' : 'Academic Excellence & Innovation at MSA University' }}
+                        </span>
                     @endif
                 </h1>
 
@@ -226,75 +282,150 @@
 
                 <div class="d-flex flex-wrap gap-3">
                     <a href="#programs" class="pub-btn-gold">
-                        <span>{{ $isAr ? 'استكشف التخصصات الستة' : 'Explore 6 B.Sc. Majors' }}</span>
+                        @if($isEngineering)
+                            <span>{{ $isAr ? 'استكشف التخصصات الستة' : 'Explore 6 B.Sc. Majors' }}</span>
+                        @else
+                            <span>{{ $isAr ? 'استكشف البرامج الأكاديمية ('.$programCount.')' : 'Explore '.$programCount.' Degree Programs' }}</span>
+                        @endif
                         <span>&rarr;</span>
                     </a>
                     <a href="#journey" class="pub-btn-ghost-dark">
-                        <span>{{ $isAr ? 'رحلة السنوات الخمس' : '5-Year Curriculum Story' }}</span>
+                        <span>{{ $isEngineering ? ($isAr ? 'رحلة السنوات الخمس' : '5-Year Curriculum Story') : ($isAr ? 'المسار الأكاديمي' : 'Academic Journey') }}</span>
                     </a>
                 </div>
             </div>
 
-            {{-- Bespoke 3D Tilt Engineering Blueprint SVG + Interactive Majors Index --}}
+            {{-- Bespoke 3D Tilt Discipline SVG + Interactive Majors Index --}}
             <div class="col-lg-6 pub-3d-stage" data-reveal data-reveal-delay="120">
                 <div class="pub-hero-3d-canvas" data-tilt-card data-tilt-max="5">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="pub-float-chip">
-                            <span style="width:6px;height:6px;border-radius:99px;background:#34D399;"></span>
-                            <span>{{ $faculty->code }} // BLUEPRINT 2026</span>
+                            <span style="width:7px;height:7px;border-radius:99px;background:var(--pub-accent);"></span>
+                            <span>{{ $faculty->code }} // MSA 2026</span>
                         </span>
-                        <span class="small font-monospace" style="color:#94A3B8;">30.0131° N, 30.9718° E</span>
+                        <span class="small font-monospace" style="color:#94A3B8;">{{ strtoupper($facultyAccent) }}</span>
                     </div>
 
-                    {{-- Bespoke Animated Engineering Isometric Vector Illustration --}}
+                    {{-- Bespoke Animated Discipline Vector Illustration --}}
                     <div class="pub-hero-svg-frame">
-                        <svg viewBox="0 0 560 215" class="w-100" style="height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MSA Engineering Architectural Blueprint">
-                            {{-- Precision Coordinate Axes --}}
-                            <line x1="20" y1="185" x2="540" y2="185" stroke="rgba(226,162,70,0.32)" stroke-dasharray="4 4"/>
-                            <line x1="280" y1="12" x2="280" y2="205" stroke="rgba(226,162,70,0.2)" stroke-dasharray="3 5"/>
+                        @if($svgTheme === 'computing')
+                            <svg viewBox="0 0 560 215" class="w-100" style="height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="{{ $faculty->translated('name') }} Neural Vector">
+                                <line x1="20" y1="185" x2="540" y2="185" stroke="{{ $facultyAccent }}" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+                                {{-- Neural Network Graph --}}
+                                <g stroke="{{ $facultyAccent }}" stroke-opacity="0.55" stroke-width="1.3">
+                                    <line x1="85" y1="62" x2="215" y2="48" class="svg-draw"/>
+                                    <line x1="85" y1="62" x2="215" y2="108" class="svg-draw"/>
+                                    <line x1="85" y1="145" x2="215" y2="108" class="svg-draw"/>
+                                    <line x1="85" y1="145" x2="215" y2="158" class="svg-draw"/>
+                                    <line x1="215" y1="48" x2="345" y2="76" class="svg-draw"/>
+                                    <line x1="215" y1="108" x2="345" y2="76" class="svg-draw"/>
+                                    <line x1="215" y1="108" x2="345" y2="138" class="svg-draw"/>
+                                    <line x1="215" y1="158" x2="345" y2="138" class="svg-draw"/>
+                                    <line x1="345" y1="76" x2="465" y2="108" class="svg-draw"/>
+                                    <line x1="345" y1="138" x2="465" y2="108" class="svg-draw"/>
+                                </g>
+                                <g class="svg-spin-slow">
+                                    <circle cx="465" cy="108" r="34" stroke="{{ $facultyAccent }}" stroke-width="1.6" stroke-dasharray="6 5"/>
+                                    <circle cx="465" cy="108" r="20" stroke="#E2A246" stroke-width="1.4"/>
+                                </g>
+                                <circle cx="85" cy="62" r="7" fill="{{ $facultyAccent }}" class="svg-pulse-node"/>
+                                <circle cx="85" cy="145" r="7" fill="#FFFFFF" class="svg-pulse-node"/>
+                                <circle cx="215" cy="48" r="6" fill="#E2A246"/>
+                                <circle cx="215" cy="108" r="9" fill="{{ $facultyAccent }}" class="svg-pulse-node"/>
+                                <circle cx="215" cy="158" r="6" fill="#FFFFFF"/>
+                                <circle cx="345" cy="76" r="8" fill="#E2A246" class="svg-pulse-node"/>
+                                <circle cx="345" cy="138" r="8" fill="{{ $facultyAccent }}"/>
+                                <circle cx="465" cy="108" r="9" fill="#E2A246"/>
+                                <text x="58" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">AI · ML</text>
+                                <text x="235" y="203" fill="{{ $facultyAccent }}" font-size="10" font-family="monospace">CLOUD · CYBER</text>
+                                <text x="415" y="203" fill="#E2A246" font-size="10" font-family="monospace">SYSTEMS</text>
+                            </svg>
+                        @elseif($svgTheme === 'biomedical')
+                            <svg viewBox="0 0 560 215" class="w-100" style="height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="{{ $faculty->translated('name') }} Biomedical Vector">
+                                <line x1="20" y1="185" x2="540" y2="185" stroke="{{ $facultyAccent }}" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+                                {{-- Double Helix Wave --}}
+                                <path d="M40 70 C 110 20, 170 155, 240 105 C 310 55, 370 155, 440 105 C 480 75, 505 80, 525 95" stroke="{{ $facultyAccent }}" stroke-width="2.4" class="svg-draw"/>
+                                <path d="M40 135 C 110 175, 170 40, 240 105 C 310 160, 370 40, 440 105 C 480 135, 505 130, 525 112" stroke="#E2A246" stroke-width="2" class="svg-draw"/>
+                                {{-- Molecular Hex Rings --}}
+                                <g class="svg-float">
+                                    <polygon points="120,76 142,89 142,115 120,128 98,115 98,89" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="1.4"/>
+                                    <polygon points="405,76 427,89 427,115 405,128 383,115 383,89" fill="rgba(226,162,70,0.12)" stroke="{{ $facultyAccent }}" stroke-width="1.6"/>
+                                </g>
+                                {{-- Clinical Pulse Telemetry --}}
+                                <path d="M185 105 H225 L238 68 L254 142 L268 88 L280 105 H335" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-draw"/>
+                                <circle cx="120" cy="102" r="5" fill="{{ $facultyAccent }}" class="svg-pulse-node"/>
+                                <circle cx="254" cy="105" r="5" fill="#E2A246" class="svg-pulse-node"/>
+                                <circle cx="405" cy="102" r="5" fill="#FFFFFF" class="svg-pulse-node"/>
+                                <text x="64" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">CLINICAL</text>
+                                <text x="232" y="203" fill="{{ $facultyAccent }}" font-size="10" font-family="monospace">BIOMEDICAL LAB</text>
+                                <text x="415" y="203" fill="#E2A246" font-size="10" font-family="monospace">RESEARCH</text>
+                            </svg>
+                        @elseif($svgTheme === 'creative' || $svgTheme === 'executive')
+                            <svg viewBox="0 0 560 215" class="w-100" style="height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="{{ $faculty->translated('name') }} Identity Vector">
+                                <line x1="20" y1="185" x2="540" y2="185" stroke="{{ $facultyAccent }}" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+                                {{-- Golden Ratio & Global Orbit --}}
+                                <g class="svg-spin-slow">
+                                    <circle cx="280" cy="102" r="54" stroke="{{ $facultyAccent }}" stroke-width="1.8" stroke-dasharray="8 6"/>
+                                    <ellipse cx="280" cy="102" rx="76" ry="26" stroke="#E2A246" stroke-width="1.4"/>
+                                </g>
+                                <g class="svg-float">
+                                    <rect x="64" y="54" width="96" height="96" rx="14" fill="rgba(255,255,255,0.05)" stroke="{{ $facultyAccent }}" stroke-width="1.6" class="svg-draw"/>
+                                    <circle cx="112" cy="102" r="24" stroke="#E2A246" stroke-width="1.4"/>
+                                    <polygon points="415,146 458,58 501,146" fill="rgba(226,162,70,0.12)" stroke="#FFFFFF" stroke-width="1.5" class="svg-draw"/>
+                                </g>
+                                <circle cx="280" cy="102" r="9" fill="{{ $facultyAccent }}" class="svg-pulse-node"/>
+                                <circle cx="112" cy="102" r="5" fill="#FFFFFF" class="svg-pulse-node"/>
+                                <circle cx="458" cy="58" r="5" fill="#E2A246" class="svg-pulse-node"/>
+                                <text x="68" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">STUDIO</text>
+                                <text x="235" y="203" fill="{{ $facultyAccent }}" font-size="10" font-family="monospace">GLOBAL IMPACT</text>
+                                <text x="418" y="203" fill="#E2A246" font-size="10" font-family="monospace">INNOVATION</text>
+                            </svg>
+                        @else
+                            <svg viewBox="0 0 560 215" class="w-100" style="height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MSA Engineering Architectural Blueprint">
+                                {{-- Precision Coordinate Axes --}}
+                                <line x1="20" y1="185" x2="540" y2="185" stroke="{{ $facultyAccent }}" stroke-opacity="0.38" stroke-dasharray="4 4"/>
+                                <line x1="280" y1="12" x2="280" y2="205" stroke="{{ $facultyAccent }}" stroke-opacity="0.22" stroke-dasharray="3 5"/>
 
-                            {{-- Left: Isometric Architectural Tower (ASE + CES) --}}
-                            <g class="svg-float">
-                                <polygon points="105,46 155,70 155,172 105,148" fill="rgba(200,138,54,0.14)" stroke="#E2A246" stroke-width="1.6" class="svg-draw"/>
-                                <polygon points="105,46 55,70 55,172 105,148" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="1.3" class="svg-draw"/>
-                                <polygon points="105,46 155,70 105,94 55,70" fill="rgba(226,162,70,0.22)" stroke="#E2A246" stroke-width="1.4"/>
-                                {{-- Structural Truss Lines --}}
-                                <line x1="55" y1="104" x2="105" y2="128" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-                                <line x1="155" y1="104" x2="105" y2="128" stroke="rgba(226,162,70,0.55)" stroke-width="1"/>
-                                <line x1="55" y1="138" x2="105" y2="162" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-                                <line x1="155" y1="138" x2="105" y2="162" stroke="rgba(226,162,70,0.55)" stroke-width="1"/>
-                            </g>
+                                {{-- Left: Isometric Architectural Tower (ASE + CES) --}}
+                                <g class="svg-float">
+                                    <polygon points="105,46 155,70 155,172 105,148" fill="rgba(220,161,39,0.16)" stroke="{{ $facultyAccent }}" stroke-width="1.6" class="svg-draw"/>
+                                    <polygon points="105,46 55,70 55,172 105,148" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="1.3" class="svg-draw"/>
+                                    <polygon points="105,46 155,70 105,94 55,70" fill="rgba(226,162,70,0.22)" stroke="{{ $facultyAccent }}" stroke-width="1.4"/>
+                                    <line x1="55" y1="104" x2="105" y2="128" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                                    <line x1="155" y1="104" x2="105" y2="128" stroke="{{ $facultyAccent }}" stroke-opacity="0.6" stroke-width="1"/>
+                                    <line x1="55" y1="138" x2="105" y2="162" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                                    <line x1="155" y1="138" x2="105" y2="162" stroke="{{ $facultyAccent }}" stroke-opacity="0.6" stroke-width="1"/>
+                                </g>
 
-                            {{-- Center: Precision Interlocking Mechatronics Gears (MSE + ISE) --}}
-                            <g class="svg-spin-slow">
-                                <circle cx="280" cy="108" r="42" stroke="#E2A246" stroke-width="1.8" stroke-dasharray="8 6"/>
-                                <circle cx="280" cy="108" r="28" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
-                                <circle cx="280" cy="108" r="9" fill="#C88A36"/>
-                                <line x1="280" y1="58" x2="280" y2="158" stroke="rgba(226,162,70,0.4)" stroke-width="1.2"/>
-                                <line x1="230" y1="108" x2="330" y2="108" stroke="rgba(226,162,70,0.4)" stroke-width="1.2"/>
-                            </g>
-                            <g class="svg-spin-reverse">
-                                <circle cx="342" cy="64" r="20" stroke="#E2A246" stroke-width="1.5" stroke-dasharray="5 4"/>
-                                <circle cx="342" cy="64" r="6" stroke="#FFFFFF" stroke-width="1.4"/>
-                            </g>
+                                {{-- Center: Precision Interlocking Mechatronics Gears (MSE + ISE) --}}
+                                <g class="svg-spin-slow">
+                                    <circle cx="280" cy="108" r="42" stroke="{{ $facultyAccent }}" stroke-width="1.8" stroke-dasharray="8 6"/>
+                                    <circle cx="280" cy="108" r="28" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+                                    <circle cx="280" cy="108" r="9" fill="{{ $facultyAccent }}"/>
+                                    <line x1="280" y1="58" x2="280" y2="158" stroke="{{ $facultyAccent }}" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <line x1="230" y1="108" x2="330" y2="108" stroke="{{ $facultyAccent }}" stroke-opacity="0.4" stroke-width="1.2"/>
+                                </g>
+                                <g class="svg-spin-reverse">
+                                    <circle cx="342" cy="64" r="20" stroke="#E2A246" stroke-width="1.5" stroke-dasharray="5 4"/>
+                                    <circle cx="342" cy="64" r="6" stroke="#FFFFFF" stroke-width="1.4"/>
+                                </g>
 
-                            {{-- Right: Microchip & 5G Signal Pathways (CSE + ECE) --}}
-                            <g>
-                                <rect x="415" y="72" width="66" height="66" rx="10" fill="rgba(200,138,54,0.14)" stroke="#E2A246" stroke-width="1.6" class="svg-draw"/>
-                                <rect x="431" y="88" width="34" height="34" rx="5" stroke="#FFFFFF" stroke-width="1.3"/>
-                                <path d="M358 108 H415 M481 95 H522 M481 118 H515 M448 72 V42 M448 138 V168" stroke="#E2A246" stroke-width="1.4" class="svg-draw"/>
-                                {{-- Glowing Telemetry Nodes --}}
-                                <circle cx="105" cy="46" r="4" fill="#E2A246" class="svg-pulse-node"/>
-                                <circle cx="448" cy="42" r="4" fill="#FFFFFF" class="svg-pulse-node"/>
-                                <circle cx="522" cy="95" r="4" fill="#E2A246" class="svg-pulse-node"/>
-                                <circle cx="155" cy="172" r="3.5" fill="#FFFFFF" class="svg-pulse-node"/>
-                            </g>
+                                {{-- Right: Microchip & 5G Signal Pathways (CSE + ECE) --}}
+                                <g>
+                                    <rect x="415" y="72" width="66" height="66" rx="10" fill="rgba(220,161,39,0.14)" stroke="{{ $facultyAccent }}" stroke-width="1.6" class="svg-draw"/>
+                                    <rect x="431" y="88" width="34" height="34" rx="5" stroke="#FFFFFF" stroke-width="1.3"/>
+                                    <path d="M358 108 H415 M481 95 H522 M481 118 H515 M448 72 V42 M448 138 V168" stroke="{{ $facultyAccent }}" stroke-width="1.4" class="svg-draw"/>
+                                    <circle cx="105" cy="46" r="4" fill="{{ $facultyAccent }}" class="svg-pulse-node"/>
+                                    <circle cx="448" cy="42" r="4" fill="#FFFFFF" class="svg-pulse-node"/>
+                                    <circle cx="522" cy="95" r="4" fill="{{ $facultyAccent }}" class="svg-pulse-node"/>
+                                    <circle cx="155" cy="172" r="3.5" fill="#FFFFFF" class="svg-pulse-node"/>
+                                </g>
 
-                            {{-- Discipline Labels --}}
-                            <text x="64" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">ASE · CES</text>
-                            <text x="248" y="203" fill="#E2A246" font-size="10" font-family="monospace">MSE · ISE</text>
-                            <text x="422" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">CSE · ECE</text>
-                        </svg>
+                                <text x="64" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">ASE · CES</text>
+                                <text x="248" y="203" fill="{{ $facultyAccent }}" font-size="10" font-family="monospace">MSE · ISE</text>
+                                <text x="422" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">CSE · ECE</text>
+                            </svg>
+                        @endif
                     </div>
 
                     {{-- Quick Jump Grid of All 6 Engineering Majors --}}
@@ -334,8 +465,16 @@
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" data-reveal>
             <div>
                 <div class="pub-section-eyebrow">{{ $isAr ? 'التخصصات الأكاديمية' : 'Academic Disciplines' }}</div>
-                <h2 class="pub-section-title">{{ $isAr ? 'ستة تخصصات هندسية معتمدة لمدة 5 سنوات' : 'Six 5-Year B.Sc. Engineering Majors' }}</h2>
-                <p class="pub-section-sub mb-0">{{ $isAr ? 'يبدأ جميع الطلاب بسنة إعدادية هندسية موحدة قبل اختيار التخصص الدقيق والحصول على الشهادة المزدوجة.' : 'Begin with a common engineering foundation year, then specialize across six accredited disciplines validated by the University of Greenwich.' }}</p>
+                <h2 class="pub-section-title">
+                    {{ $isEngineering
+                        ? ($isAr ? 'ستة تخصصات هندسية معتمدة لمدة 5 سنوات' : 'Six 5-Year B.Sc. Engineering Majors')
+                        : ($isAr ? 'البرامج والتخصصات في '.$faculty->translated('name') : 'Degree Programs in '.$faculty->translated('name')) }}
+                </h2>
+                <p class="pub-section-sub mb-0">
+                    {{ $isEngineering
+                        ? ($isAr ? 'يبدأ جميع الطلاب بسنة إعدادية هندسية موحدة قبل اختيار التخصص الدقيق والحصول على الشهادة المزدوجة.' : 'Begin with a common engineering foundation year, then specialize across six accredited disciplines validated by the University of Greenwich.')
+                        : $faculty->translated('description') }}
+                </p>
             </div>
 
             <div class="d-flex flex-wrap gap-2">
@@ -383,10 +522,12 @@
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-5 sticky-lg-top" style="top: 100px;" data-reveal>
-                <div class="pub-section-eyebrow">{{ $isAr ? 'قصة التميز الهندسي' : 'Curriculum Storytelling' }}</div>
-                <h2 class="pub-section-title">{{ $isAr ? 'من السنة الإعدادية إلى مهندس معتمد دوليًا' : 'From Freshman Blueprint to Dual-Degree Engineer' }}</h2>
+                <div class="pub-section-eyebrow">{{ $isEngineering ? ($isAr ? 'قصة التميز الهندسي' : 'Curriculum Storytelling') : ($isAr ? 'المسار الأكاديمي' : 'Academic Pathway') }}</div>
+                <h2 class="pub-section-title">{{ $isEngineering ? ($isAr ? 'من السنة الإعدادية إلى مهندس معتمد دوليًا' : 'From Freshman Blueprint to Dual-Degree Engineer') : ($isAr ? 'رحلة الطالب الأكاديمية حتى التخرج' : 'Student Journey From Foundation to Graduation') }}</h2>
                 <p class="pub-section-sub mb-4">
-                    {{ $isAr ? 'صُمم المسار الدراسي الممتد لخمس سنوات ليصقل التفكير الهندسي والتحليلي خطوة بخطوة حتى مناقشة مشروع التخرج أمام ممتحنين من المملكة المتحدة.' : 'Our structured 5-year honours pathway builds analytical fundamentals, hands-on prototyping, industrial exposure, and UK-examined capstone design.' }}
+                    {{ $isEngineering
+                        ? ($isAr ? 'صُمم المسار الدراسي الممتد لخمس سنوات ليصقل التفكير الهندسي والتحليلي خطوة بخطوة حتى مناقشة مشروع التخرج أمام ممتحنين من المملكة المتحدة.' : 'Our structured 5-year honours pathway builds analytical fundamentals, hands-on prototyping, industrial exposure, and UK-examined capstone design.')
+                        : ($isAr ? 'مسار أكاديمي متكامل يجمع بين المعرفة العلمية والتطبيق المعملي والتدريب الميداني لإعداد خريجين بمواصفات دولية.' : 'A structured academic pathway integrating foundational science, laboratory practice, real-world training, and internationally benchmarked graduation outcomes.') }}
                 </p>
                 <div class="p-4 rounded-4 pub-blueprint text-white border border-warning-subtle">
                     <div class="small text-uppercase fw-semibold mb-1" style="color: var(--pub-gold-bright);">{{ $isAr ? 'الشهادة المزدوجة' : 'Dual Validation' }}</div>
@@ -421,7 +562,7 @@
     <div class="container">
         <div class="mb-4" data-reveal>
             <div class="pub-section-eyebrow">{{ $isAr ? 'البنية المعملية' : 'Applied Infrastructure' }}</div>
-            <h2 class="pub-section-title">{{ $isAr ? 'المعامل الهندسية واستوديوهات التصميم' : 'Engineering Laboratories & Design Studios' }}</h2>
+            <h2 class="pub-section-title">{{ $isEngineering ? ($isAr ? 'المعامل الهندسية واستوديوهات التصميم' : 'Engineering Laboratories & Design Studios') : ($isAr ? 'المعامل والمرافق التعليمية المتخصصة' : 'Specialized Laboratories & Campus Facilities') }}</h2>
         </div>
 
         <div class="row g-4 pub-3d-stage">
@@ -541,7 +682,7 @@
         <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-7" data-reveal>
                 <div class="pub-section-eyebrow">{{ $isAr ? 'إجابات سريعة' : 'Prospective Students' }}</div>
-                <h2 class="pub-section-title mb-4">{{ $isAr ? 'الأسئلة الشائعة حول كلية الهندسة' : 'Frequently Asked Questions' }}</h2>
+                <h2 class="pub-section-title mb-4">{{ $isAr ? 'الأسئلة الشائعة حول '.$faculty->translated('name') : 'Frequently Asked Questions' }}</h2>
                 <div class="accordion pub-accordion" id="pubFaqAccordion">
                     @foreach($faqs as $idx => $faq)
                         <div class="accordion-item">
@@ -561,9 +702,11 @@
             <div class="col-lg-5" id="apply" data-reveal data-reveal-delay="100">
                 <div class="pub-hero-3d-canvas text-white p-4 p-md-5" data-tilt-card data-tilt-max="4">
                     <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'القبول والتسجيل' : 'Admissions Open' }}</div>
-                    <h2 class="h3 fw-bold mb-3">{{ $isAr ? 'صمّم مستقبلك الهندسي في جامعة MSA' : 'Build Your Engineering Future at MSA' }}</h2>
+                    <h2 class="h3 fw-bold mb-3">{{ $isEngineering ? ($isAr ? 'صمّم مستقبلك الهندسي في جامعة MSA' : 'Build Your Engineering Future at MSA') : ($isAr ? 'انضم إلى '.$faculty->translated('name') : 'Join '.$faculty->translated('name')) }}</h2>
                     <p class="small mb-4" style="color:#C3D0E2;">
-                        {{ $isAr ? 'احجز جولة داخل المعامل الهندسية أو تواصل مع مكتب القبول للتعرف على شروط الالتحاق والشهادة البريطانية المزدوجة.' : 'Schedule a guided tour of our engineering studios and laboratories, or speak with an admissions advisor about UK dual-degree pathways.' }}
+                        {{ $isEngineering
+                            ? ($isAr ? 'احجز جولة داخل المعامل الهندسية أو تواصل مع مكتب القبول للتعرف على شروط الالتحاق والشهادة البريطانية المزدوجة.' : 'Schedule a guided tour of our engineering studios and laboratories, or speak with an admissions advisor about UK dual-degree pathways.')
+                            : ($isAr ? 'تواصل مع مكتب القبول والتسجيل للتعرف على متطلبات الالتحاق والبرامج الدراسية والجولات التعريفية داخل الحرم الجامعي.' : 'Speak with an admissions advisor to learn about entry requirements, specialized programs, and guided campus facility tours.') }}
                     </p>
                     <div class="d-flex flex-column gap-2 small mb-4" style="color:#E2E8F0;">
                         @if($faculty->email)<div>{{ $isAr ? 'البريد:' : 'Email:' }} <strong>{{ $faculty->email }}</strong></div>@endif
@@ -584,7 +727,12 @@
     <div class="container">
         <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
             <div class="col-lg-5">
-                <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="MSA University" style="height:42px;" class="mb-3">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    @if($faculty->logoUrl())
+                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal rounded-circle bg-white p-1">
+                    @endif
+                    <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="MSA University" style="height:40px;">
+                </div>
                 <p class="small mb-0">{{ $faculty->translated('description') }}</p>
             </div>
             <div class="col-sm-6 col-lg-3">

@@ -45,9 +45,15 @@
                 <tr>
                     <td>
                         <div class="d-flex align-items-center gap-3">
-                            <span class="msa-faculty-chip" style="border-inline-start:3px solid {{ $faculty->secondary_color }};">{{ $faculty->code }}</span>
+                            @if($faculty->logoUrl())
+                                <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->code }}" style="width:40px;height:40px;object-fit:contain;flex-shrink:0;">
+                            @endif
                             <div>
-                                <a href="{{ route('admin.faculties.edit', $faculty) }}" class="fw-semibold text-body d-block">{{ $faculty->name_en }}</a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <a href="{{ route('admin.faculties.edit', $faculty) }}" class="fw-semibold text-body">{{ $faculty->name_en }}</a>
+                                    <span class="msa-faculty-chip" style="border-inline-start:3px solid {{ $faculty->secondary_color }};">{{ $faculty->code }}</span>
+                                    <span class="rounded-circle d-inline-block border" style="width:12px;height:12px;background:{{ $faculty->secondary_color }};" title="{{ $faculty->secondary_color }}"></span>
+                                </div>
                                 <div class="text-muted small" dir="rtl">{{ $faculty->name_ar }}</div>
                             </div>
                         </div>

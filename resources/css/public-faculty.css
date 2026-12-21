@@ -10,6 +10,7 @@
     --pub-gold: #C88A36;
     --pub-gold-bright: #E2A246;
     --pub-gold-deep: #A66E24;
+    --pub-accent: #DCA127;
     --pub-gold-soft: rgba(200, 138, 54, 0.12);
     --pub-bg: #FFFFFF;
     --pub-surface: #FFFFFF;
@@ -114,10 +115,25 @@ a {
     object-fit: contain;
 }
 
+.pub-brand img.pub-faculty-seal {
+    width: 44px;
+    height: 44px;
+}
+
 @media (max-width: 575.98px) {
     .pub-brand img {
-        height: 32px;
-        max-width: 185px;
+        height: 30px;
+        max-width: 155px;
+    }
+
+    .pub-brand img.pub-faculty-seal {
+        width: 34px;
+        height: 34px;
+    }
+
+    .pub-hero-seal {
+        width: 54px;
+        height: 54px;
     }
 
     .pub-hero {
@@ -289,12 +305,37 @@ a {
 }
 
 /* Architectural Hero */
+.pub-faculty-seal {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.pub-hero-seal {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 4px;
+    border: 2px solid var(--pub-accent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.pub-accent-bar {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--pub-accent) 0%, var(--pub-gold) 100%);
+}
+
 .pub-hero {
     position: relative;
     color: #FFFFFF;
     padding: 4.5rem 0 5rem;
     overflow: hidden;
-    border-bottom: 3px solid var(--pub-gold);
+    border-bottom: 4px solid var(--pub-accent);
 }
 
 .pub-hero-eyebrow {
@@ -602,7 +643,7 @@ a {
     inset-inline-start: 0;
     height: 3px;
     width: 0%;
-    background: linear-gradient(90deg, var(--pub-gold) 0%, var(--pub-gold-bright) 100%);
+    background: linear-gradient(90deg, var(--pub-gold) 0%, var(--pub-accent) 100%);
     z-index: 1080;
     transition: width 80ms linear;
 }

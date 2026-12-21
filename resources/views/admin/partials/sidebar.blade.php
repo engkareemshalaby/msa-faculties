@@ -64,7 +64,11 @@
     <div class="msa-rail-context dropdown">
         <button type="button" class="msa-rail-tenant-btn" data-bs-toggle="dropdown" aria-expanded="false">
             <span class="d-flex align-items-center gap-2 text-truncate">
-                <span class="msa-tenant-dot" style="background-color: {{ $currentFaculty?->secondary_color ?? '#C5A56D' }};"></span>
+                @if($currentFaculty?->logoUrl())
+                    <img src="{{ $currentFaculty->logoUrl() }}" alt="{{ $currentFaculty->code }}" style="width:20px;height:20px;object-fit:contain;flex-shrink:0;">
+                @else
+                    <span class="msa-tenant-dot" style="background-color: {{ $currentFaculty?->secondary_color ?? '#C88A36' }};"></span>
+                @endif
                 <span class="text-truncate">
                     @if($isAllFacultiesView ?? false)
                         {{ __('cms.app.all_faculties') }}
@@ -94,7 +98,13 @@
                     @csrf
                     <input type="hidden" name="faculty_id" value="{{ $fac->id }}">
                     <button type="submit" class="dropdown-item justify-content-between {{ ($currentFaculty?->id === $fac->id) ? 'active' : '' }}">
-                        <span class="text-truncate">{{ $fac->translated('name') }}</span>
+                        <span class="d-flex align-items-center gap-2 text-truncate">
+                            @if($fac->logoUrl())
+                                <img src="{{ $fac->logoUrl() }}" alt="{{ $fac->code }}" style="width:18px;height:18px;object-fit:contain;flex-shrink:0;">
+                            @endif
+                            <span class="msa-tenant-dot" style="background-color: {{ $fac->secondary_color }};"></span>
+                            <span class="text-truncate">{{ $fac->translated('name') }}</span>
+                        </span>
                         <span class="msa-faculty-chip">{{ $fac->code }}</span>
                     </button>
                 </form>
