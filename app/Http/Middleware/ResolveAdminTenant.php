@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\TenantContext;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
@@ -77,7 +78,7 @@ class ResolveAdminTenant
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, Faculty>  $accessibleFaculties
+     * @param  Collection<int, Faculty>  $accessibleFaculties
      */
     private function resolveDefaultContext(
         User $user,

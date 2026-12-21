@@ -60,7 +60,7 @@ class RoleController extends Controller
 
         $role = Role::query()->create([
             'name' => $validated['display_name_en'],
-            'slug' => Str::slug((string) ($validated['slug'] ?: $validated['display_name_en']), '_'),
+            'slug' => Str::slug((string) (($validated['slug'] ?? null) ?: $validated['display_name_en']), '_'),
             'display_name_en' => $validated['display_name_en'],
             'display_name_ar' => $validated['display_name_ar'],
             'description_en' => $validated['description_en'] ?? null,

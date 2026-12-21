@@ -70,7 +70,7 @@ class FacultyController extends Controller
         $validated = $this->validateFaculty($request);
 
         $faculty = DB::transaction(function () use ($request, $validated): Faculty {
-            $slug = Str::slug((string) ($validated['slug'] ?: $validated['name_en']));
+            $slug = Str::slug((string) (($validated['slug'] ?? null) ?: $validated['name_en']));
             $faculty = Faculty::query()->create([
                 'code' => strtoupper($validated['code']),
                 'slug' => $slug,
@@ -154,7 +154,7 @@ class FacultyController extends Controller
 
         $faculty->update([
             'code' => strtoupper($validated['code']),
-            'slug' => Str::slug((string) ($validated['slug'] ?: $faculty->slug)),
+            'slug' => Str::slug((string) (($validated['slug'] ?? null) ?: $faculty->slug)),
             'name_en' => $validated['name_en'],
             'name_ar' => $validated['name_ar'],
             'short_name_en' => $validated['short_name_en'] ?? null,

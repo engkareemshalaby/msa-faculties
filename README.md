@@ -1,58 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MSA University Faculties CMS (Phase 1)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-ready, centralized multi-tenant Content Management System built for **MSA University** faculties using **Laravel 13**, **MySQL**, **Blade**, **Bootstrap 5**, **AdminLTE 4**, and **Vite** with 100% locally bundled assets and fonts.
 
-## About Laravel
+## Architecture Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Single-Database Lightweight Multi-Tenancy**: Each faculty is a tenant in `faculties` with one or more configurable `domains` and `faculty_id`-scoped content tables.
+  - **Public Tenant Resolution** (`ResolvePublicTenant` middleware): Resolves incoming hostnames against `domains` (or `{slug}.{CMS_BASE_DOMAIN}`), supports convenient local dev URLs (`/faculty/{slug}`), enforces per-faculty maintenance mode (`503`), and rejects unknown or inactive domains (`404`).
+  - **Centralized Administration Dashboard** (`ResolveAdminTenant` middleware): One unified `/admin` workspace with a Faculty Switcher and an **All Faculties** executive view restricted to authorized global administrators.
+  - **Strict Tenant Isolation**: Enforced at middleware, query scopes (`BelongsToFaculty::scopeForCurrentTenant`), controller ownership checks (`HandlesTenantScope`), media access, exports, and validation.
+- **Granular Multi-Faculty RBAC**: Custom maintainable RBAC supporting both global roles (`Super Admin`, `E-Content Admin`) and per-faculty scoped roles (`Faculty Admin`, `Content Reviewer`, `Content Editor`, `Analyst`, plus unlimited custom roles) via `roles`, `permissions`, `permission_role`, `role_user`, and `faculty_user`.
+  - Users can belong to multiple faculties with different roles per faculty.
+  - Server-side permission enforcement (`permission:*` middleware & `Gate::before`), protected system roles, and privilege escalation prevention.
+- **Full Arabic & English Bilingual Support (RTL/LTR)**:
+  - Persistent user + session + cookie language switching (`/locale/en`, `/locale/ar`).
+  - Dedicated Vite builds for LTR (`admin-ltr.css`) and RTL (`admin-rtl.css`) using locally bundled **Inter** (English) and **Alexandria** (Arabic) fonts — zero external CDN calls.
+  - Bilingual database columns (`*_en` / `*_ar`) for titles, descriptions, rich content, SEO metadata, slugs, menus, and media alt/caption fields.
+- **MSA Navy & Gold Academic Identity**:
+  - Primary Navy `#0B1F3A`, Accent Gold `#C8A45D`, Light Canvas `#F5F7FA`, full Light/Dark mode persistence, reduced-motion support, collapsible sidebar, animated KPI counters, Chart.js visualizations, and local TinyMCE 6 rich-text editor integrated with the Media Library.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **PHP**: `^8.3` (verified on PHP 8.3.30 with `gd` + WebP support)
+- **Laravel**: `^13.17` (verified on 13.48.0)
+- **Database**: MySQL 8.x (SQLite in-memory supported for fast PHPUnit runs)
+- **Frontend**: AdminLTE 4.10, Bootstrap 5.3, Font Awesome 6, Chart.js 4, SortableJS, local TinyMCE 6 (MIT), `@fontsource/inter`, `@fontsource/alexandria` bundled via Vite 8
+- **HTML Sanitization**: `symfony/html-sanitizer` (server-side XSS protection)
+- **No Redis, Docker, Filament, or external paid services required**
 
-## Learning Laravel
+## Modules Implemented (Phase 1)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Executive & Faculty Analytics Dashboard**: Real database KPIs, monthly publishing trends, content distribution, faculty comparison bar charts, CSV export, and encrypted third-party tracking configurations (GA4, Google Search Console, GTM, Meta Pixel, TikTok Pixel, Microsoft Clarity) with honest `Not Configured` states (never synthetic traffic numbers).
+- **Authentication & Security**: Login with rate limiting, password reset, account profile, optional **TOTP Two-Factor Authentication** with encrypted secrets and recovery codes, and `X-Robots-Tag: noindex, nofollow, noarchive` on all admin routes.
+- **Faculties & Domains**: Bilingual details, custom domains, branding colors, logo/favicon uploads, social links, homepage layout settings, SEO defaults, activation/deactivation without data loss, and per-faculty maintenance mode.
+- **Users & Roles**: Multi-faculty role assignment UI and module-by-operation Permission Matrix.
+- **Centralized Media Library**: Faculty-scoped and optional shared media, drag-and-drop multi-upload, folders, tags, automatic GD thumbnails and WebP variants, strict extension/MIME security validation, bilingual metadata, editor picker modal, and reference warnings before deletion.
+- **Block-Based Page Builder**: 14 reusable academic section types (`hero`, `rich_text`, `image`, `gallery`, `statistics`, `cards`, `cta`, `accordion`, `video`, `programs`, `staff`, `news`, `events`, `partners`) with drag-and-drop reordering, toggle, preview, and revision history.
+- **Hierarchical Navigation Manager**: Nested drag-and-drop menu items prepared for hybrid desktop and multilevel fullscreen navigation.
+- **Editorial News & Events**: Draft → Pending Review → Approved → Published → Archived workflows, scheduling, categories/tags, local TinyMCE + Media Library picker, server-side HTML sanitization, previews, revisions, bulk actions, and Events List + Calendar views.
+- **Academic & Institutional Modules**: Departments, Academic Programs, Research, Facilities & Labs, Accreditations, and FAQs.
+- **SEO Center**: Bilingual defaults, `robots.txt`, dynamic faculty `sitemap.xml`, `hreflang` toggle, unique tenant+locale slugs, and 301/302 URL redirects.
+- **Immutable Activity Log**: Searchable/filterable audit trail for auth, CRUD, approvals, roles, and settings with automatic secret redaction (`[REDACTED]`) and model-level immutability.
+- **11-Tab System Settings Center**: General, Appearance, Localization, SEO, Analytics, Integrations, Email/SMTP (encrypted credentials + live test email), Media limits, Security, Maintenance (global & per-faculty), and System Health diagnostics.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Local Setup
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. **Configure Environment**:
+   Copy `.env.example` to `.env` and set your MySQL credentials:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=msa_faculties
+   DB_USERNAME=root
+   DB_PASSWORD=
 
-## Agentic Development
+   CMS_CENTRAL_DOMAINS="localhost,127.0.0.1,msa-faculties.test,admin.msa.edu.eg"
+   CMS_BASE_DOMAIN="msa-faculties.test"
+   CMS_LOCAL_DEV_PREFIX="faculty"
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+2. **Install Dependencies, Migrate & Seed**:
+   ```bash
+   composer install
+   php artisan key:generate
+   php artisan migrate --seed
+   php artisan storage:link
+   npm install
+   npm run build
+   ```
+
+3. **Local Development URLs**:
+   - Central Dashboard: `http://msa-faculties.test/admin` (or `http://localhost:8000/admin`)
+   - Local Faculty Dev URLs: `/faculty/cs`, `/faculty/engineering`, `/faculty/management`, `/faculty/pharmacy`
+   - Faculty SEO Endpoints: `/faculty/{slug}/sitemap.xml` and `/faculty/{slug}/robots.txt`
+   - Subdomain Routing: `http://cs.msa-faculties.test`, `http://engineering.msa-faculties.test` (map via Laragon auto-vhosts or hosts file)
+
+4. **Demo Credentials (Local Development Only)**:
+   - **Super Admin**: `superadmin@msa.edu.eg` / `Password@123`
+   - **E-Content Admin**: `econtent@msa.edu.eg` / `Password@123`
+   - **Faculty Admin (CS)**: `cs.admin@msa.edu.eg` / `Password@123`
+   - **Multi-Faculty Editor/Reviewer**: `editor@msa.edu.eg` / `Password@123`
+   - **Analyst**: `analyst@msa.edu.eg` / `Password@123`
+
+## Verification & Quality Commands
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test --compact
+vendor/bin/pint --format agent
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Deployment Notes
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Set `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_ENCRYPT=true`, and a strong `APP_KEY`.
+- Never commit `.env` or real credentials.
+- Configure wildcard DNS / virtual hosts pointing faculty subdomains (`*.msa.edu.eg`) and the central admin domain (`admin.msa.edu.eg`) to the same Laravel `public/` document root, and add the central domain to `CMS_CENTRAL_DOMAINS`.
+- Run `php artisan config:cache`, `php artisan route:cache`, `php artisan view:cache`, and `npm run build` on deploy.
+- Do not run `DemoFacultiesSeeder` in production — `DatabaseSeeder` automatically runs only `RolesAndPermissionsSeeder` outside `local`/`testing`.

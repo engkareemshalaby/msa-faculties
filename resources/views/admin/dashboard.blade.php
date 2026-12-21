@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const facCtx = document.getElementById('msaFacultyBarChart');
     if (facCtx) {
-        const faculties = @json($overview['facultyComparison']->map(fn($f) => ['name' => $f->code, 'pages' => $f->pages_count, 'news' => $f->news_count, 'events' => $f->events_count, 'programs' => $f->academic_programs_count])->values());
+        const faculties = @json($facultyChartData);
         new window.Chart(facCtx, {
             type: 'bar',
             data: {

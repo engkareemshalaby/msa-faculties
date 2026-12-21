@@ -1,0 +1,121 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Domain;
+use App\Models\Faculty;
+use App\Models\FacultyUser;
+use App\Models\News;
+use App\Models\Page;
+use App\Models\Role;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class TenantIsolationAndDomainsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(RolesAndPermissionsSeeder::class);
+    }
+
+    public function test_faculty_admin_cannot_switch_to_unauthorized_faculty_or_all_faculties(): void
+    {
+        $facultyA = Faculty::factory()->create(['slug' => 'cs']);
+        $facultyB = Faculty::factory()->create(['slug' => 'engineering']);
+        $role = Role::query()->where('slug', Role::FACULTY_ADMIN)->firstOrFail();
+
+        $user = User::factory()->create(['is_active' => true]);
+        FacultyUser::query()->create([
+            'faculty_id' => $facultyA->id,
+            'user_id' => $user->id,
+            'role_id' => $role->id,
+            'is_primary' => true,
+        ]);
+
+        $this->actingAs($user)
+            ->post('/admin/context/faculty', ['faculty_id' => $facultyB->id])
+            ->assertForbidden();
+
+        $this->actingAs($user)
+            ->post('/admin/context/faculty', ['faculty_id' => 'all'])
+            ->assertForbidden();
+    }
+
+    public function test_faculty_admin_cannot_access_or_modify_other_faculty_records(): void
+    {
+        $facultyA = Faculty::factory()->create();
+        $facultyB = Faculty::factory()->create();
+        $role = Role::query()->where('slug', Role::FACULTY_ADMIN)->firstOrFail();
+
+        $userA = User::factory()->create(['is_active' => true]);
+        FacultyUser::query()->create([
+            'faculty_id' => $facultyA->id,
+            'user_id' => $userA->id,
+            'role_id' => $role->id,
+            'is_primary' => true,
+        ]);
+
+        $pageB = Page::factory()->create(['faculty_id' => $facultyB->id]);
+        $newsB = News::factory()->create(['faculty_id' => $facultyB->id]);
+
+        $this->actingAs($userA)->get('/admin/pages/'.$pageB->id.'/edit')->assertForbidden();
+        $this->actingAs($userA)->delete('/admin/pages/'.$pageB->id)->assertForbidden();
+        $this->actingAs($userA)->get('/admin/news/'.$newsB->id.'/edit')->assertForbidden();
+        $this->actingAs($userA)->delete('/admin/news/'.$newsB->id)->assertForbidden();
+    }
+
+    public function test_host_based_tenant_resolution_and_maintenance_mode(): void
+    {
+        $faculty = Faculty::factory()->create([
+            'slug' => 'cs',
+            'name_en' => 'Faculty of Computer Science',
+            'is_active' => true,
+            'maintenance_mode' => false,
+        ]);
+
+        Domain::query()->create([
+            'faculty_id' => $faculty->id,
+            'domain' => 'cs.msa.test',
+            'is_primary' => true,
+            'is_active' => true,
+        ]);
+
+        // Known active domain resolves
+        $this->get('http://cs.msa.test/')
+            ->assertOk()
+            ->assertSee('Faculty of Computer Science');
+
+        // Unknown domain is rejected
+        $this->get('http://unknown-faculty.msa.test/')
+            ->assertNotFound();
+
+        // Maintenance mode returns 503
+        $faculty->update(['maintenance_mode' => true]);
+        $this->get('http://cs.msa.test/')->assertStatus(503);
+    }
+
+    public function test_local_dev_faculty_urls_and_seo_endpoints(): void
+    {
+        $faculty = Faculty::factory()->create(['slug' => 'engineering', 'is_active' => true]);
+        Page::factory()->create(['faculty_id' => $faculty->id, 'slug_en' => 'about', 'status' => 'published', 'no_index' => false]);
+        Page::factory()->create(['faculty_id' => $faculty->id, 'slug_en' => 'secret-draft', 'status' => 'draft', 'no_index' => false]);
+
+        $this->get('/faculty/engineering')->assertOk();
+        $this->get('/faculty/nonexistent')->assertNotFound();
+
+        $this->get('/faculty/engineering/robots.txt')
+            ->assertOk()
+            ->assertSee('Disallow: /admin')
+            ->assertSee('sitemap.xml');
+
+        $this->get('/faculty/engineering/sitemap.xml')
+            ->assertOk()
+            ->assertSee('/faculty/engineering/about')
+            ->assertDontSee('secret-draft');
+    }
+}

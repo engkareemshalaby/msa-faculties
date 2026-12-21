@@ -31,9 +31,17 @@ class DashboardController extends Controller
             : '90d';
 
         $overview = $this->analytics->buildOverview($user, $range);
+        $facultyChartData = $overview['facultyComparison']->map(fn ($f): array => [
+            'name' => $f->code,
+            'pages' => $f->pages_count,
+            'news' => $f->news_count,
+            'events' => $f->events_count,
+            'programs' => $f->academic_programs_count,
+        ])->values();
 
         return view('admin.dashboard', [
             'overview' => $overview,
+            'facultyChartData' => $facultyChartData,
             'isExecutiveView' => $this->tenantContext->isAllFaculties(),
         ]);
     }

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\ActivityLog;
+use App\Models\Faculty;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -26,7 +27,7 @@ class ActivityLogger
         $resolvedFacultyId = $facultyId;
 
         if ($resolvedFacultyId === null && $subject !== null) {
-            if ($subject instanceof \App\Models\Faculty) {
+            if ($subject instanceof Faculty) {
                 $resolvedFacultyId = (int) $subject->getKey();
             } elseif (isset($subject->faculty_id)) {
                 $resolvedFacultyId = (int) $subject->faculty_id;

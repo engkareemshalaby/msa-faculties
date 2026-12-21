@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\TenantContext;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -152,8 +153,8 @@ class User extends Authenticatable
         }
 
         $resolvedFacultyId = $facultyId;
-        if ($resolvedFacultyId === null && app()->bound(\App\Services\TenantContext::class)) {
-            $resolvedFacultyId = app(\App\Services\TenantContext::class)->facultyId();
+        if ($resolvedFacultyId === null && app()->bound(TenantContext::class)) {
+            $resolvedFacultyId = app(TenantContext::class)->facultyId();
         }
 
         $cacheKey = $permission.':'.($resolvedFacultyId ?? 'global');
