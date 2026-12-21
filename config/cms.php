@@ -17,9 +17,9 @@ return [
     ],
 
     'default_colors' => [
-        'primary' => '#0B1F3A',
-        'secondary' => '#C8A45D',
-        'background' => '#F5F7FA',
+        'primary' => '#062B4B',
+        'secondary' => '#C88A36',
+        'background' => '#FFFFFF',
     ],
 
     'branding' => [

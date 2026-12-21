@@ -77,8 +77,8 @@
     @endif
     <style>
         :root {
-            --pub-navy: {{ $faculty->primary_color ?: '#0B172A' }};
-            --pub-gold: {{ $faculty->secondary_color ?: '#C5A56D' }};
+            --pub-navy: {{ $faculty->primary_color ?: '#062B4B' }};
+            --pub-gold: {{ $faculty->secondary_color ?: '#C88A36' }};
         }
     </style>
 </head>
@@ -250,50 +250,50 @@
                     <div class="pub-hero-svg-frame">
                         <svg viewBox="0 0 560 215" class="w-100" style="height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MSA Engineering Architectural Blueprint">
                             {{-- Precision Coordinate Axes --}}
-                            <line x1="20" y1="185" x2="540" y2="185" stroke="rgba(197,165,109,0.28)" stroke-dasharray="4 4"/>
-                            <line x1="280" y1="12" x2="280" y2="205" stroke="rgba(197,165,109,0.18)" stroke-dasharray="3 5"/>
+                            <line x1="20" y1="185" x2="540" y2="185" stroke="rgba(226,162,70,0.32)" stroke-dasharray="4 4"/>
+                            <line x1="280" y1="12" x2="280" y2="205" stroke="rgba(226,162,70,0.2)" stroke-dasharray="3 5"/>
 
                             {{-- Left: Isometric Architectural Tower (ASE + CES) --}}
                             <g class="svg-float">
-                                <polygon points="105,46 155,70 155,172 105,148" fill="rgba(197,165,109,0.09)" stroke="#C5A56D" stroke-width="1.5" class="svg-draw"/>
-                                <polygon points="105,46 55,70 55,172 105,148" fill="rgba(255,255,255,0.04)" stroke="rgba(226,232,240,0.55)" stroke-width="1.3" class="svg-draw"/>
-                                <polygon points="105,46 155,70 105,94 55,70" fill="rgba(197,165,109,0.18)" stroke="#D7BA84" stroke-width="1.4"/>
+                                <polygon points="105,46 155,70 155,172 105,148" fill="rgba(200,138,54,0.14)" stroke="#E2A246" stroke-width="1.6" class="svg-draw"/>
+                                <polygon points="105,46 55,70 55,172 105,148" fill="rgba(255,255,255,0.06)" stroke="#FFFFFF" stroke-width="1.3" class="svg-draw"/>
+                                <polygon points="105,46 155,70 105,94 55,70" fill="rgba(226,162,70,0.22)" stroke="#E2A246" stroke-width="1.4"/>
                                 {{-- Structural Truss Lines --}}
-                                <line x1="55" y1="104" x2="105" y2="128" stroke="rgba(226,232,240,0.35)" stroke-width="1"/>
-                                <line x1="155" y1="104" x2="105" y2="128" stroke="rgba(197,165,109,0.45)" stroke-width="1"/>
-                                <line x1="55" y1="138" x2="105" y2="162" stroke="rgba(226,232,240,0.35)" stroke-width="1"/>
-                                <line x1="155" y1="138" x2="105" y2="162" stroke="rgba(197,165,109,0.45)" stroke-width="1"/>
+                                <line x1="55" y1="104" x2="105" y2="128" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                                <line x1="155" y1="104" x2="105" y2="128" stroke="rgba(226,162,70,0.55)" stroke-width="1"/>
+                                <line x1="55" y1="138" x2="105" y2="162" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                                <line x1="155" y1="138" x2="105" y2="162" stroke="rgba(226,162,70,0.55)" stroke-width="1"/>
                             </g>
 
                             {{-- Center: Precision Interlocking Mechatronics Gears (MSE + ISE) --}}
                             <g class="svg-spin-slow">
-                                <circle cx="280" cy="108" r="42" stroke="#C5A56D" stroke-width="1.8" stroke-dasharray="8 6"/>
-                                <circle cx="280" cy="108" r="28" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
-                                <circle cx="280" cy="108" r="9" fill="#C5A56D"/>
-                                <line x1="280" y1="58" x2="280" y2="158" stroke="rgba(197,165,109,0.35)" stroke-width="1.2"/>
-                                <line x1="230" y1="108" x2="330" y2="108" stroke="rgba(197,165,109,0.35)" stroke-width="1.2"/>
+                                <circle cx="280" cy="108" r="42" stroke="#E2A246" stroke-width="1.8" stroke-dasharray="8 6"/>
+                                <circle cx="280" cy="108" r="28" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+                                <circle cx="280" cy="108" r="9" fill="#C88A36"/>
+                                <line x1="280" y1="58" x2="280" y2="158" stroke="rgba(226,162,70,0.4)" stroke-width="1.2"/>
+                                <line x1="230" y1="108" x2="330" y2="108" stroke="rgba(226,162,70,0.4)" stroke-width="1.2"/>
                             </g>
                             <g class="svg-spin-reverse">
-                                <circle cx="342" cy="64" r="20" stroke="#D7BA84" stroke-width="1.5" stroke-dasharray="5 4"/>
-                                <circle cx="342" cy="64" r="6" stroke="#FFFFFF" stroke-width="1.3"/>
+                                <circle cx="342" cy="64" r="20" stroke="#E2A246" stroke-width="1.5" stroke-dasharray="5 4"/>
+                                <circle cx="342" cy="64" r="6" stroke="#FFFFFF" stroke-width="1.4"/>
                             </g>
 
                             {{-- Right: Microchip & 5G Signal Pathways (CSE + ECE) --}}
                             <g>
-                                <rect x="415" y="72" width="66" height="66" rx="10" fill="rgba(197,165,109,0.1)" stroke="#C5A56D" stroke-width="1.6" class="svg-draw"/>
-                                <rect x="431" y="88" width="34" height="34" rx="5" stroke="#E2E8F0" stroke-width="1.3"/>
-                                <path d="M358 108 H415 M481 95 H522 M481 118 H515 M448 72 V42 M448 138 V168" stroke="#C5A56D" stroke-width="1.4" class="svg-draw"/>
+                                <rect x="415" y="72" width="66" height="66" rx="10" fill="rgba(200,138,54,0.14)" stroke="#E2A246" stroke-width="1.6" class="svg-draw"/>
+                                <rect x="431" y="88" width="34" height="34" rx="5" stroke="#FFFFFF" stroke-width="1.3"/>
+                                <path d="M358 108 H415 M481 95 H522 M481 118 H515 M448 72 V42 M448 138 V168" stroke="#E2A246" stroke-width="1.4" class="svg-draw"/>
                                 {{-- Glowing Telemetry Nodes --}}
-                                <circle cx="105" cy="46" r="4" fill="#D7BA84" class="svg-pulse-node"/>
-                                <circle cx="448" cy="42" r="4" fill="#34D399" class="svg-pulse-node"/>
-                                <circle cx="522" cy="95" r="4" fill="#D7BA84" class="svg-pulse-node"/>
-                                <circle cx="155" cy="172" r="3.5" fill="#60A5FA" class="svg-pulse-node"/>
+                                <circle cx="105" cy="46" r="4" fill="#E2A246" class="svg-pulse-node"/>
+                                <circle cx="448" cy="42" r="4" fill="#FFFFFF" class="svg-pulse-node"/>
+                                <circle cx="522" cy="95" r="4" fill="#E2A246" class="svg-pulse-node"/>
+                                <circle cx="155" cy="172" r="3.5" fill="#FFFFFF" class="svg-pulse-node"/>
                             </g>
 
                             {{-- Discipline Labels --}}
-                            <text x="64" y="203" fill="#94A3B8" font-size="10" font-family="monospace">ASE · CES</text>
-                            <text x="248" y="203" fill="#D7BA84" font-size="10" font-family="monospace">MSE · ISE</text>
-                            <text x="422" y="203" fill="#94A3B8" font-size="10" font-family="monospace">CSE · ECE</text>
+                            <text x="64" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">ASE · CES</text>
+                            <text x="248" y="203" fill="#E2A246" font-size="10" font-family="monospace">MSE · ISE</text>
+                            <text x="422" y="203" fill="#CBD5E1" font-size="10" font-family="monospace">CSE · ECE</text>
                         </svg>
                     </div>
 
@@ -379,7 +379,7 @@
 </section>
 
 {{-- 4. SCROLL STORYTELLING: 5-YEAR ENGINEERING JOURNEY --}}
-<section id="journey" class="pub-section bg-white border-top border-bottom">
+<section id="journey" class="pub-section border-top border-bottom" style="background-color: var(--pub-surface-soft);">
     <div class="container">
         <div class="row g-5 align-items-start">
             <div class="col-lg-5 sticky-lg-top" style="top: 100px;" data-reveal>
@@ -402,7 +402,7 @@
                     @foreach($journeySteps as $idx => $step)
                         <div class="pub-story-step" data-tilt-card data-tilt-max="3" data-reveal data-reveal-delay="{{ $idx * 70 }}">
                             <span class="pub-story-marker">{{ $step['yr'] }}</span>
-                            <div class="small font-monospace fw-bold mb-1" style="color: #9A7B42;">
+                            <div class="small font-monospace fw-bold mb-1" style="color: var(--pub-gold-deep);">
                                 {{ $isAr ? 'السنة '.$step['yr'] : 'YEAR '.$step['yr'] }}
                             </div>
                             <h3 class="h6 fw-bold mb-1" style="color: var(--pub-navy);">{{ $isAr ? $step['title_ar'] : $step['title_en'] }}</h3>
@@ -436,7 +436,7 @@
                         </div>
                         <h3 class="h5 fw-bold mb-2" style="color: var(--pub-navy);">{{ $lab->translated('name') }}</h3>
                         <p class="small text-muted mb-3">{{ $lab->translated('equipment') ?: strip_tags((string) $lab->translated('description')) }}</p>
-                        <div class="small fw-medium" style="color: #9A7B42;">{{ $lab->translated('location') }}</div>
+                        <div class="small fw-medium" style="color: var(--pub-gold-deep);">{{ $lab->translated('location') }}</div>
                     </div>
                 </div>
             @endforeach
@@ -506,7 +506,7 @@
                             <div>
                                 <h3 class="h6 fw-bold mb-1" style="color: var(--pub-navy);">{{ $event->translated('title') }}</h3>
                                 <p class="small text-muted mb-1">{{ $event->translated('summary') }}</p>
-                                <div class="small fw-medium" style="color: #9A7B42;">{{ $event->translated('location') }}</div>
+                                <div class="small fw-medium" style="color: var(--pub-gold-deep);">{{ $event->translated('location') }}</div>
                             </div>
                         </div>
                     @endforeach

@@ -260,9 +260,9 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: @json($overview['trend']['labels']),
                 datasets: [
-                    { label: @json(__('cms.nav.news')), data: @json($overview['trend']['news']), borderColor: '#0B172A', backgroundColor: 'rgba(11, 23, 42, 0.08)', tension: 0.3, fill: true, borderWidth: 2, pointRadius: 3 },
-                    { label: @json(__('cms.nav.events')), data: @json($overview['trend']['events']), borderColor: '#C5A56D', backgroundColor: 'rgba(197, 165, 109, 0.1)', tension: 0.3, fill: false, borderWidth: 2, pointRadius: 3 },
-                    { label: @json(__('cms.nav.pages')), data: @json($overview['trend']['pages']), borderColor: '#475569', tension: 0.3, fill: false, borderWidth: 2, borderDash: [4, 4], pointRadius: 2.5 }
+                    { label: @json(__('cms.nav.news')), data: @json($overview['trend']['news']), borderColor: '#062B4B', backgroundColor: 'rgba(6, 43, 75, 0.08)', tension: 0.3, fill: true, borderWidth: 2, pointRadius: 3 },
+                    { label: @json(__('cms.nav.events')), data: @json($overview['trend']['events']), borderColor: '#C88A36', backgroundColor: 'rgba(200, 138, 54, 0.1)', tension: 0.3, fill: false, borderWidth: 2, pointRadius: 3 },
+                    { label: @json(__('cms.nav.pages')), data: @json($overview['trend']['pages']), borderColor: '#52657A', tension: 0.3, fill: false, borderWidth: 2, borderDash: [4, 4], pointRadius: 2.5 }
                 ]
             },
             options: {
@@ -286,10 +286,10 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: faculties.map(f => f.name),
                 datasets: [
-                    { label: @json(__('cms.nav.pages')), data: faculties.map(f => f.pages), backgroundColor: '#0B172A', borderRadius: 4 },
-                    { label: @json(__('cms.nav.news')), data: faculties.map(f => f.news), backgroundColor: '#C5A56D', borderRadius: 4 },
-                    { label: @json(__('cms.nav.events')), data: faculties.map(f => f.events), backgroundColor: '#64748B', borderRadius: 4 },
-                    { label: @json(__('cms.nav.programs')), data: faculties.map(f => f.programs), backgroundColor: '#1F3048', borderRadius: 4 },
+                    { label: @json(__('cms.nav.pages')), data: faculties.map(f => f.pages), backgroundColor: '#062B4B', borderRadius: 4 },
+                    { label: @json(__('cms.nav.news')), data: faculties.map(f => f.news), backgroundColor: '#C88A36', borderRadius: 4 },
+                    { label: @json(__('cms.nav.events')), data: faculties.map(f => f.events), backgroundColor: '#52657A', borderRadius: 4 },
+                    { label: @json(__('cms.nav.programs')), data: faculties.map(f => f.programs), backgroundColor: '#0E3D66', borderRadius: 4 },
                 ]
             },
             options: {

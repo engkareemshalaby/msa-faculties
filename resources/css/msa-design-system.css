@@ -4,33 +4,33 @@
    ========================================================================== */
 
 :root {
-    /* Brand & Surface Palette */
-    --msa-navy: #0B172A;
-    --msa-navy-hover: #13233D;
-    --msa-slate: #1F3048;
-    --msa-gold: #C5A56D;
-    --msa-gold-hover: #B39258;
-    --msa-gold-subtle: rgba(197, 165, 109, 0.12);
-    --msa-gold-border: rgba(197, 165, 109, 0.35);
+    /* Brand & Surface Palette — Official MSA Navy (#062B4B), Crisp White & Logo Gold (#C88A36) */
+    --msa-navy: #062B4B;
+    --msa-navy-hover: #0B3A63;
+    --msa-slate: #0E3D66;
+    --msa-gold: #C88A36;
+    --msa-gold-hover: #B17628;
+    --msa-gold-subtle: rgba(200, 138, 54, 0.12);
+    --msa-gold-border: rgba(200, 138, 54, 0.4);
 
-    --msa-bg: #F5F7FA;
+    --msa-bg: #F7F9FC;
     --msa-surface: #FFFFFF;
-    --msa-surface-subtle: #F8FAFC;
-    --msa-surface-hover: #F1F5F9;
-    --msa-text: #172033;
-    --msa-text-secondary: #64748B;
-    --msa-text-muted: #94A3B8;
-    --msa-border: #E5E9F0;
-    --msa-border-strong: #CBD5E1;
+    --msa-surface-subtle: #F8FAFD;
+    --msa-surface-hover: #EFF4F9;
+    --msa-text: #062B4B;
+    --msa-text-secondary: #52657A;
+    --msa-text-muted: #8294A8;
+    --msa-border: #E4EAF1;
+    --msa-border-strong: #C9D5E2;
 
     /* Semantic Colors (Restrained) */
     --msa-success: #0F766E;
     --msa-success-bg: #ECFDF5;
-    --msa-warning: #B45309;
+    --msa-warning: #A66E24;
     --msa-warning-bg: #FFFBEB;
     --msa-danger: #B91C1C;
     --msa-danger-bg: #FEF2F2;
-    --msa-info: #1D4ED8;
+    --msa-info: #0D4B82;
     --msa-info-bg: #EFF6FF;
 
     /* Layout Dimensions */
@@ -42,19 +42,19 @@
     --msa-radius-sm: 8px;
     --msa-radius: 12px;
     --msa-radius-lg: 16px;
-    --msa-shadow-xs: 0 1px 2px rgba(11, 23, 42, 0.04);
-    --msa-shadow-sm: 0 2px 8px -2px rgba(11, 23, 42, 0.06), 0 1px 2px rgba(11, 23, 42, 0.04);
-    --msa-shadow-md: 0 10px 25px -8px rgba(11, 23, 42, 0.1), 0 4px 10px -4px rgba(11, 23, 42, 0.05);
+    --msa-shadow-xs: 0 1px 2px rgba(6, 43, 75, 0.04);
+    --msa-shadow-sm: 0 2px 8px -2px rgba(6, 43, 75, 0.07), 0 1px 2px rgba(6, 43, 75, 0.04);
+    --msa-shadow-md: 0 10px 25px -8px rgba(6, 43, 75, 0.12), 0 4px 10px -4px rgba(6, 43, 75, 0.05);
     --msa-ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Bootstrap 5 Variable Alignment */
-    --bs-primary: #0B172A;
-    --bs-primary-rgb: 11, 23, 42;
+    --bs-primary: #062B4B;
+    --bs-primary-rgb: 6, 43, 75;
     --bs-body-bg: var(--msa-bg);
     --bs-body-color: var(--msa-text);
     --bs-border-color: var(--msa-border);
-    --bs-link-color: #1F3048;
-    --bs-link-hover-color: #0B172A;
+    --bs-link-color: #062B4B;
+    --bs-link-hover-color: #C88A36;
     --bs-font-sans-serif: 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
 }
 

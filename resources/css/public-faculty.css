@@ -4,17 +4,19 @@
    ========================================================================== */
 
 :root {
-    --pub-navy: #0B172A;
-    --pub-navy-deep: #07101E;
-    --pub-slate: #1F3048;
-    --pub-gold: #C5A56D;
-    --pub-gold-bright: #D7BA84;
-    --pub-gold-soft: rgba(197, 165, 109, 0.14);
-    --pub-bg: #F7F8FA;
+    --pub-navy: #062B4B;
+    --pub-navy-deep: #041D34;
+    --pub-slate: #0D3D66;
+    --pub-gold: #C88A36;
+    --pub-gold-bright: #E2A246;
+    --pub-gold-deep: #A66E24;
+    --pub-gold-soft: rgba(200, 138, 54, 0.12);
+    --pub-bg: #FFFFFF;
     --pub-surface: #FFFFFF;
-    --pub-text: #141E30;
-    --pub-muted: #5B6B82;
-    --pub-border: #E3E8F0;
+    --pub-surface-soft: #F7F9FC;
+    --pub-text: #062B4B;
+    --pub-muted: #52657A;
+    --pub-border: #E4EAF1;
     --pub-ease: 220ms cubic-bezier(0.22, 1, 0.36, 1);
     --bs-font-sans-serif: 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
 }
@@ -296,11 +298,11 @@ a {
 
 /* Hero Engineering Directory Card */
 .pub-index-card {
-    background-color: rgba(15, 28, 49, 0.9);
-    border: 1px solid rgba(197, 165, 109, 0.28);
+    background-color: rgba(4, 29, 52, 0.88);
+    border: 1px solid rgba(200, 138, 54, 0.34);
     border-radius: 16px;
     padding: 1.5rem;
-    box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 24px 48px -18px rgba(4, 29, 52, 0.55);
 }
 
 .pub-index-row {
@@ -394,7 +396,7 @@ a {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #9A7B42;
+    color: var(--pub-gold-deep);
     margin-bottom: 0.5rem;
 }
 
@@ -593,7 +595,7 @@ a {
     inset: 0;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(197, 165, 109, 0.16), transparent 65%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 138, 54, 0.16), transparent 65%);
     transition: opacity 260ms ease;
     border-radius: inherit;
 }
@@ -605,18 +607,18 @@ a {
 .pub-hero-3d-canvas {
     position: relative;
     border-radius: 20px;
-    background: linear-gradient(145deg, rgba(19, 36, 62, 0.92) 0%, rgba(9, 19, 36, 0.96) 100%);
-    border: 1px solid rgba(197, 165, 109, 0.32);
+    background: linear-gradient(145deg, rgba(10, 52, 88, 0.94) 0%, rgba(4, 29, 52, 0.98) 100%);
+    border: 1px solid rgba(200, 138, 54, 0.42);
     padding: 1.5rem;
-    box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 32px 64px -20px rgba(4, 29, 52, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     transform-style: preserve-3d;
 }
 
 .pub-hero-svg-frame {
     position: relative;
     border-radius: 14px;
-    background: radial-gradient(circle at 50% 45%, rgba(197, 165, 109, 0.14), rgba(7, 16, 30, 0.85) 72%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: radial-gradient(circle at 50% 45%, rgba(200, 138, 54, 0.16), rgba(4, 29, 52, 0.88) 72%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1rem;
     overflow: hidden;
     margin-bottom: 1.15rem;
@@ -690,12 +692,12 @@ a {
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #0B172A 0%, #1F3048 100%);
+    background: linear-gradient(135deg, var(--pub-navy) 0%, var(--pub-slate) 100%);
     color: var(--pub-gold-bright);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(197, 165, 109, 0.35);
+    border: 1px solid rgba(200, 138, 54, 0.42);
     transition: transform var(--pub-ease), background-color var(--pub-ease);
 }
 
