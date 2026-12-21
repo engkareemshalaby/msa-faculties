@@ -14,28 +14,45 @@
     @endif
 </head>
 <body>
-<div class="msa-auth-wrapper">
-    <div class="msa-auth-card">
-        <div class="p-4 text-white" style="background: linear-gradient(135deg, #071528 0%, #0B1F3A 100%); border-bottom: 3px solid #C8A45D;">
-            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                <img src="{{ asset(config('cms.branding.logo_wide')) }}"
-                     alt="{{ __('cms.app.university') }}"
-                     class="msa-auth-logo-wide">
-                @php($nextLocale = ($currentLocale ?? 'en') === 'ar' ? 'en' : 'ar')
-                <a href="{{ route('locale.switch', $nextLocale) }}" class="btn btn-sm btn-outline-light flex-shrink-0">
-                    {{ $nextLocale === 'ar' ? 'العربية' : 'EN' }}
-                </a>
+<div class="msa-auth-page">
+    <div class="msa-auth-brand-pane d-none d-lg-flex">
+        <div>
+            <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="{{ __('cms.app.university') }}" class="msa-auth-logo-wide">
+        </div>
+        <div style="max-width: 420px;">
+            <div class="small text-uppercase fw-semibold mb-2" style="color: var(--msa-gold); letter-spacing: 0.08em;">
+                {{ __('cms.app.name') }}
             </div>
-            <h1 class="h5 fw-bold mb-1">@yield('auth_heading')</h1>
-            <p class="small text-white-50 mb-0">@yield('auth_subheading')</p>
+            <h2 class="h3 fw-bold text-white mb-3">{{ __('cms.app.subtitle') }}</h2>
+            <p class="small mb-0" style="color: #94A3B8; line-height: 1.7;">
+                {{ __('cms.app.demo_notice') }}
+            </p>
+        </div>
+        <div class="small" style="color: #64748B;">
+            &copy; {{ date('Y') }} {{ __('cms.app.university') }}
+        </div>
+    </div>
+
+    <div class="msa-auth-form-pane">
+        <div class="w-100 d-flex justify-content-between align-items-center mb-4" style="max-width: 420px;">
+            <img src="{{ asset(config('cms.branding.logo_compact')) }}" alt="{{ __('cms.app.university') }}" class="d-lg-none" style="height: 40px; width: auto;">
+            <span class="d-none d-lg-inline small text-muted">{{ __('cms.app.university') }}</span>
+            @php($nextLocale = ($currentLocale ?? 'en') === 'ar' ? 'en' : 'ar')
+            <a href="{{ route('locale.switch', $nextLocale) }}" class="btn btn-sm btn-secondary-surface">
+                <x-ui.icon name="globe" class="msa-icon msa-icon-sm" />
+                <span>{{ $nextLocale === 'ar' ? 'العربية' : 'English' }}</span>
+            </a>
         </div>
 
-        <div class="p-4">
+        <div class="msa-auth-box">
+            <h1 class="h4 fw-bold mb-1">@yield('auth_heading')</h1>
+            <p class="small text-muted mb-4">@yield('auth_subheading')</p>
+
             @if(session('status'))
-                <div class="alert alert-success small">{{ session('status') }}</div>
+                <div class="alert alert-success small border-0 mb-3">{{ session('status') }}</div>
             @endif
             @if($errors->any())
-                <div class="alert alert-danger small">
+                <div class="alert alert-danger small border-0 mb-3">
                     <ul class="mb-0 ps-3">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>

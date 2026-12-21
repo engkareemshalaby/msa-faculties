@@ -116,6 +116,26 @@ class DashboardAnalyticsService
         $activeFacultyId = $filterFacultyId ?? $this->tenantContext->facultyId();
         $integrations = $this->integrationStatuses($activeFacultyId);
 
+        $pendingPages = Page::query()->with('faculty')->whereIn('faculty_id', $facultyIds)->where('status', 'pending_review')->latest('updated_at')->limit(4)->get()
+            ->map(fn (Page $p): array => ['type' => __('cms.nav.pages'), 'title' => $p->translated('title'), 'faculty' => $p->faculty?->code, 'updated_at' => $p->updated_at, 'url' => route('admin.pages.edit', $p)]);
+        $pendingNews = News::query()->with('faculty')->whereIn('faculty_id', $facultyIds)->where('status', 'pending_review')->latest('updated_at')->limit(4)->get()
+            ->map(fn (News $n): array => ['type' => __('cms.nav.news'), 'title' => $n->translated('title'), 'faculty' => $n->faculty?->code, 'updated_at' => $n->updated_at, 'url' => route('admin.news.edit', $n)]);
+        $pendingEvents = Event::query()->with('faculty')->whereIn('faculty_id', $facultyIds)->where('status', 'pending_review')->latest('updated_at')->limit(4)->get()
+            ->map(fn (Event $e): array => ['type' => __('cms.nav.events'), 'title' => $e->translated('title'), 'faculty' => $e->faculty?->code, 'updated_at' => $e->updated_at, 'url' => route('admin.events.edit', $e)]);
+
+        $pendingItems = $pendingPages->merge($pendingNews)->merge($pendingEvents)
+            ->sortByDesc('updated_at')->take(6)->values();
+
+        $recentPages = Page::query()->with('faculty')->whereIn('faculty_id', $facultyIds)->latest('updated_at')->limit(3)->get()
+            ->map(fn (Page $p): array => ['type' => __('cms.nav.pages'), 'title' => $p->translated('title'), 'faculty' => $p->faculty?->code, 'status' => $p->status, 'updated_at' => $p->updated_at, 'url' => route('admin.pages.edit', $p)]);
+        $recentNews = News::query()->with('faculty')->whereIn('faculty_id', $facultyIds)->latest('updated_at')->limit(3)->get()
+            ->map(fn (News $n): array => ['type' => __('cms.nav.news'), 'title' => $n->translated('title'), 'faculty' => $n->faculty?->code, 'status' => $n->status, 'updated_at' => $n->updated_at, 'url' => route('admin.news.edit', $n)]);
+        $recentEvents = Event::query()->with('faculty')->whereIn('faculty_id', $facultyIds)->latest('updated_at')->limit(3)->get()
+            ->map(fn (Event $e): array => ['type' => __('cms.nav.events'), 'title' => $e->translated('title'), 'faculty' => $e->faculty?->code, 'status' => $e->status, 'updated_at' => $e->updated_at, 'url' => route('admin.events.edit', $e)]);
+
+        $recentlyUpdated = $recentPages->merge($recentNews)->merge($recentEvents)
+            ->sortByDesc('updated_at')->take(6)->values();
+
         return [
             'kpis' => $kpis,
             'trend' => [
@@ -143,6 +163,8 @@ class DashboardAnalyticsService
             'facultyComparison' => $facultyComparison,
             'recentActivity' => $recentActivity,
             'upcomingEvents' => $upcomingEvents,
+            'pendingItems' => $pendingItems,
+            'recentlyUpdated' => $recentlyUpdated,
             'integrations' => $integrations,
             'range' => $range,
         ];

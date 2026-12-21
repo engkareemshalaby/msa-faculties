@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ $isRtl ?? false ? 'rtl' : 'ltr' }}" data-bs-theme="{{ auth()->user()?->theme ?? 'light' }}">
+<html lang="{{ app()->getLocale() }}" dir="{{ ($isRtl ?? false) ? 'rtl' : 'ltr' }}" data-bs-theme="{{ auth()->user()?->theme ?? 'light' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,24 +16,38 @@
 
     @stack('styles')
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-<div class="app-wrapper">
-    {{-- Top Navigation Bar --}}
-    <nav class="app-header navbar navbar-expand msa-header">
-        <div class="container-fluid">
-            <ul class="navbar-nav align-items-center gap-2">
-                <li class="nav-item">
-                    <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar">
-                        <i class="fa-solid fa-bars"></i>
-                    </a>
-                </li>
+<body>
+<div class="msa-shell">
+    {{-- Mobile Backdrop --}}
+    <div class="msa-rail-backdrop" data-msa-drawer-close></div>
 
-                {{-- Faculty Context Switcher --}}
+    {{-- Custom Navigation Rail --}}
+    @include('admin.partials.sidebar')
+
+    {{-- Main Workspace Stage --}}
+    <div class="msa-main-stage">
+        {{-- Compact Topbar --}}
+        <header class="msa-topbar">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <button type="button" class="msa-topbar-btn" data-msa-rail-toggle aria-label="{{ __('cms.ui.toggle_navigation') }}" title="{{ __('cms.ui.collapse_sidebar') }}">
+                    <x-ui.icon name="sidebar" class="msa-icon" />
+                </button>
+
+                {{-- Global Search --}}
+                <form action="{{ route('admin.search') }}" method="GET" class="msa-topbar-search d-none d-md-block">
+                    <span class="msa-search-leading"><x-ui.icon name="search" class="msa-icon msa-icon-sm" /></span>
+                    <input id="msaGlobalSearchInput" type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('cms.app.search_placeholder') }}" autocomplete="off">
+                    <span class="msa-kbd">/</span>
+                </form>
+            </div>
+
+            <div class="d-flex align-items-center gap-1 gap-sm-2">
+                {{-- Topbar Faculty Switcher --}}
                 @if(isset($accessibleFaculties))
-                <li class="nav-item dropdown">
-                    <button class="msa-faculty-pill dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="msa-faculty-dot" style="background-color: {{ $currentFaculty?->secondary_color ?? '#C8A45D' }};"></span>
-                        <span class="text-truncate" style="max-width: 210px;">
+                <div class="dropdown">
+                    <button type="button" class="msa-tenant-switcher" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="msa-tenant-dot" style="background-color: {{ $currentFaculty?->secondary_color ?? '#C5A56D' }};"></span>
+                        <span class="text-truncate d-none d-sm-inline" style="max-width: 180px;">
                             @if($isAllFacultiesView ?? false)
                                 {{ __('cms.app.all_faculties') }}
                             @elseif($currentFaculty)
@@ -42,188 +56,178 @@
                                 {{ __('cms.app.switch_faculty') }}
                             @endif
                         </span>
+                        <x-ui.icon name="chevron-down" class="msa-icon msa-icon-sm text-muted" />
                     </button>
-                    <div class="dropdown-menu shadow-lg border-0 p-2" style="min-width: 280px;">
-                        <div class="px-2 py-1 small text-uppercase text-muted fw-semibold">{{ __('cms.app.switch_faculty') }}</div>
+                    <div class="dropdown-menu dropdown-menu-end" style="min-width: 270px;">
+                        <div class="px-2 py-1 text-uppercase text-muted fw-semibold" style="font-size:0.68rem;">{{ __('cms.app.switch_faculty') }}</div>
                         @if(auth()->user()?->hasGlobalAccess())
                             <form method="POST" action="{{ route('admin.context.faculty') }}">
                                 @csrf
                                 <input type="hidden" name="faculty_id" value="all">
-                                <button type="submit" class="dropdown-item rounded d-flex align-items-center justify-content-between py-2 {{ ($isAllFacultiesView ?? false) ? 'active' : '' }}">
-                                    <span><i class="fa-solid fa-building-columns me-2"></i>{{ __('cms.app.all_faculties') }}</span>
-                                    @if($isAllFacultiesView ?? false)<i class="fa-solid fa-check small"></i>@endif
+                                <button type="submit" class="dropdown-item justify-content-between {{ ($isAllFacultiesView ?? false) ? 'active' : '' }}">
+                                    <span class="d-flex align-items-center gap-2">
+                                        <x-ui.icon name="faculties" class="msa-icon msa-icon-sm" />
+                                        <span>{{ __('cms.app.all_faculties') }}</span>
+                                    </span>
+                                    @if($isAllFacultiesView ?? false)<x-ui.icon name="check" class="msa-icon msa-icon-sm" />@endif
                                 </button>
                             </form>
-                            <div class="dropdown-divider my-1"></div>
+                            <hr class="dropdown-divider my-1">
                         @endif
                         @foreach($accessibleFaculties as $fac)
                             <form method="POST" action="{{ route('admin.context.faculty') }}">
                                 @csrf
                                 <input type="hidden" name="faculty_id" value="{{ $fac->id }}">
-                                <button type="submit" class="dropdown-item rounded d-flex align-items-center justify-content-between py-2 {{ ($currentFaculty?->id === $fac->id) ? 'active' : '' }}">
+                                <button type="submit" class="dropdown-item justify-content-between {{ ($currentFaculty?->id === $fac->id) ? 'active' : '' }}">
                                     <span class="d-flex align-items-center gap-2 text-truncate">
-                                        <span class="msa-faculty-dot" style="background-color: {{ $fac->secondary_color }};"></span>
+                                        <span class="msa-tenant-dot" style="background-color: {{ $fac->secondary_color }};"></span>
                                         <span class="text-truncate">{{ $fac->translated('name') }}</span>
                                     </span>
-                                    <span class="badge text-bg-light border small">{{ $fac->code }}</span>
+                                    <span class="msa-faculty-chip">{{ $fac->code }}</span>
                                 </button>
                             </form>
                         @endforeach
                     </div>
-                </li>
+                </div>
                 @endif
 
-                {{-- Global Search --}}
-                <li class="nav-item d-none d-md-block ms-2">
-                    <form action="{{ route('admin.search') }}" method="GET" class="msa-search-box">
-                        <i class="fa-solid fa-magnifying-glass msa-search-icon"></i>
-                        <input type="search" name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ __('cms.app.search_placeholder') }}">
-                    </form>
-                </li>
-            </ul>
+                {{-- Language Selector --}}
+                @php($nextLocale = ($currentLocale ?? 'en') === 'ar' ? 'en' : 'ar')
+                <a href="{{ route('locale.switch', $nextLocale) }}" class="msa-topbar-btn" title="{{ __('cms.fields.locale') }}">
+                    <x-ui.icon name="globe" class="msa-icon" />
+                    <span class="d-none d-lg-inline">{{ $nextLocale === 'ar' ? 'العربية' : 'EN' }}</span>
+                </a>
 
-            <ul class="navbar-nav ms-auto align-items-center gap-1">
-                {{-- Locale Switcher --}}
-                <li class="nav-item">
-                    @php($nextLocale = ($currentLocale ?? 'en') === 'ar' ? 'en' : 'ar')
-                    <a href="{{ route('locale.switch', $nextLocale) }}" class="nav-link fw-semibold small px-2" title="{{ __('cms.fields.locale') }}">
-                        <i class="fa-solid fa-globe me-1"></i>
-                        {{ $nextLocale === 'ar' ? 'العربية' : 'EN' }}
-                    </a>
-                </li>
-
-                {{-- Theme Switcher --}}
-                <li class="nav-item">
-                    <button type="button" class="nav-link btn btn-link px-2" data-msa-theme-toggle title="{{ __('cms.actions.toggle_theme') }}">
-                        <i data-msa-theme-icon class="fa-solid fa-moon"></i>
-                    </button>
-                </li>
+                {{-- Light/Dark Toggle --}}
+                <button type="button" class="msa-topbar-btn" data-msa-theme-toggle title="{{ __('cms.actions.toggle_theme') }}" aria-label="{{ __('cms.actions.toggle_theme') }}">
+                    <span data-msa-theme-moon><x-ui.icon name="moon" class="msa-icon" /></span>
+                    <span data-msa-theme-sun class="d-none"><x-ui.icon name="sun" class="msa-icon" /></span>
+                </button>
 
                 {{-- Notifications Dropdown --}}
-                <li class="nav-item dropdown">
-                    <a class="nav-link position-relative px-2" data-bs-toggle="dropdown" href="#" role="button" aria-label="Notifications">
-                        <i class="fa-regular fa-bell"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-end shadow border-0 p-2" style="min-width: 280px;">
-                        <div class="px-2 py-1 fw-semibold small border-bottom mb-1">{{ __('cms.dashboard.recent_activity') }}</div>
-                        <a href="{{ route('admin.activity-logs.index') }}" class="dropdown-item small rounded py-2">
-                            <i class="fa-solid fa-clock-rotate-left me-2 text-muted"></i>{{ __('cms.nav.activity_logs') }}
-                        </a>
-                        <a href="{{ route('admin.news.index', ['status' => 'pending_review']) }}" class="dropdown-item small rounded py-2">
-                            <i class="fa-solid fa-hourglass-half me-2 text-warning"></i>{{ __('cms.dashboard.pending_reviews') }}
-                        </a>
-                    </div>
-                </li>
-
-                {{-- User Profile Menu --}}
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown" href="#" role="button">
-                        <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white"
-                              style="width:32px;height:32px;background:var(--msa-navy);font-size:0.78rem;">
-                            {{ strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
-                        </span>
-                        <span class="d-none d-lg-inline small fw-semibold">{{ auth()->user()->name }}</span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-2" style="min-width: 220px;">
-                        <li class="px-2 py-2 border-bottom mb-1">
-                            <div class="fw-semibold small">{{ auth()->user()->name }}</div>
-                            <div class="text-muted" style="font-size:0.74rem;">{{ auth()->user()->email }}</div>
-                        </li>
-                        <li>
-                            <a class="dropdown-item rounded py-2 small" href="{{ route('admin.profile.edit') }}">
-                                <i class="fa-regular fa-user me-2"></i>{{ __('cms.nav.profile') }}
+                <div class="dropdown">
+                    <button type="button" class="msa-topbar-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ __('cms.ui.notifications') }}">
+                        <x-ui.icon name="bell" class="msa-icon" />
+                        <span class="msa-notif-dot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end" style="min-width: 260px;">
+                        <div class="px-2 py-1 fw-semibold small border-bottom mb-1">{{ __('cms.ui.notifications') }}</div>
+                        @if(auth()->user()->hasPermission('news.view'))
+                            <a href="{{ route('admin.news.index', ['status' => 'pending_review']) }}" class="dropdown-item">
+                                <x-ui.icon name="clock" class="msa-icon msa-icon-sm text-warning" />
+                                <span>{{ __('cms.dashboard.pending_reviews') }} ({{ __('cms.nav.news') }})</span>
                             </a>
-                        </li>
-                        <li><hr class="dropdown-divider my-1"></li>
-                        <li>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="dropdown-item rounded py-2 small text-danger">
-                                    <i class="fa-solid fa-right-from-bracket me-2"></i>{{ __('cms.nav.logout') }}
-                                </button>
-                            </form>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </nav>
+                        @endif
+                        @if(auth()->user()->hasPermission('pages.view'))
+                            <a href="{{ route('admin.pages.index', ['status' => 'pending_review']) }}" class="dropdown-item">
+                                <x-ui.icon name="pages" class="msa-icon msa-icon-sm text-warning" />
+                                <span>{{ __('cms.dashboard.pending_reviews') }} ({{ __('cms.nav.pages') }})</span>
+                            </a>
+                        @endif
+                        @if(auth()->user()->hasPermission('activity_logs.view'))
+                            <a href="{{ route('admin.activity-logs.index') }}" class="dropdown-item">
+                                <x-ui.icon name="activity" class="msa-icon msa-icon-sm text-muted" />
+                                <span>{{ __('cms.nav.activity_logs') }}</span>
+                            </a>
+                        @endif
+                    </div>
+                </div>
 
-    {{-- Sidebar --}}
-    @include('admin.partials.sidebar')
+                {{-- Profile Dropdown --}}
+                <div class="dropdown">
+                    <button type="button" class="msa-topbar-btn ps-1 pe-2" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="msa-avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+                        <span class="d-none d-xl-inline fw-semibold text-body text-truncate" style="max-width: 140px;">{{ auth()->user()->name }}</span>
+                        <x-ui.icon name="chevron-down" class="msa-icon msa-icon-sm text-muted d-none d-xl-inline" />
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end" style="min-width: 230px;">
+                        <div class="px-2 py-2 border-bottom mb-1">
+                            <div class="fw-semibold small text-truncate">{{ auth()->user()->name }}</div>
+                            <div class="text-muted text-truncate" style="font-size:0.74rem;">{{ auth()->user()->email }}</div>
+                        </div>
+                        <a href="{{ route('admin.profile.edit') }}" class="dropdown-item">
+                            <x-ui.icon name="user" class="msa-icon msa-icon-sm" />
+                            <span>{{ __('cms.nav.profile') }}</span>
+                        </a>
+                        <hr class="dropdown-divider my-1">
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="dropdown-item text-danger">
+                                <x-ui.icon name="logout" class="msa-icon msa-icon-sm" />
+                                <span>{{ __('cms.nav.logout') }}</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-    {{-- Main Content --}}
-    <main class="app-main">
-        <div class="app-content-header pt-3 pb-1">
-            <div class="container-fluid">
-                <div class="msa-page-header">
+        {{-- Page Content --}}
+        <main class="msa-content">
+            @hasSection('page_title')
+                <div class="msa-page-head">
                     <div>
-                        <nav class="msa-breadcrumb" aria-label="breadcrumb">
+                        <nav class="msa-breadcrumbs" aria-label="breadcrumb">
                             <a href="{{ route('admin.dashboard') }}">{{ __('cms.nav.dashboard') }}</a>
-                            @hasSection('breadcrumbs')
-                                @yield('breadcrumbs')
-                            @endif
+                            @yield('breadcrumbs')
                         </nav>
-                        <h1 class="msa-page-title">@yield('page_title', __('cms.nav.dashboard'))</h1>
+                        <h1 class="msa-page-heading">@yield('page_title')</h1>
                         @hasSection('page_subtitle')
-                            <p class="text-muted small mb-0 mt-1">@yield('page_subtitle')</p>
+                            <p class="msa-page-subtitle">@yield('page_subtitle')</p>
                         @endif
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         @yield('page_actions')
                     </div>
                 </div>
+            @endif
+
+            {{-- Flash Notifications --}}
+            @if(session('success'))
+                <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm mb-4" role="alert">
+                    <x-ui.icon name="check" class="msa-icon msa-icon-sm" />
+                    <span class="small fw-medium">{{ session('success') }}</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('cms.actions.close') }}"></button>
+                </div>
+            @endif
+
+            @if(session('warning'))
+                <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm mb-4 small" role="alert">
+                    {{ session('warning') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('cms.actions.close') }}"></button>
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4 small" role="alert">
+                    {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('cms.actions.close') }}"></button>
+                </div>
+            @endif
+
+            @if($errors->any())
+                <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4 small" role="alert">
+                    <ul class="mb-0 ps-3">
+                        @foreach($errors->all() as $err)
+                            <li>{{ $err }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('cms.actions.close') }}"></button>
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+
+        {{-- Restrained Footer --}}
+        <footer class="msa-footer">
+            <div class="d-flex align-items-center gap-2">
+                <img src="{{ asset(config('cms.branding.logo_compact')) }}" alt="{{ __('cms.app.university') }}" class="msa-footer-crest">
+                <span><strong>{{ __('cms.app.university') }}</strong> &middot; {{ __('cms.app.subtitle') }}</span>
             </div>
-        </div>
-
-        <div class="app-content pb-4">
-            <div class="container-fluid">
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
-                        <i class="fa-solid fa-circle-check me-2"></i>{{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-
-                @if(session('warning'))
-                    <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm" role="alert">
-                        <i class="fa-solid fa-triangle-exclamation me-2"></i>{{ session('warning') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-
-                @if(session('error'))
-                    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
-                        <i class="fa-solid fa-circle-exclamation me-2"></i>{{ session('error') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-
-                @if($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
-                        <ul class="mb-0 ps-3">
-                            @foreach($errors->all() as $err)
-                                <li>{{ $err }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-
-                @yield('content')
-            </div>
-        </div>
-    </main>
-
-    <footer class="app-footer small text-muted d-flex flex-wrap justify-content-between align-items-center py-2 px-3">
-        <div class="d-flex align-items-center gap-2">
-            <img src="{{ asset(config('cms.branding.logo_compact')) }}" alt="{{ __('cms.app.university') }}" class="msa-footer-crest">
-            <span><strong>{{ __('cms.app.university') }}</strong> — {{ __('cms.app.subtitle') }}</span>
-        </div>
-        <div>
-            {{ __('cms.app.demo_notice') }}
-        </div>
-    </footer>
+            <div>{{ __('cms.app.demo_notice') }}</div>
+        </footer>
+    </div>
 </div>
 
 @include('admin.partials.media-picker-modal')
