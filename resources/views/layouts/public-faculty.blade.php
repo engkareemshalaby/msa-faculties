@@ -111,9 +111,10 @@
                 @else
                     <li><a href="{{ $faculty->publicUrl('about') }}" class="pub-nav-link">{{ $isAr ? 'عن الكلية' : 'About' }}</a></li>
                     <li><a href="{{ $faculty->publicUrl('programs') }}" class="pub-nav-link">{{ $isAr ? 'البرامج' : 'Programs' }}</a></li>
-                    <li><a href="{{ $faculty->publicUrl('facilities') }}" class="pub-nav-link">{{ $isAr ? 'المعامل' : 'Laboratories' }}</a></li>
+                    <li><a href="{{ $faculty->publicUrl('facilities') }}" class="pub-nav-link">{{ $isAr ? 'المعامل' : 'Labs' }}</a></li>
+                    <li><a href="{{ $faculty->publicUrl('research') }}" class="pub-nav-link">{{ $isAr ? 'الأبحاث' : 'Research' }}</a></li>
+                    <li><a href="{{ $faculty->publicUrl('staff') }}" class="pub-nav-link">{{ $isAr ? 'هيئة التدريس' : 'Faculty' }}</a></li>
                     <li><a href="{{ $faculty->publicUrl('news') }}" class="pub-nav-link">{{ $isAr ? 'الأخبار' : 'News' }}</a></li>
-                    <li><a href="{{ $faculty->publicUrl('events') }}" class="pub-nav-link">{{ $isAr ? 'الفعاليات' : 'Events' }}</a></li>
                 @endif
             </ul>
         </nav>
@@ -147,48 +148,95 @@
         </div>
 
         <div class="row g-4 g-lg-5 py-5">
-            <div class="col-lg-5">
-                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'تصفح الكلية' : 'Explore the Faculty' }}</div>
-                <div class="d-flex flex-column">
-                    <a href="{{ $faculty->publicUrl() }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'الرئيسية' : 'Home' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl('about') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'عن الكلية والاعتماد' : 'About & Accreditation' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl('programs') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'البرامج الأكاديمية' : 'Academic Programs' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl('facilities') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'المعامل والاستوديوهات' : 'Labs & Facilities' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl('news') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'الأخبار والبيانات' : 'Digital Newsroom' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl('events') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'الفعاليات والندوات' : 'Events & Calendar' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    @foreach($navPages->take(3) as $cmsNavPage)
-                        <a href="{{ $faculty->publicUrl('p/'.$cmsNavPage->slug_en) }}" class="ed-fs-mega-link"><span>{{ $cmsNavPage->translated('title') }}</span><span class="ed-fs-arrow">&rarr;</span></a>
-                    @endforeach
-                </div>
-            </div>
-
+            {{-- Level 1: Multilevel Category Triggers --}}
             <div class="col-lg-4">
-                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'الأقسام والبرامج' : 'Degree Programs' }}</div>
-                <div class="d-flex flex-column gap-2">
-                    @foreach($navPrograms as $idx => $prog)
-                        <a href="{{ $faculty->publicUrl('programs/'.$prog->slug_en) }}" class="pub-index-row">
-                            <span class="d-flex align-items-center gap-2 min-w-0">
-                                <span class="font-monospace small" style="color: var(--pub-accent);">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                <span class="small fw-semibold text-truncate">{{ $prog->translated('name') }}</span>
-                            </span>
-                            <span class="pub-code-pill">{{ $prog->code }}</span>
-                        </a>
-                    @endforeach
+                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'الأقسام الرئيسية' : 'Explore Sections' }}</div>
+                <div class="d-flex flex-column" role="tablist" aria-label="Multilevel navigation categories">
+                    <button type="button" class="ed-fs-cat-btn is-active" data-fs-tab="academics" role="tab" aria-selected="true">
+                        <span>{{ $isAr ? 'الدراسة والبرامج' : 'Academics & Degrees' }}</span>
+                        <span class="ed-fs-arrow">&rarr;</span>
+                    </button>
+                    <button type="button" class="ed-fs-cat-btn" data-fs-tab="research" role="tab" aria-selected="false">
+                        <span>{{ $isAr ? 'المعامل والأبحاث والأساتذة' : 'Labs, Research & Staff' }}</span>
+                        <span class="ed-fs-arrow">&rarr;</span>
+                    </button>
+                    <button type="button" class="ed-fs-cat-btn" data-fs-tab="campus" role="tab" aria-selected="false">
+                        <span>{{ $isAr ? 'عن الكلية والأخبار والفعاليات' : 'About, News & Events' }}</span>
+                        <span class="ed-fs-arrow">&rarr;</span>
+                    </button>
+                </div>
+
+                <div class="mt-4 pt-3 d-flex flex-wrap gap-2">
+                    <a href="{{ route('locale.switch', $nextLocale) }}" class="ed-btn-outline ed-btn-outline-light py-2 px-3 small">
+                        {{ $isAr ? 'Switch to English' : 'التحويل إلى العربية' }}
+                    </a>
                 </div>
             </div>
 
-            <div class="col-lg-3">
-                <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--pub-accent);">
-                    <div>
-                        <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'القبول والتواصل' : 'Admissions' }}</div>
-                        <h3 class="h4 fw-bold text-white mb-2">{{ $isAr ? 'انضم إلى '.$faculty->translated('short_name') : 'Study at '.$faculty->translated('short_name') }}</h3>
-                        <p class="small text-white-50 mb-4">{{ $ukPartner }}</p>
-                        <div class="small text-white-50 mb-4 d-flex flex-column gap-1">
-                            @if($faculty->email)<div>{{ $faculty->email }}</div>@endif
-                            @if($faculty->phone)<div>{{ $faculty->phone }}</div>@endif
-                        </div>
+            {{-- Level 2: Dynamic Sub-Navigation Panel --}}
+            <div class="col-lg-5">
+                <div data-fs-panel="academics">
+                    <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'البرامج والتخصصات الأكاديمية' : 'Degree Programs & Tracks' }}</div>
+                    <div class="d-flex flex-column gap-2 mb-3">
+                        <a href="{{ $faculty->publicUrl('programs') }}" class="pub-index-row" style="border-color: var(--pub-accent);">
+                            <span class="small fw-bold text-white">{{ $isAr ? 'عرض دليل البرامج الكامل' : 'All Academic Programs Directory' }}</span>
+                            <span style="color: var(--pub-accent);">&rarr;</span>
+                        </a>
+                        @foreach($navPrograms as $idx => $prog)
+                            <a href="{{ $faculty->publicUrl('programs/'.$prog->slug_en) }}" class="pub-index-row">
+                                <span class="d-flex align-items-center gap-2 min-w-0">
+                                    <span class="font-monospace small" style="color: var(--pub-accent);">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="small fw-semibold text-truncate">{{ $prog->translated('name') }}</span>
+                                </span>
+                                <span class="pub-code-pill">{{ $prog->code }}</span>
+                            </a>
+                        @endforeach
                     </div>
-                    <a href="{{ $faculty->publicUrl() }}#apply" class="ed-btn-accent w-100 justify-content-center">{{ $isAr ? 'تقدّم الآن' : 'Apply Now' }} &rarr;</a>
+                </div>
+
+                <div data-fs-panel="research" class="d-none">
+                    <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'البحث العلمي والمعامل وهيئة التدريس' : 'Research, Facilities & Faculty' }}</div>
+                    <div class="d-flex flex-column">
+                        <a href="{{ $faculty->publicUrl('facilities') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'المعامل والاستوديوهات والمرافق' : 'Laboratories & Facilities' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        <a href="{{ $faculty->publicUrl('research') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'الأبحاث المحكمة ومشاريع الطلاب' : 'Applied Research & Projects' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        <a href="{{ $faculty->publicUrl('staff') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'القيادة وهيئة التدريس' : 'Leadership & Academic Staff' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                    </div>
+                </div>
+
+                <div data-fs-panel="campus" class="d-none">
+                    <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'الهوية والأخبار والفعاليات' : 'Institutional & Campus Life' }}</div>
+                    <div class="d-flex flex-column">
+                        <a href="{{ $faculty->publicUrl() }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'الصفحة الرئيسية للكلية' : 'Faculty Home' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        <a href="{{ $faculty->publicUrl('about') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'عن الكلية وشهادات الاعتماد' : 'About & Accreditation Dossier' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        <a href="{{ $faculty->publicUrl('news') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'المجلة الرقمية والأخبار' : 'Digital Newsroom' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        <a href="{{ $faculty->publicUrl('events') }}" class="ed-fs-mega-link"><span>{{ $isAr ? 'الفعاليات والمؤتمرات' : 'Events & Seminars' }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        @foreach($navPages->take(3) as $cmsNavPage)
+                            <a href="{{ $faculty->publicUrl('p/'.$cmsNavPage->slug_en) }}" class="ed-fs-mega-link"><span>{{ $cmsNavPage->translated('title') }}</span><span class="ed-fs-arrow">&rarr;</span></a>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            {{-- Level 3: Visual Admissions & Campus Card --}}
+            <div class="col-lg-3">
+                <div class="rounded-4 overflow-hidden h-100 d-flex flex-column justify-content-between" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--pub-accent);">
+                    @if($faculty->heroImageUrl())
+                        <div style="aspect-ratio: 16/9; overflow: hidden;">
+                            <img src="{{ $faculty->heroImageUrl() }}" alt="{{ $faculty->translated('name') }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy">
+                        </div>
+                    @endif
+                    <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
+                        <div>
+                            <div class="ed-kicker ed-kicker-light mb-2">{{ $isAr ? 'القبول والتواصل' : 'Admissions' }}</div>
+                            <h3 class="h5 fw-bold text-white mb-2">{{ $isAr ? 'انضم إلى '.$faculty->translated('short_name') : 'Study at '.$faculty->translated('short_name') }}</h3>
+                            <p class="small mb-3" style="color: #E2E8F0;">{{ $ukPartner }}</p>
+                            <div class="small mb-4 d-flex flex-column gap-1" style="color: #CBD5E1;">
+                                @if($faculty->email)<div>{{ $faculty->email }}</div>@endif
+                                @if($faculty->phone)<div>{{ $faculty->phone }}</div>@endif
+                            </div>
+                        </div>
+                        <a href="{{ $faculty->publicUrl() }}#apply" class="ed-btn-accent w-100 justify-content-center">{{ $isAr ? 'تقدّم الآن' : 'Apply Now' }} &rarr;</a>
+                    </div>
                 </div>
             </div>
         </div>

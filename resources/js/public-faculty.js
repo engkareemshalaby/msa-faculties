@@ -44,6 +44,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') toggleFsMenu(false);
     });
 
+    // Multilevel Fullscreen Menu Category Switcher
+    const fsTabs = document.querySelectorAll('[data-fs-tab]');
+    const fsPanels = document.querySelectorAll('[data-fs-panel]');
+    fsTabs.forEach((tab) => {
+        const activateTab = () => {
+            const target = tab.getAttribute('data-fs-tab');
+            fsTabs.forEach((t) => {
+                const isActive = t === tab;
+                t.classList.toggle('is-active', isActive);
+                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            fsPanels.forEach((panel) => {
+                panel.classList.toggle('d-none', panel.getAttribute('data-fs-panel') !== target);
+            });
+        };
+        tab.addEventListener('click', activateTab);
+        tab.addEventListener('mouseenter', activateTab);
+    });
+
     // 3. Interactive Programs Filter Pills & Editorial Index Hover Preview
     const filterButtons = document.querySelectorAll('[data-program-filter]');
     const programRows = document.querySelectorAll('[data-program-code]');

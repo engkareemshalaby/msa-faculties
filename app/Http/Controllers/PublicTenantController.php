@@ -146,6 +146,41 @@ class PublicTenantController extends Controller
         ]));
     }
 
+    public function researchIndex(): View
+    {
+        $faculty = $this->requireFaculty();
+        $researchList = Research::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with('department')
+            ->orderByDesc('publication_year')
+            ->paginate(10);
+
+        return view('public.pages.research-index', array_merge($this->sharedShellData($faculty), [
+            'researchList' => $researchList,
+        ]));
+    }
+
+    public function staffIndex(): View
+    {
+        $faculty = $this->requireFaculty();
+        $departments = Department::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('sort_order')
+            ->get();
+        $facultyMembers = $faculty->users()
+            ->where('users.is_active', true)
+            ->orderBy('users.name')
+            ->limit(12)
+            ->get();
+
+        return view('public.pages.staff-index', array_merge($this->sharedShellData($faculty), [
+            'departments' => $departments,
+            'facultyMembers' => $facultyMembers,
+        ]));
+    }
+
     public function program(string $facultySlug, string $programSlug): View
     {
         $faculty = $this->requireFaculty();

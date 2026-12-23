@@ -6,6 +6,7 @@ use App\Models\AcademicProgram;
 use App\Models\Faculty;
 use App\Models\Media;
 use App\Models\MediaFolder;
+use App\Models\News;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -68,9 +69,11 @@ class OfficialMsaMediaSeeder extends Seeder
                 'MSE' => ['images/faculties/official/eng-mse.webp', 'Mechatronics Systems & Embedded Control', 'هندسة نظم الميكاترونكس والتحكم'],
             ];
 
+            $engMediaByCode = [];
             foreach ($engMajors as $code => [$path, $en, $ar]) {
                 $media = $registerMedia($eng, $path, $en, $ar, ['official', 'program', strtolower($code)]);
                 if ($media) {
+                    $engMediaByCode[$code] = $media;
                     AcademicProgram::query()
                         ->where('faculty_id', $eng->id)
                         ->where('code', $code)
@@ -80,10 +83,38 @@ class OfficialMsaMediaSeeder extends Seeder
 
             $registerMedia($eng, 'images/faculties/official/eng-gse.webp', 'General Systems Engineering Preparatory Year', 'السنة الإعدادية الهندسية الموحدة', ['official', 'foundation']);
             $registerMedia($eng, 'images/faculties/official/eng-cert-fae.webp', 'Federation of Arab Engineers Accreditation Certificate 2026', 'شهادة اعتماد اتحاد المهندسين العرب 2026', ['official', 'accreditation']);
+            $gradMedia = $registerMedia($eng, 'images/faculties/official/msa-greenwich-graduates.webp', 'MSA Graduates at University of Greenwich London', 'خريجو جامعة MSA في جامعة جرينتش بلندن', ['official', 'graduates']);
+
+            // Assign distinct non-repeating featured images to Engineering newsroom articles
+            $engNewsPool = array_values(array_filter([
+                $engMediaByCode['MSE'] ?? null,
+                $engMediaByCode['ECE'] ?? null,
+                $engMediaByCode['CES'] ?? null,
+                $gradMedia,
+            ]));
+            News::query()->where('faculty_id', $eng->id)->orderByDesc('published_at')->get()->each(function (News $item, int $idx) use ($engNewsPool): void {
+                if (isset($engNewsPool[$idx])) {
+                    $item->update(['featured_image_id' => $engNewsPool[$idx]->id]);
+                }
+            });
 
             $layout = $eng->homepage_layout ?? [];
+            $layout['journey_images'] = [
+                'images/faculties/official/eng-gse.webp',
+                'images/faculties/official/eng-ase.webp',
+                'images/faculties/official/eng-cse.webp',
+                'images/faculties/official/eng-ise.webp',
+                'images/faculties/engineering-expo.webp',
+            ];
+            $layout['lab_showcase_image'] = 'images/faculties/engineering-studio.webp';
+            $layout['story_image'] = 'images/faculties/official/msa-greenwich-graduates.webp';
+            $layout['news_images'] = [
+                'images/faculties/official/eng-mse.webp',
+                'images/faculties/official/eng-ece.webp',
+                'images/faculties/official/eng-ces.webp',
+            ];
             $layout['gallery_images'] = [
-                'images/faculties/engineering.webp',
+                'images/faculties/engineering-studio.webp',
                 'images/faculties/official/eng-ise.webp',
                 'images/faculties/official/eng-mse.webp',
                 'images/faculties/engineering-expo.webp',

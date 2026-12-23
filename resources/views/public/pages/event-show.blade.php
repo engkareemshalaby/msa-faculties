@@ -6,56 +6,54 @@
 @section('meta_description', $event->translated('meta_description') ?: $event->translated('summary'))
 
 @section('content')
-<section class="pub-hero pub-blueprint py-5">
-    <div class="container" style="max-width: 960px;">
-        <nav aria-label="breadcrumb" class="mb-3">
+<section class="ed-hero ed-section-ink" style="border-bottom: 4px solid var(--pub-accent);">
+    <div class="container-ed" style="max-width: 1080px;">
+        <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb small mb-0">
                 <li class="breadcrumb-item"><a href="{{ $faculty->publicUrl() }}" class="text-white-50">{{ $faculty->translated('short_name') ?: $faculty->translated('name') }}</a></li>
                 <li class="breadcrumb-item"><a href="{{ $faculty->publicUrl('events') }}" class="text-white-50">{{ $isAr ? 'الفعاليات' : 'Events' }}</a></li>
-                <li class="breadcrumb-item active text-white text-truncate" style="max-width:240px;">{{ $event->translated('title') }}</li>
+                <li class="breadcrumb-item active text-white text-truncate" style="max-width:260px;">{{ $event->translated('title') }}</li>
             </ol>
         </nav>
         <div class="d-flex flex-wrap gap-2 mb-3">
-            <span class="pub-code-pill">{{ $event->starts_at?->format('d M Y · H:i') }}</span>
-            @if($event->translated('location'))<span class="pub-code-pill">{{ $event->translated('location') }}</span>@endif
+            <span class="ed-tag">{{ $event->starts_at?->format('d F Y · H:i') }}</span>
+            @if($event->translated('location'))<span class="badge rounded-pill px-3 py-2" style="background: rgba(255,255,255,0.12); color: #FFF;">{{ $event->translated('location') }}</span>@endif
         </div>
-        <h1 class="pub-hero-title mb-3">{{ $event->translated('title') }}</h1>
-        <p class="pub-hero-lead mb-0">{{ $event->translated('summary') }}</p>
+        <h1 class="ed-display text-white mb-3">{{ $event->translated('title') }}</h1>
+        <p class="ed-body-copy-light fs-5 mb-0">{{ $event->translated('summary') }}</p>
     </div>
 </section>
 
-<section class="pub-section">
-    <div class="container" style="max-width: 960px;">
-        <div class="row g-4">
+<section class="ed-section bg-white">
+    <div class="container-ed" style="max-width: 1080px;">
+        <div class="row g-4 g-lg-5">
             <div class="col-lg-8">
-                <div class="pub-card p-4 p-md-5">
-                    <h2 class="h5 fw-bold mb-3" style="color: var(--pub-navy);">{{ $isAr ? 'تفاصيل الفعالية' : 'Event Details' }}</h2>
-                    <div class="pub-prose">
-                        {!! $event->translated('description') ?: '<p>'.e($event->translated('summary')).'</p>' !!}
-                    </div>
+                <h2 class="h3 fw-bold mb-3" style="color: var(--ed-ink);">{{ $isAr ? 'تفاصيل الفعالية' : 'Event Overview' }}</h2>
+                <div class="pub-prose fs-6" style="line-height: 1.85;">
+                    {!! $event->translated('description') ?: '<p>'.e($event->translated('summary')).'</p>' !!}
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="pub-card p-4 pub-accent-top-card">
-                    <h3 class="h6 fw-bold mb-3" style="color: var(--pub-navy);">{{ $isAr ? 'معلومات الحضور' : 'Schedule & Venue' }}</h3>
-                    <dl class="small mb-3">
-                        <dt class="text-muted">{{ $isAr ? 'البداية' : 'Starts' }}</dt>
-                        <dd class="fw-semibold">{{ $event->starts_at?->format('d M Y, H:i') ?? '—' }}</dd>
+                <div class="p-4 rounded-4 border" style="background: var(--ed-ivory); border-top: 4px solid var(--pub-accent) !important;">
+                    <h3 class="h5 fw-bold mb-3" style="color: var(--ed-ink);">{{ $isAr ? 'معلومات الحضور' : 'Schedule & Venue' }}</h3>
+                    <dl class="small mb-4">
+                        <dt style="color: var(--ed-muted);">{{ $isAr ? 'البداية' : 'Starts' }}</dt>
+                        <dd class="fw-bold mb-3" style="color: var(--ed-ink);">{{ $event->starts_at?->format('d M Y, H:i') ?? '—' }}</dd>
                         @if($event->ends_at)
-                            <dt class="text-muted">{{ $isAr ? 'النهاية' : 'Ends' }}</dt>
-                            <dd class="fw-semibold">{{ $event->ends_at->format('d M Y, H:i') }}</dd>
+                            <dt style="color: var(--ed-muted);">{{ $isAr ? 'النهاية' : 'Ends' }}</dt>
+                            <dd class="fw-bold mb-3" style="color: var(--ed-ink);">{{ $event->ends_at->format('d M Y, H:i') }}</dd>
                         @endif
                         @if($event->translated('location'))
-                            <dt class="text-muted">{{ $isAr ? 'المكان' : 'Location' }}</dt>
-                            <dd class="fw-semibold">{{ $event->translated('location') }}</dd>
+                            <dt style="color: var(--ed-muted);">{{ $isAr ? 'المكان' : 'Location' }}</dt>
+                            <dd class="fw-bold mb-3" style="color: var(--ed-ink);">{{ $event->translated('location') }}</dd>
                         @endif
                         @if($event->translated('organizer'))
-                            <dt class="text-muted">{{ $isAr ? 'الجهة المنظمة' : 'Organizer' }}</dt>
-                            <dd class="fw-semibold mb-0">{{ $event->translated('organizer') }}</dd>
+                            <dt style="color: var(--ed-muted);">{{ $isAr ? 'الجهة المنظمة' : 'Organizer' }}</dt>
+                            <dd class="fw-bold mb-0" style="color: var(--ed-ink);">{{ $event->translated('organizer') }}</dd>
                         @endif
                     </dl>
                     @if($event->registration_url)
-                        <a href="{{ $event->registration_url }}" target="_blank" rel="noopener" class="pub-btn-gold w-100 justify-content-center">{{ $isAr ? 'سجّل حضورك الآن' : 'Register Now' }}</a>
+                        <a href="{{ $event->registration_url }}" target="_blank" rel="noopener" class="ed-btn-accent w-100 justify-content-center">{{ $isAr ? 'سجّل حضورك الآن' : 'Register Now' }} &rarr;</a>
                     @endif
                 </div>
             </div>

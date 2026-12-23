@@ -175,15 +175,26 @@ class TenantIsolationAndDomainsTest extends TestCase
                 ->assertSee($signature, false);
         }
 
-        // Verify official curated MSA program photos, certificates, and leadership portraits
+        // Verify official curated MSA program photos, certificates, partner logos, and new Research/Staff internal pages
         $this->get('/faculty/engineering')
             ->assertOk()
             ->assertSee('images/faculties/official/eng-ase.webp', false)
-            ->assertSee('images/faculties/official/eng-mse.webp', false);
+            ->assertSee('images/faculties/official/eng-mse.webp', false)
+            ->assertSee('images/branding/partners/university-of-greenwich.webp', false)
+            ->assertSee('images/branding/partners/federation-arab-engineers.webp', false)
+            ->assertSee('images/faculties/official/msa-greenwich-graduates.webp', false);
 
         $this->get('/faculty/engineering/about')
             ->assertOk()
             ->assertSee('images/faculties/official/eng-cert-fae.webp', false);
+
+        $this->get('/faculty/engineering/research')
+            ->assertOk()
+            ->assertSee('Research Publications');
+
+        $this->get('/faculty/engineering/staff')
+            ->assertOk()
+            ->assertSee('Faculty Leadership');
 
         $this->get('/faculty/cs/about')
             ->assertOk()

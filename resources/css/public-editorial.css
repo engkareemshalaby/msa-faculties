@@ -9,12 +9,12 @@
     --ed-ink-deep: #041B30;
     --ed-paper: #FFFFFF;
     --ed-ivory: #FAF8F3;
-    --ed-ivory-deep: #F1EBDD;
-    --ed-line: #E4DFD5;
-    --ed-muted: #506176;
+    --ed-ivory-deep: #EFE8D8;
+    --ed-line: #E2DDD2;
+    --ed-muted: #3A4D63;
     --ed-gold: #C88A36;
     --ed-accent: var(--pub-accent, #DCA127);
-    --ed-space-section: clamp(4.25rem, 7.5vw, 7rem);
+    --ed-space-section: clamp(3.5rem, 6vw, 5.6rem);
     --ed-radius-lg: 20px;
     --ed-radius-md: 12px;
 }
@@ -92,10 +92,31 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-lead {
-    font-size: clamp(1.04rem, 1.35vw, 1.24rem);
-    line-height: 1.72;
+    font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+    line-height: 1.78;
     color: var(--ed-muted);
-    max-width: 56ch;
+    max-width: 60ch;
+}
+
+.ed-body-copy {
+    font-size: 0.96rem;
+    line-height: 1.76;
+    color: var(--ed-muted);
+}
+
+.ed-body-copy-light {
+    font-size: 0.96rem;
+    line-height: 1.76;
+    color: #E2E8F0;
+}
+
+/* Accessible Focus Rings */
+.ed-btn-accent:focus-visible,
+.ed-btn-outline:focus-visible,
+.ed-fs-cat-btn:focus-visible,
+.ed-program-row:focus-visible {
+    outline: 2px solid var(--pub-accent);
+    outline-offset: 3px;
 }
 
 .ed-section {
@@ -129,8 +150,10 @@ html[dir="rtl"] .ed-h2 {
 .ed-btn-accent {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.65rem;
-    padding: 0.95rem 1.85rem;
+    min-height: 46px;
+    padding: 0.78rem 1.7rem;
     border-radius: 999px;
     background-color: var(--pub-accent);
     color: var(--pub-accent-ink, #FFFFFF);
@@ -150,8 +173,10 @@ html[dir="rtl"] .ed-h2 {
 .ed-btn-outline {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.65rem;
-    padding: 0.95rem 1.75rem;
+    min-height: 46px;
+    padding: 0.78rem 1.65rem;
     border-radius: 999px;
     background-color: transparent;
     color: var(--ed-ink);
@@ -620,6 +645,50 @@ html[dir="rtl"] .ed-hero-bg-scrim {
 .ed-fs-arrow {
     color: var(--ed-gold);
     font-size: 1.15rem;
+}
+
+.ed-fs-cat-btn {
+    width: 100%;
+    text-align: start;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.05rem 0.5rem;
+    color: #CBD5E1;
+    font-size: clamp(1.2rem, 2.1vw, 1.75rem);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color 200ms ease, padding-inline-start 220ms ease;
+}
+
+.ed-fs-cat-btn:hover,
+.ed-fs-cat-btn.is-active {
+    color: #FFFFFF;
+    padding-inline-start: 0.75rem;
+    border-bottom-color: var(--pub-accent);
+}
+
+.ed-fs-cat-btn.is-active .ed-fs-arrow {
+    color: var(--pub-accent);
+}
+
+.ed-partner-logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 0.65rem 1.1rem;
+    min-height: 62px;
+    border: 1px solid var(--ed-line);
+}
+
+.ed-partner-logo-box img {
+    max-height: 44px;
+    width: auto;
+    object-fit: contain;
 }
 
 /* Sub-Nav & Accent Ribbons */
