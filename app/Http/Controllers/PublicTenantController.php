@@ -335,7 +335,7 @@ class PublicTenantController extends Controller
         $programs = AcademicProgram::query()
             ->where('faculty_id', $faculty->id)
             ->where('status', 'published')
-            ->with('department')
+            ->with(['department', 'featuredImage'])
             ->orderBy('sort_order')
             ->get();
 

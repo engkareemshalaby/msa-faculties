@@ -162,14 +162,37 @@ class TenantIsolationAndDomainsTest extends TestCase
         $this->assertSame(11, Faculty::query()->whereIn('slug', array_keys($expected))->count());
 
         foreach ($expected as $slug => [$hex, $logo, $signature]) {
+            $expectedHeroImg = $slug === 'nutrition'
+                ? 'images/faculties/official/nutrition-lab-1.webp'
+                : 'images/faculties/'.$slug.'.webp';
+
             $this->get('/faculty/'.$slug)
                 ->assertOk()
                 ->assertSee('--pub-accent: '.$hex, false)
                 ->assertSee($logo, false)
-                ->assertSee('images/faculties/'.$slug.'.webp', false)
+                ->assertSee($expectedHeroImg, false)
                 ->assertDontSee('msa-logo-wide.png', false)
                 ->assertSee($signature, false);
         }
+
+        // Verify official curated MSA program photos, certificates, and leadership portraits
+        $this->get('/faculty/engineering')
+            ->assertOk()
+            ->assertSee('images/faculties/official/eng-ase.webp', false)
+            ->assertSee('images/faculties/official/eng-mse.webp', false);
+
+        $this->get('/faculty/engineering/about')
+            ->assertOk()
+            ->assertSee('images/faculties/official/eng-cert-fae.webp', false);
+
+        $this->get('/faculty/cs/about')
+            ->assertOk()
+            ->assertSee('images/faculties/official/cs-cert-naqaae.webp', false)
+            ->assertSee('images/faculties/official/cs-leadership.webp', false);
+
+        $this->get('/faculty/physical-therapy/about')
+            ->assertOk()
+            ->assertSee('images/faculties/official/pt-dean.webp', false);
     }
 
     public function test_public_internal_pages_and_strict_cross_tenant_isolation(): void

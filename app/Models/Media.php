@@ -123,13 +123,17 @@ class Media extends Model
 
     public function url(): string
     {
-        return Storage::disk($this->disk ?: 'public')->url($this->path);
+        return str_starts_with($this->path, 'images/')
+            ? asset($this->path)
+            : Storage::disk($this->disk ?: 'public')->url($this->path);
     }
 
     public function thumbnailUrl(): ?string
     {
         if ($this->thumbnail_path) {
-            return Storage::disk($this->disk ?: 'public')->url($this->thumbnail_path);
+            return str_starts_with($this->thumbnail_path, 'images/')
+                ? asset($this->thumbnail_path)
+                : Storage::disk($this->disk ?: 'public')->url($this->thumbnail_path);
         }
 
         return $this->isImage() ? $this->url() : null;
@@ -137,7 +141,13 @@ class Media extends Model
 
     public function webpUrl(): ?string
     {
-        return $this->webp_path ? Storage::disk($this->disk ?: 'public')->url($this->webp_path) : null;
+        if (! $this->webp_path) {
+            return null;
+        }
+
+        return str_starts_with($this->webp_path, 'images/')
+            ? asset($this->webp_path)
+            : Storage::disk($this->disk ?: 'public')->url($this->webp_path);
     }
 
     public function isImage(): bool

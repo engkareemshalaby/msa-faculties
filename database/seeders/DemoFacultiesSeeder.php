@@ -557,6 +557,7 @@ class DemoFacultiesSeeder extends Seeder
             EngineeringShowcaseSeeder::class,
             ComputerScienceShowcaseSeeder::class,
             DentistryShowcaseSeeder::class,
+            OfficialMsaMediaSeeder::class,
         ]);
     }
 }

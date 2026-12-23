@@ -2,7 +2,10 @@
 
 @php
     $isAr = app()->getLocale() === 'ar';
+    $layout = $faculty->homepage_layout ?? [];
     $heroPhoto = $faculty->heroImageUrl();
+    $leadership = $layout['leadership'] ?? null;
+    $certificates = $layout['certificates'] ?? [];
     $studioPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-studio.webp'))
         ? asset('images/faculties/engineering-studio.webp')
         : $heroPhoto;
@@ -65,7 +68,22 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                @if($studioPhoto)
+                @if(!empty($leadership['image']))
+                    <div class="p-4 p-md-5 rounded-4 border" style="background: var(--ed-ivory); border-top: 4px solid var(--pub-accent) !important;" data-pub-reveal>
+                        <div class="row g-4 align-items-center">
+                            <div class="col-sm-5">
+                                <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
+                                    <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="ed-kicker mb-2">{{ $isAr ? 'القيادة الأكاديمية' : 'Academic Leadership' }}</div>
+                                <h3 class="h4 fw-bold mb-2" style="color: var(--ed-ink);">{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}</h3>
+                                <p class="small text-muted mb-0" style="line-height: 1.75;">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @elseif($studioPhoto)
                     <div class="ed-photo-frame" style="aspect-ratio: 16/10;" data-pub-img-reveal>
                         <img src="{{ $studioPhoto }}" alt="{{ $faculty->translated('name') }}" loading="lazy">
                     </div>
@@ -119,12 +137,33 @@
                     <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--pub-accent);">
                         <span class="ed-tag mb-3">{{ $acc->certificate_number ?: 'ACCREDITED' }}</span>
                         <h3 class="h5 fw-bold text-white mb-2">{{ $acc->translated('title') }}</h3>
-                        <div class="small fw-semibold mb-2" style="color: var(--pub-accent);">{{ $acc->translated('body') }}</div>
+                        <div class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $acc->translated('body') }}</div>
                         <p class="small mb-0" style="color: #C7D4E5;">{{ $acc->translated('summary') }}</p>
                     </div>
                 </div>
             @endforeach
         </div>
+
+        @if(!empty($certificates))
+            <div class="mt-5 pt-4 border-top" style="border-color: rgba(255,255,255,0.12) !important;">
+                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'وثائق وشهادات الاعتماد الرسمية' : 'Official Accreditation Certificates' }}</div>
+                <div class="row g-4">
+                    @foreach($certificates as $cert)
+                        <div class="col-md-6 col-lg-5" data-pub-reveal>
+                            <a href="{{ asset($cert['image']) }}" target="_blank" rel="noopener" class="d-block p-3 rounded-4 text-decoration-none" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);">
+                                <div class="rounded-3 overflow-hidden mb-3 bg-white">
+                                    <img src="{{ asset($cert['image']) }}" alt="{{ $isAr ? $cert['title_ar'] : $cert['title_en'] }}" class="w-100" style="aspect-ratio: 4/3; object-fit: contain;" loading="lazy">
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center text-white small fw-semibold">
+                                    <span>{{ $isAr ? $cert['title_ar'] : $cert['title_en'] }}</span>
+                                    <span style="color: var(--pub-accent);">&nearr;</span>
+                                </div>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 </section>
 @endif
