@@ -151,7 +151,7 @@ class TenantIsolationAndDomainsTest extends TestCase
             'pharmacy' => ['#0F8F46', 'images/branding/faculties/pharmacy.png', 'PHARM // MOLECULAR SYNTHESIS'],
             'biotechnology' => ['#45499F', 'images/branding/faculties/biotechnology.png', 'BIOT // DNA HELIX SEQUENCER'],
             'nutrition' => ['#BC9D85', 'images/branding/faculties/nutrition.png', 'NFT // NUTRIENT'],
-            'engineering' => ['#DCA127', 'images/branding/faculties/engineering.png', 'ENG // ARCHITECTURAL BLUEPRINT'],
+            'engineering' => ['#DCA127', 'images/branding/faculties/engineering.png', 'data-pub-3d-scene="engineering_robotics"'],
             'cs' => ['#6FCCDD', 'images/branding/faculties/cs.png', 'msa-cs://neural-core'],
             'arts-design' => ['#AB4C9D', 'images/branding/faculties/arts-design.png', 'ART // GOLDEN RATIO ATELIER'],
             'management' => ['#08799B', 'images/branding/faculties/management.png', 'MGT // EXECUTIVE MARKET INDEX'],
@@ -166,7 +166,7 @@ class TenantIsolationAndDomainsTest extends TestCase
                 ->assertOk()
                 ->assertSee($hex, false)
                 ->assertSee($logo, false)
-                ->assertSee('images/faculties/'.$slug.'.jpg', false)
+                ->assertSee('images/faculties/'.$slug.'.webp', false)
                 ->assertDontSee('msa-logo-wide.png', false)
                 ->assertSee($signature, false);
         }
@@ -180,7 +180,13 @@ class TenantIsolationAndDomainsTest extends TestCase
         $cs = Faculty::query()->where('slug', 'cs')->firstOrFail();
 
         $engProgram = AcademicProgram::query()->where('faculty_id', $eng->id)->where('status', 'published')->firstOrFail();
-        $engNews = News::query()->where('faculty_id', $eng->id)->where('status', 'published')->firstOrFail();
+        $engNews = News::factory()->create([
+            'faculty_id' => $eng->id,
+            'title_en' => 'Engineering Exclusive Innovation Update',
+            'slug_en' => 'engineering-exclusive-innovation-update',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
         $engEvent = Event::query()->where('faculty_id', $eng->id)->where('status', 'published')->firstOrFail();
 
         $cmsPage = Page::factory()->create([
@@ -205,16 +211,42 @@ class TenantIsolationAndDomainsTest extends TestCase
             'status' => 'draft',
         ]);
 
-        // Public internal pages render cleanly
+        // Public internal pages render cleanly (Pilot 4+ distinct internal layouts: About, Programs, Program Details, Facilities, News, Events, CMS Page)
+        $this->get('/faculty/engineering/about')
+            ->assertOk()
+            ->assertSee('Faculty of Engineering')
+            ->assertSee('Academic Departments');
+
+        $this->get('/faculty/engineering/programs')
+            ->assertOk()
+            ->assertSee($engProgram->name_en);
+
         $this->get('/faculty/engineering/programs/'.$engProgram->slug_en)
             ->assertOk()
             ->assertSee($engProgram->name_en);
+
+        $this->get('/faculty/engineering/facilities')
+            ->assertOk()
+            ->assertSee('Laboratories, Studios');
 
         $this->get('/faculty/engineering/news')->assertOk()->assertSee($engNews->title_en);
         $this->get('/faculty/engineering/news/'.$engNews->slug_en)->assertOk()->assertSee($engNews->title_en);
 
         $this->get('/faculty/engineering/events')->assertOk()->assertSee($engEvent->title_en);
         $this->get('/faculty/engineering/events/'.$engEvent->slug_en)->assertOk()->assertSee($engEvent->title_en);
+
+        // Bilingual RTL verification on Pilot internal pages
+        $this->withSession(['locale' => 'ar'])
+            ->get('/faculty/engineering/about')
+            ->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('كلية الهندسة');
+
+        $this->withSession(['locale' => 'ar'])
+            ->get('/faculty/engineering/facilities')
+            ->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('المعامل المتخصصة');
 
         $this->get('/faculty/engineering/p/about-engineering')
             ->assertOk()

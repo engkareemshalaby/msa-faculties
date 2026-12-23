@@ -41,14 +41,19 @@ class EngineeringShowcaseSeeder extends Seeder
             'secondary_color' => '#DCA127',
             'homepage_layout' => [
                 'template' => 'engineering_architectural',
+                'hero_layout' => 'editorial_split',
+                'scene_3d' => 'engineering_robotics',
+                'animation_intensity' => 'refined',
+                'visual_pattern' => 'architectural_grid',
+                'hero_image' => 'images/faculties/engineering.webp',
                 'svg_theme' => 'engineering',
                 'uk_partner_en' => 'Validated by the University of Greenwich, UK',
                 'uk_partner_ar' => 'بشهادة مزدوجة معتمدة من جامعة جرينتش — المملكة المتحدة',
                 'stats' => [
                     ['value' => '6', 'label_en' => 'Specialized B.Sc. Majors', 'label_ar' => 'تخصصات هندسية معتمدة'],
-                    ['value' => '5 Yrs', 'label_en' => 'Honours Engineering Track', 'label_ar' => 'سنوات دراسية (بكالوريوس)'],
-                    ['value' => '2', 'label_en' => 'Dual Degrees (Egypt + UK)', 'label_ar' => 'شهادتان (مصرية + بريطانية)'],
-                    ['value' => '1996', 'label_en' => 'Academic Heritage', 'label_ar' => 'عراقة أكاديمية منذ'],
+                    ['value' => '5', 'label_en' => 'Year Curriculum (Prep + 4)', 'label_ar' => 'سنوات دراسية (إعدادي + 4)'],
+                    ['value' => '2', 'label_en' => 'Dual Recognition (EG + UK)', 'label_ar' => 'اعتماد مزدوج (مصري + بريطاني)'],
+                    ['value' => '2021', 'label_en' => 'NAQAAE Quality Accredited', 'label_ar' => 'اعتماد الهيئة القومية للجودة'],
                 ],
             ],
         ]);

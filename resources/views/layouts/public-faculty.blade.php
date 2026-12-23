@@ -13,6 +13,7 @@
         : '200, 138, 54';
     $navPrograms = $programs ?? collect();
     $navPages = $publishedPages ?? collect();
+    $animationIntensity = $layout['animation_intensity'] ?? 'refined';
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{ $isAr ? 'rtl' : 'ltr' }}">
@@ -45,7 +46,7 @@
     </style>
     @stack('head')
 </head>
-<body class="{{ $themeClass }} @yield('body_class')">
+<body class="{{ $themeClass }} @yield('body_class')" data-animation-intensity="{{ $animationIntensity }}">
 {{-- Top Reading Progress Ribbon & Faculty Identity Accent Bar --}}
 <div id="pubScrollProgress" class="pub-scroll-progress" aria-hidden="true"></div>
 <div class="pub-accent-bar" aria-hidden="true"></div>
@@ -95,13 +96,11 @@
                         <li><a href="{{ $href }}" class="pub-nav-link">{{ $item->translated('label') }}</a></li>
                     @endforeach
                 @else
-                    <li><a href="{{ $faculty->publicUrl() }}#programs" class="pub-nav-link">{{ $isAr ? 'البرامج' : 'Programs' }}</a></li>
-                    <li><a href="{{ $faculty->publicUrl() }}#facilities" class="pub-nav-link">{{ $isAr ? 'المعامل' : 'Facilities' }}</a></li>
+                    <li><a href="{{ $faculty->publicUrl('about') }}" class="pub-nav-link">{{ $isAr ? 'عن الكلية' : 'About' }}</a></li>
+                    <li><a href="{{ $faculty->publicUrl('programs') }}" class="pub-nav-link">{{ $isAr ? 'البرامج' : 'Programs' }}</a></li>
+                    <li><a href="{{ $faculty->publicUrl('facilities') }}" class="pub-nav-link">{{ $isAr ? 'المعامل' : 'Laboratories' }}</a></li>
                     <li><a href="{{ $faculty->publicUrl('news') }}" class="pub-nav-link">{{ $isAr ? 'الأخبار' : 'News' }}</a></li>
                     <li><a href="{{ $faculty->publicUrl('events') }}" class="pub-nav-link">{{ $isAr ? 'الفعاليات' : 'Events' }}</a></li>
-                    @if($navPages->isNotEmpty())
-                        <li><a href="{{ $faculty->publicUrl('p/'.$navPages->first()->slug_en) }}" class="pub-nav-link">{{ $navPages->first()->translated('title') }}</a></li>
-                    @endif
                 @endif
             </ul>
         </nav>
@@ -109,9 +108,9 @@
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="pub-explore-btn" data-pub-menu-open>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-                <span>{{ $isAr ? 'استكشف الكلية' : 'Explore' }}</span>
+                <span>{{ $isAr ? 'القائمة' : 'Menu' }}</span>
             </button>
-            <a href="{{ $faculty->publicUrl() }}#apply" class="pub-btn-primary d-none d-md-inline-flex">
+            <a href="{{ $faculty->publicUrl() }}#apply" class="ed-btn-accent py-2 px-3 small d-none d-md-inline-flex">
                 {{ $isAr ? 'قدّم الآن' : 'Apply Now' }}
             </a>
         </div>
@@ -139,11 +138,12 @@
                 <div class="pub-section-eyebrow" style="color: var(--pub-gold-bright);">{{ $isAr ? 'أقسام الموقع' : 'Navigation' }}</div>
                 <div class="d-flex flex-column gap-2 mt-3">
                     <a href="{{ $faculty->publicUrl() }}" class="pub-fs-link"><span>{{ $isAr ? 'الرئيسية' : 'Faculty Home' }}</span><span>&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl() }}#programs" class="pub-fs-link"><span>{{ $isAr ? 'البرامج الأكاديمية' : 'Academic Programs' }}</span><span>&rarr;</span></a>
-                    <a href="{{ $faculty->publicUrl() }}#facilities" class="pub-fs-link"><span>{{ $isAr ? 'المعامل والمرافق' : 'Labs & Facilities' }}</span><span>&rarr;</span></a>
+                    <a href="{{ $faculty->publicUrl('about') }}" class="pub-fs-link"><span>{{ $isAr ? 'عن الكلية والاعتماد' : 'About & Accreditation' }}</span><span>&rarr;</span></a>
+                    <a href="{{ $faculty->publicUrl('programs') }}" class="pub-fs-link"><span>{{ $isAr ? 'البرامج الأكاديمية' : 'Academic Programs' }}</span><span>&rarr;</span></a>
+                    <a href="{{ $faculty->publicUrl('facilities') }}" class="pub-fs-link"><span>{{ $isAr ? 'المعامل والاستوديوهات' : 'Laboratories & Facilities' }}</span><span>&rarr;</span></a>
                     <a href="{{ $faculty->publicUrl('news') }}" class="pub-fs-link"><span>{{ $isAr ? 'الأخبار والبيانات' : 'Faculty Newsroom' }}</span><span>&rarr;</span></a>
                     <a href="{{ $faculty->publicUrl('events') }}" class="pub-fs-link"><span>{{ $isAr ? 'الفعاليات والندوات' : 'Events & Calendar' }}</span><span>&rarr;</span></a>
-                    @foreach($navPages->take(4) as $cmsNavPage)
+                    @foreach($navPages->take(3) as $cmsNavPage)
                         <a href="{{ $faculty->publicUrl('p/'.$cmsNavPage->slug_en) }}" class="pub-fs-link"><span>{{ $cmsNavPage->translated('title') }}</span><span>&rarr;</span></a>
                     @endforeach
                 </div>

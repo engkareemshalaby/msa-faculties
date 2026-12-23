@@ -101,6 +101,55 @@ class PublicTenantController extends Controller
         ]));
     }
 
+    public function about(): View
+    {
+        $faculty = $this->requireFaculty();
+        $departments = Department::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->withCount('academicPrograms')
+            ->orderBy('sort_order')
+            ->get();
+        $accreditations = Accreditation::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('sort_order')
+            ->get();
+        $faqs = Faq::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.pages.about', array_merge($this->sharedShellData($faculty), [
+            'departments' => $departments,
+            'accreditations' => $accreditations,
+            'faqs' => $faqs,
+        ]));
+    }
+
+    public function programsIndex(): View
+    {
+        $faculty = $this->requireFaculty();
+
+        return view('public.pages.programs-index', $this->sharedShellData($faculty));
+    }
+
+    public function facilitiesIndex(): View
+    {
+        $faculty = $this->requireFaculty();
+        $facilities = Facility::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with(['department', 'featuredImage'])
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.pages.facilities-index', array_merge($this->sharedShellData($faculty), [
+            'facilities' => $facilities,
+        ]));
+    }
+
     public function program(string $facultySlug, string $programSlug): View
     {
         $faculty = $this->requireFaculty();

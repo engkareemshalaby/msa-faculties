@@ -1,0 +1,563 @@
+/* ==========================================================================
+   MSA University — Award-Winning Editorial & Interactive Design System
+   Inspired by modern academic editorial craft (HBS) & immersive storytelling.
+   100% original MSA identity · Exact Per-Faculty Accent Colors · RTL/LTR Native
+   ========================================================================== */
+
+:root {
+    --ed-ink: #062B4B;
+    --ed-ink-deep: #041A2E;
+    --ed-paper: #FFFFFF;
+    --ed-stone: #F6F7F9;
+    --ed-line: #E2E7EE;
+    --ed-muted: #52647A;
+    --ed-accent: var(--pub-accent, #DCA127);
+    --ed-accent-ink: #062B4B;
+    --ed-space-section: clamp(4.5rem, 8.5vw, 7.75rem);
+    --ed-radius-lg: 22px;
+    --ed-radius-md: 14px;
+}
+
+/* Monumental Editorial Typography */
+.ed-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ed-ink);
+}
+
+.ed-kicker::before {
+    content: '';
+    width: 28px;
+    height: 3px;
+    background-color: var(--pub-accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.ed-kicker-light {
+    color: #E2E8F0;
+}
+
+.ed-display {
+    font-size: clamp(2.45rem, 5.2vw, 4.75rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: var(--ed-ink);
+}
+
+html[dir="rtl"] .ed-display {
+    letter-spacing: 0;
+    line-height: 1.18;
+}
+
+.ed-h2 {
+    font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    color: var(--ed-ink);
+}
+
+html[dir="rtl"] .ed-h2 {
+    letter-spacing: 0;
+    line-height: 1.24;
+}
+
+.ed-lead {
+    font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+    line-height: 1.72;
+    color: var(--ed-muted);
+    max-width: 58ch;
+}
+
+.ed-section {
+    padding: var(--ed-space-section) 0;
+    position: relative;
+}
+
+.ed-section-stone {
+    background-color: var(--ed-stone);
+}
+
+.ed-section-ink {
+    background-color: var(--ed-ink);
+    color: #FFFFFF;
+}
+
+.ed-section-ink .ed-h2,
+.ed-section-ink .ed-display {
+    color: #FFFFFF;
+}
+
+.ed-section-ink .ed-lead {
+    color: #C7D4E5;
+}
+
+/* Primary Buttons Driven by Faculty's Exact Official Accent Color */
+.ed-btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.92rem 1.75rem;
+    border-radius: 999px;
+    background-color: var(--pub-accent);
+    color: #062B4B;
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: 2px solid var(--pub-accent);
+    transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+.ed-btn-accent:hover {
+    filter: brightness(0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.55);
+    color: #062B4B;
+}
+
+/* High-contrast white label on dark official faculty colors (Dentistry, Pharmacy, Biotech, Languages, PT, Management) */
+.theme-dentistry .ed-btn-accent,
+.theme-dentistry .ed-btn-accent:hover,
+.theme-pharmacy .ed-btn-accent,
+.theme-pharmacy .ed-btn-accent:hover,
+.theme-biotechnology .ed-btn-accent,
+.theme-biotechnology .ed-btn-accent:hover,
+.theme-languages .ed-btn-accent,
+.theme-languages .ed-btn-accent:hover,
+.theme-physical-therapy .ed-btn-accent,
+.theme-physical-therapy .ed-btn-accent:hover,
+.theme-management .ed-btn-accent,
+.theme-management .ed-btn-accent:hover,
+.theme-arts-design .ed-btn-accent,
+.theme-arts-design .ed-btn-accent:hover,
+.theme-mass-communication .ed-btn-accent,
+.theme-mass-communication .ed-btn-accent:hover {
+    color: #FFFFFF;
+}
+
+.ed-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.92rem 1.7rem;
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--ed-ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: 1.5px solid var(--ed-ink);
+    transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.ed-btn-outline:hover {
+    background-color: var(--ed-ink);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.ed-btn-outline-light {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.ed-btn-outline-light:hover {
+    background-color: #FFFFFF;
+    color: var(--ed-ink);
+}
+
+/* ==========================================================================
+   1. EDITORIAL CINEMATIC HERO (Asymmetric Paper + Accent + Photo + Optional 3D)
+   ========================================================================== */
+.ed-hero {
+    position: relative;
+    background-color: var(--ed-paper);
+    padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3.5rem, 6.5vw, 6rem);
+    border-bottom: 1px solid var(--ed-line);
+    overflow-x: clip;
+}
+
+.ed-hero-pattern-architectural_grid {
+    background-image:
+        linear-gradient(to right, rgba(6, 43, 75, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 43, 75, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+}
+
+.ed-hero-pattern-dot_matrix {
+    background-image: radial-gradient(rgba(6, 43, 75, 0.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.ed-hero-accent-underline {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+}
+
+.ed-hero-accent-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.08em;
+    height: 0.24em;
+    background-color: var(--pub-accent);
+    opacity: 0.36;
+    z-index: -1;
+    border-radius: 3px;
+}
+
+.ed-hero-stage {
+    position: relative;
+    border-radius: var(--ed-radius-lg);
+    overflow: hidden;
+    background-color: var(--ed-ink);
+    min-height: 440px;
+    box-shadow: 0 32px 64px -28px rgba(6, 43, 75, 0.35);
+    border: 1px solid rgba(6, 43, 75, 0.12);
+}
+
+.ed-hero-stage-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    object-fit: cover;
+    display: block;
+}
+
+.ed-hero-stage-caption {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    padding: 1.5rem 1.75rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(4, 26, 46, 0.88) 100%);
+    color: #FFFFFF;
+}
+
+/* Optional Reusable 3D WebGL Stage (with seamless static fallback) */
+.ed-3d-shell {
+    position: relative;
+    border-radius: var(--ed-radius-lg);
+    overflow: hidden;
+    background: radial-gradient(circle at 70% 25%, rgba(var(--pub-accent-rgb, 220, 161, 39), 0.24), transparent 55%),
+                linear-gradient(145deg, #062B4B 0%, #04192C 100%);
+    min-height: 440px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ed-3d-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.42;
+    transition: opacity 600ms ease;
+}
+
+.ed-3d-shell.is-3d-ready .ed-3d-fallback {
+    opacity: 0.16;
+}
+
+.ed-3d-canvas-host {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 440px;
+}
+
+.ed-3d-badge {
+    position: absolute;
+    top: 1.25rem;
+    inset-inline-start: 1.25rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(4, 26, 46, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #F8FAFC;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ed-3d-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background-color: var(--pub-accent);
+}
+
+/* ==========================================================================
+   2. EDITORIAL FACTS STRIP (Verified Institutional Metrics, Hairline Rules)
+   ========================================================================== */
+.ed-metrics-strip {
+    border-top: 3px solid var(--pub-accent);
+    border-bottom: 1px solid var(--ed-line);
+    background-color: var(--ed-paper);
+}
+
+.ed-metric-cell {
+    padding: 2rem 1.5rem;
+    border-inline-end: 1px solid var(--ed-line);
+}
+
+.ed-metric-cell:last-child {
+    border-inline-end: 0;
+}
+
+.ed-metric-num {
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ed-ink);
+    line-height: 1;
+}
+
+.ed-metric-accent-bar {
+    width: 32px;
+    height: 3px;
+    background-color: var(--pub-accent);
+    margin: 0.65rem 0;
+    border-radius: 2px;
+}
+
+.ed-metric-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ed-muted);
+}
+
+/* ==========================================================================
+   3. EDITORIAL PROGRAM EXPLORER (Asymmetric Index + Sticky Spotlight — NO Grid Wall)
+   ========================================================================== */
+.ed-program-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.65rem 1.25rem;
+    border-bottom: 1px solid var(--ed-line);
+    color: var(--ed-ink);
+    transition: background-color 220ms ease, padding-inline-start 220ms ease, border-color 220ms ease;
+    position: relative;
+}
+
+.ed-program-row:first-child {
+    border-top: 1px solid var(--ed-line);
+}
+
+.ed-program-row::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: var(--pub-accent);
+    transform: scaleY(0);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-program-row:hover,
+.ed-program-row.is-active {
+    background-color: var(--ed-stone);
+    padding-inline-start: 1.75rem;
+}
+
+.ed-program-row:hover::before,
+.ed-program-row.is-active::before {
+    transform: scaleY(1);
+}
+
+.ed-program-num {
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--pub-accent);
+    min-width: 2rem;
+    padding-top: 0.2rem;
+}
+
+.ed-program-spotlight {
+    background-color: var(--ed-ink);
+    color: #FFFFFF;
+    border-radius: var(--ed-radius-lg);
+    overflow: hidden;
+    border-top: 4px solid var(--pub-accent);
+}
+
+/* ==========================================================================
+   4. IMMERSIVE TIMELINE STORYTELLING (Scroll-Activated Editorial Milestones)
+   ========================================================================== */
+.ed-timeline-item {
+    position: relative;
+    padding: 1.75rem 0 1.75rem 2.5rem;
+    border-bottom: 1px solid var(--ed-line);
+    transition: opacity 280ms ease;
+}
+
+html[dir="rtl"] .ed-timeline-item {
+    padding: 1.75rem 2.5rem 1.75rem 0;
+}
+
+.ed-timeline-item::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.35rem;
+    top: 2.1rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 99px;
+    background-color: var(--ed-line);
+    border: 2px solid var(--ed-paper);
+    box-shadow: 0 0 0 2px var(--ed-line);
+    transition: background-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.ed-timeline-item.is-active::before,
+.ed-timeline-item:hover::before {
+    background-color: var(--pub-accent);
+    box-shadow: 0 0 0 4px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.25);
+    transform: scale(1.18);
+}
+
+/* ==========================================================================
+   5. EDITORIAL PHOTOGRAPHY FRAMES, FACILITIES BENTO & MAGAZINE NEWSROOM
+   ========================================================================== */
+.ed-photo-frame {
+    position: relative;
+    border-radius: var(--ed-radius-lg);
+    overflow: hidden;
+    background-color: var(--ed-ink);
+}
+
+.ed-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ed-news-lead {
+    position: relative;
+    border-radius: var(--ed-radius-lg);
+    overflow: hidden;
+    min-height: 460px;
+    display: flex;
+    align-items: flex-end;
+    background-color: var(--ed-ink);
+    color: #FFFFFF;
+}
+
+.ed-news-lead img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-news-lead:hover img {
+    transform: scale(1.04);
+}
+
+.ed-news-lead-body {
+    position: relative;
+    z-index: 2;
+    padding: 2.25rem;
+    width: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(4, 26, 46, 0.72) 45%, rgba(4, 26, 46, 0.95) 100%);
+}
+
+.ed-news-list-row {
+    display: block;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--ed-line);
+    color: var(--ed-ink);
+    transition: color 200ms ease;
+}
+
+.ed-news-list-row:hover h3 {
+    color: var(--pub-accent);
+}
+
+/* Editorial Accent Pill */
+.ed-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background-color: var(--pub-accent);
+    color: #062B4B;
+}
+
+.theme-dentistry .ed-tag,
+.theme-pharmacy .ed-tag,
+.theme-biotechnology .ed-tag,
+.theme-languages .ed-tag,
+.theme-physical-therapy .ed-tag,
+.theme-management .ed-tag,
+.theme-arts-design .ed-tag,
+.theme-mass-communication .ed-tag {
+    color: #FFFFFF;
+}
+
+/* Sub-Page Internal Navigation Strip (Sticky Section Sub-Nav) */
+.ed-subnav {
+    background-color: var(--ed-stone);
+    border-bottom: 1px solid var(--ed-line);
+}
+
+.ed-subnav-link {
+    display: inline-block;
+    padding: 0.85rem 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ed-muted);
+    border-bottom: 2px solid transparent;
+    transition: color 200ms ease, border-color 200ms ease;
+    white-space: nowrap;
+}
+
+.ed-subnav-link:hover,
+.ed-subnav-link.active {
+    color: var(--ed-ink);
+    border-bottom-color: var(--pub-accent);
+}
+
+/* Mobile Responsive Polish */
+@media (max-width: 991.98px) {
+    .ed-metric-cell {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--ed-line);
+        padding: 1.4rem 1rem;
+    }
+
+    .ed-hero-stage,
+    .ed-hero-stage-photo,
+    .ed-3d-shell,
+    .ed-3d-canvas-host {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .ed-news-lead {
+        min-height: 340px;
+    }
+}

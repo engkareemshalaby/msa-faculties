@@ -29,8 +29,8 @@ return [
 
     'public_templates' => [
         'engineering_architectural' => [
-            'name_en' => 'Engineering Architectural (Precision Blueprint)',
-            'name_ar' => 'القالب الهندسي المعماري',
+            'name_en' => 'Editorial Architecture & 3D Showcase (Pilot Flagship)',
+            'name_ar' => 'القالب التحريري المعماري + 3D التفاعلي',
         ],
         'academic_flagship' => [
             'name_en' => 'Academic Flagship (Classic Institutional)',
@@ -39,6 +39,38 @@ return [
         'stem_innovation' => [
             'name_en' => 'STEM & Innovation (Modern Tech)',
             'name_ar' => 'قالب العلوم والابتكار الحديث',
+        ],
+    ],
+
+    'public_experience' => [
+        'hero_layouts' => [
+            'editorial_split' => ['en' => 'Editorial Split (Typography + Photo / 3D)', 'ar' => 'تقسيم تحريري (تايبوجرافي + صورة / 3D)'],
+            'cinematic_full' => ['en' => 'Cinematic Full-Width Photography', 'ar' => 'صورة سينمائية بعرض كامل'],
+            'asymmetric_atelier' => ['en' => 'Asymmetric Studio Showcase', 'ar' => 'عرض استوديو غير متماثل'],
+        ],
+        'scenes_3d' => [
+            'none' => ['en' => 'Disabled (Photography Only)', 'ar' => 'معطّل (صور فوتوغرافية فقط)'],
+            'engineering_robotics' => ['en' => 'Engineering: Robotics & Architectural Core', 'ar' => 'الهندسة: الروبوتات والنواة المعمارية'],
+            'cs_neural' => ['en' => 'Computer Science: 3D Neural Network', 'ar' => 'علوم الحاسب: شبكة عصبية ثلاثية الأبعاد'],
+            'pharmacy_molecular' => ['en' => 'Pharmacy: Molecular Lattice', 'ar' => 'الصيدلة: بنية جزيئية دوائية'],
+            'biotech_dna' => ['en' => 'Biotechnology: DNA Double Helix', 'ar' => 'التكنولوجيا الحيوية: شريط DNA مزدوج'],
+            'dentistry_arch' => ['en' => 'Dentistry: Precision Sculpted Geometry', 'ar' => 'طب الأسنان: نموذج هندسي رقمي'],
+            'arts_sculpture' => ['en' => 'Arts & Design: Kinetic Sculpture', 'ar' => 'الفنون والتصميم: مجسم فني حركي'],
+            'management_dataviz' => ['en' => 'Management: 3D Business Data Viz', 'ar' => 'الإدارة: تصور بيانات أعمال 3D'],
+            'media_lens' => ['en' => 'Mass Communication: Broadcast Optics', 'ar' => 'الإعلام: عدسات وموجات بث'],
+            'languages_typography' => ['en' => 'Languages: Global Meridian Sphere', 'ar' => 'اللغات: مدار لغوي عالمي'],
+            'pt_kinematics' => ['en' => 'Physical Therapy: Kinetic Motion', 'ar' => 'العلاج الطبيعي: حركة وميكانيكا حيوية'],
+            'nutrition_botanical' => ['en' => 'Nutrition: Botanical Geometry', 'ar' => 'التغذية: هندسة غذائية حيوية'],
+        ],
+        'animation_intensities' => [
+            'refined' => ['en' => 'Refined Editorial Motion (GSAP + Parallax)', 'ar' => 'حركة تحريرية متوازنة (GSAP)'],
+            'subtle' => ['en' => 'Subtle Minimal Reveals', 'ar' => 'تأثيرات خفيفة وبسيطة'],
+            'off' => ['en' => 'Disabled (Static Accessible Mode)', 'ar' => 'معطّل (وضع ثابت بدون حركة)'],
+        ],
+        'visual_patterns' => [
+            'architectural_grid' => ['en' => 'Architectural Grid', 'ar' => 'شبكة معمارية دقيقة'],
+            'dot_matrix' => ['en' => 'Minimal Dot Matrix', 'ar' => 'نقاط هندسية ناعمة'],
+            'none' => ['en' => 'Clean Paper (No Pattern)', 'ar' => 'خلفية ناعمة بدون نقوش'],
         ],
     ],
 

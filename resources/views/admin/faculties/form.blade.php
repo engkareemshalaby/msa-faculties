@@ -116,12 +116,56 @@
                                 <input type="file" name="favicon" class="form-control form-control-sm" accept="image/png,image/webp,.ico">
                             </x-ui.form-field>
                         </div>
-                        <div class="col-12">
+                        <div class="col-md-6">
                             <x-ui.form-field :label="__('cms.ui.template')">
                                 <select name="homepage_layout[template]" class="form-select">
                                     @foreach(config('cms.public_templates', []) as $tplKey => $tplMeta)
                                         <option value="{{ $tplKey }}" @selected(old('homepage_layout.template', $faculty->homepage_layout['template'] ?? 'academic_flagship') === $tplKey)>
                                             {{ app()->getLocale() === 'ar' ? $tplMeta['name_ar'] : $tplMeta['name_en'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </x-ui.form-field>
+                        </div>
+                        <div class="col-md-6">
+                            <x-ui.form-field :label="app()->getLocale() === 'ar' ? 'تخطيط الواجهة (Hero)' : 'Hero Layout Variant'">
+                                <select name="homepage_layout[hero_layout]" class="form-select">
+                                    @foreach(config('cms.public_experience.hero_layouts', []) as $k => $meta)
+                                        <option value="{{ $k }}" @selected(old('homepage_layout.hero_layout', $faculty->homepage_layout['hero_layout'] ?? 'editorial_split') === $k)>
+                                            {{ app()->getLocale() === 'ar' ? $meta['ar'] : $meta['en'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </x-ui.form-field>
+                        </div>
+                        <div class="col-md-4">
+                            <x-ui.form-field :label="app()->getLocale() === 'ar' ? 'مشهد 3D التفاعلي' : 'Interactive 3D Scene (Three.js)'">
+                                <select name="homepage_layout[scene_3d]" class="form-select">
+                                    @foreach(config('cms.public_experience.scenes_3d', []) as $k => $meta)
+                                        <option value="{{ $k }}" @selected(old('homepage_layout.scene_3d', $faculty->homepage_layout['scene_3d'] ?? 'none') === $k)>
+                                            {{ app()->getLocale() === 'ar' ? $meta['ar'] : $meta['en'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </x-ui.form-field>
+                        </div>
+                        <div class="col-md-4">
+                            <x-ui.form-field :label="app()->getLocale() === 'ar' ? 'شدة الحركة (GSAP)' : 'Animation Intensity'">
+                                <select name="homepage_layout[animation_intensity]" class="form-select">
+                                    @foreach(config('cms.public_experience.animation_intensities', []) as $k => $meta)
+                                        <option value="{{ $k }}" @selected(old('homepage_layout.animation_intensity', $faculty->homepage_layout['animation_intensity'] ?? 'refined') === $k)>
+                                            {{ app()->getLocale() === 'ar' ? $meta['ar'] : $meta['en'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </x-ui.form-field>
+                        </div>
+                        <div class="col-md-4">
+                            <x-ui.form-field :label="app()->getLocale() === 'ar' ? 'النقش البصري' : 'Visual Surface Pattern'">
+                                <select name="homepage_layout[visual_pattern]" class="form-select">
+                                    @foreach(config('cms.public_experience.visual_patterns', []) as $k => $meta)
+                                        <option value="{{ $k }}" @selected(old('homepage_layout.visual_pattern', $faculty->homepage_layout['visual_pattern'] ?? 'architectural_grid') === $k)>
+                                            {{ app()->getLocale() === 'ar' ? $meta['ar'] : $meta['en'] }}
                                         </option>
                                     @endforeach
                                 </select>
