@@ -58,25 +58,45 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Editorial Discipline Preview Switcher (Interactive hover/focus updates spotlight panel)
+    // Editorial Discipline Preview Switcher (Interactive click/hover/focus updates BOTH photo and description!)
     const spotlightTitle = document.querySelector('[data-program-spotlight-title]');
     const spotlightSummary = document.querySelector('[data-program-spotlight-summary]');
     const spotlightCode = document.querySelector('[data-program-spotlight-code]');
+    const spotlightMeta = document.querySelector('[data-program-spotlight-meta]');
     const spotlightLink = document.querySelector('[data-program-spotlight-link]');
+    const spotlightImg = document.querySelector('[data-program-spotlight-img]');
+    const spotlightMediaWrap = document.querySelector('[data-program-spotlight-media]');
 
     document.querySelectorAll('[data-program-row]').forEach((row) => {
         const activate = () => {
+            if (row.classList.contains('is-active')) return;
             document.querySelectorAll('[data-program-row]').forEach((r) => r.classList.remove('is-active'));
             row.classList.add('is-active');
             if (spotlightTitle) spotlightTitle.textContent = row.getAttribute('data-prog-name') || '';
             if (spotlightSummary) spotlightSummary.textContent = row.getAttribute('data-prog-summary') || '';
             if (spotlightCode) spotlightCode.textContent = row.getAttribute('data-prog-code') || '';
+            if (spotlightMeta) spotlightMeta.textContent = row.getAttribute('data-prog-meta') || '';
             if (spotlightLink && row.getAttribute('data-prog-url')) {
                 spotlightLink.setAttribute('href', row.getAttribute('data-prog-url'));
+            }
+            const nextImg = row.getAttribute('data-prog-img');
+            if (spotlightImg && nextImg && spotlightImg.getAttribute('src') !== nextImg) {
+                spotlightMediaWrap?.classList.add('is-switching');
+                setTimeout(() => {
+                    spotlightImg.setAttribute('src', nextImg);
+                    spotlightImg.setAttribute('alt', row.getAttribute('data-prog-name') || '');
+                    spotlightMediaWrap?.classList.remove('is-switching');
+                }, 150);
             }
         };
         row.addEventListener('mouseenter', activate);
         row.addEventListener('focusin', activate);
+        row.addEventListener('click', (e) => {
+            // On touch/mobile or first tap, select & update preview; clicking direct CTA opens full page
+            if (e.target.closest('[data-prog-direct-link]')) return;
+            e.preventDefault();
+            activate();
+        });
     });
 
     // 4. Legacy [data-reveal] fallback visibility

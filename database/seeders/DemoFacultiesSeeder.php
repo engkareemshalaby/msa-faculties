@@ -555,6 +555,8 @@ class DemoFacultiesSeeder extends Seeder
         $this->call([
             MsaFacultiesIdentitySeeder::class,
             EngineeringShowcaseSeeder::class,
+            ComputerScienceShowcaseSeeder::class,
+            DentistryShowcaseSeeder::class,
         ]);
     }
 }

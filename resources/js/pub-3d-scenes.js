@@ -88,11 +88,11 @@ export function mountFacultyScene(container) {
         animParts.push({ mesh: core, sx: 0.004, sy: 0.008 }, { mesh: cage, sx: -0.002, sy: -0.004 }, { mesh: ringOuter, sx: 0.003, sy: 0.005 }, { mesh: ringInner, sx: -0.005, sy: 0.003 });
     } else if (sceneKey === 'cs_neural') {
         const nodes = [];
-        const nodeGeo = new THREE.SphereGeometry(0.11, 16, 16);
-        for (let i = 0; i < 24; i++) {
-            const phi = Math.acos(-1 + (2 * i) / 24);
-            const theta = Math.sqrt(24 * Math.PI) * phi;
-            const r = 1.9;
+        const nodeGeo = new THREE.SphereGeometry(0.115, 16, 16);
+        for (let i = 0; i < 28; i++) {
+            const phi = Math.acos(-1 + (2 * i) / 28);
+            const theta = Math.sqrt(28 * Math.PI) * phi;
+            const r = 1.85;
             const m = new THREE.Mesh(nodeGeo, i % 3 === 0 ? whiteMat : accentMat);
             m.position.set(r * Math.cos(theta) * Math.sin(phi), r * Math.sin(theta) * Math.sin(phi), r * Math.cos(phi));
             root.add(m);
@@ -101,15 +101,51 @@ export function mountFacultyScene(container) {
         const pts = [];
         for (let i = 0; i < nodes.length; i++) {
             for (let j = i + 1; j < nodes.length; j++) {
-                if (nodes[i].distanceTo(nodes[j]) < 1.55) {
+                if (nodes[i].distanceTo(nodes[j]) < 1.48) {
                     pts.push(nodes[i], nodes[j]);
                 }
             }
         }
         const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-        const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: new THREE.Color(accentHex), transparent: true, opacity: 0.48 }));
-        root.add(lines);
-        animParts.push({ mesh: root, sx: 0.001, sy: 0.004 });
+        const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: new THREE.Color(accentHex), transparent: true, opacity: 0.55 }));
+        const coreCube = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), accentMat);
+        const orbitA = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.025, 12, 72), whiteMat);
+        const orbitB = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.03, 12, 72), accentMat);
+        orbitA.rotation.x = Math.PI / 3;
+        orbitB.rotation.y = Math.PI / 3;
+        root.add(lines, coreCube, orbitA, orbitB);
+        animParts.push(
+            { mesh: root, sx: 0.001, sy: 0.004 },
+            { mesh: coreCube, sx: -0.006, sy: 0.009 },
+            { mesh: orbitA, sx: 0.003, sy: -0.004 },
+            { mesh: orbitB, sx: -0.004, sy: 0.003 }
+        );
+    } else if (sceneKey === 'dentistry_arch') {
+        // Sculpted Precision Digital Dentistry Arch + CBCT 3D Scanning Rings
+        const archGroup = new THREE.Group();
+        const unitGeo = new THREE.CapsuleGeometry(0.19, 0.28, 10, 16);
+        for (let i = -5; i <= 5; i++) {
+            const t = (i / 5) * (Math.PI * 0.48);
+            const x = Math.sin(t) * 1.55;
+            const z = Math.cos(t) * 1.35 - 0.55;
+            const unit = new THREE.Mesh(unitGeo, Math.abs(i) <= 2 ? whiteMat : accentMat);
+            unit.position.set(x, Math.cos(t) * 0.12, z);
+            unit.rotation.y = -t;
+            archGroup.add(unit);
+        }
+        const scanRingOuter = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.035, 16, 84), accentMat);
+        const scanRingInner = new THREE.Mesh(new THREE.TorusGeometry(1.88, 0.02, 12, 64), whiteMat);
+        const scanHalo = new THREE.Mesh(new THREE.IcosahedronGeometry(2.05, 1), wireMat);
+        scanRingOuter.rotation.x = Math.PI / 2.2;
+        scanRingInner.rotation.x = Math.PI / 2.6;
+        scanRingInner.rotation.y = Math.PI / 6;
+        root.add(archGroup, scanRingOuter, scanRingInner, scanHalo);
+        animParts.push(
+            { mesh: archGroup, sx: 0.001, sy: 0.0045 },
+            { mesh: scanRingOuter, sx: 0.002, sy: -0.005 },
+            { mesh: scanRingInner, sx: -0.003, sy: 0.004 },
+            { mesh: scanHalo, sx: -0.0015, sy: -0.0025 }
+        );
     } else if (sceneKey === 'biotech_dna') {
         const sphereGeo = new THREE.SphereGeometry(0.11, 14, 14);
         const barGeo = new THREE.CylinderGeometry(0.025, 0.025, 1.5, 8);

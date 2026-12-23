@@ -2,14 +2,22 @@
 
 @php
     $isAr = app()->getLocale() === 'ar';
+    $layout = $faculty->homepage_layout ?? [];
     $heroPhoto = $faculty->heroImageUrl();
-    $studioPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-studio.webp'))
-        ? asset('images/faculties/engineering-studio.webp')
-        : $heroPhoto;
-    $expoPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-expo.webp'))
-        ? asset('images/faculties/engineering-expo.webp')
-        : $heroPhoto;
-    $photoCycle = array_values(array_filter([$heroPhoto, $studioPhoto, $expoPhoto]));
+    $configuredGallery = collect($layout['gallery_images'] ?? [])
+        ->filter(fn ($p) => is_string($p) && $p !== '')
+        ->map(fn ($p) => str_starts_with($p, 'images/') ? asset($p) : \Illuminate\Support\Facades\Storage::disk('public')->url($p))
+        ->values()
+        ->all();
+    $studioPhoto = $configuredGallery[1]
+        ?? ($faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-studio.webp'))
+            ? asset('images/faculties/engineering-studio.webp')
+            : $heroPhoto);
+    $expoPhoto = $configuredGallery[2]
+        ?? ($faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-expo.webp'))
+            ? asset('images/faculties/engineering-expo.webp')
+            : $heroPhoto);
+    $photoCycle = array_values(array_unique(array_filter(! empty($configuredGallery) ? $configuredGallery : [$heroPhoto, $studioPhoto, $expoPhoto])));
 @endphp
 
 @section('meta_title', ($isAr ? 'المعامل والمرافق التعليمية' : 'Laboratories & Facilities').' | '.$faculty->translated('name'))
@@ -17,7 +25,7 @@
 @section('content')
 {{-- Distinct Internal Hero: Immersive Facilities & Labs Showcase --}}
 <section class="ed-hero ed-section-ink" style="border-bottom: 4px solid var(--pub-accent);">
-    <div class="container">
+    <div class="container-ed">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb small mb-0">
                 <li class="breadcrumb-item"><a href="{{ $faculty->publicUrl() }}" class="text-white-50">{{ $faculty->translated('short_name') ?: $faculty->translated('name') }}</a></li>
@@ -45,7 +53,7 @@
 
 {{-- Alternating Asymmetric Editorial Lab Showcases (NO repetitive small cards) --}}
 <section class="ed-section bg-white">
-    <div class="container">
+    <div class="container-ed">
         @forelse($facilities as $idx => $lab)
             @php
                 $isReversed = $idx % 2 === 1;

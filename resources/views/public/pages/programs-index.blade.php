@@ -6,7 +6,7 @@
 
 @section('content')
 <section class="ed-hero ed-hero-pattern-architectural_grid">
-    <div class="container">
+    <div class="container-ed">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb small mb-0">
                 <li class="breadcrumb-item"><a href="{{ $faculty->publicUrl() }}" class="text-muted">{{ $faculty->translated('short_name') ?: $faculty->translated('name') }}</a></li>

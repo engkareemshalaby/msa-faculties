@@ -6,7 +6,7 @@
 @php($isAr = app()->getLocale() === 'ar')
 
 <section id="apply" class="ed-section ed-section-ink" style="border-top: 4px solid var(--pub-accent);">
-    <div class="container">
+    <div class="container-ed">
         <div class="row g-4 g-lg-5 align-items-center" data-pub-reveal>
             <div class="col-lg-7">
                 <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'القبول والتسجيل' : 'Admissions & Campus Visits' }}</div>

@@ -259,4 +259,49 @@ class TenantIsolationAndDomainsTest extends TestCase
         $this->get('/faculty/engineering/p/'.$draftPage->slug_en)->assertNotFound();
         $this->assertNotEquals($eng->id, $cs->id);
     }
+
+    public function test_computer_science_and_dentistry_flagship_experiences_render_bilingually(): void
+    {
+        $this->seed(DemoFacultiesSeeder::class);
+
+        // Computer Science Flagship (#6FCCDD, cs_neural, CSP/SEP/ICP, 140 credits)
+        $this->get('/faculty/cs')
+            ->assertOk()
+            ->assertSee('--pub-accent: #6FCCDD', false)
+            ->assertSee('data-pub-3d-scene="cs_neural"', false)
+            ->assertSee('Computer Science Pathway (CSP)')
+            ->assertSee('Software Engineering Pathway (SEP)')
+            ->assertSee('Internet Computing Pathway (ICP)')
+            ->assertSee('140');
+
+        $this->get('/faculty/cs/about')->assertOk()->assertSee('University of Greenwich');
+        $this->get('/faculty/cs/facilities')->assertOk()->assertSee('Artificial Intelligence & Deep Learning Lab');
+
+        $this->withSession(['locale' => 'ar'])
+            ->get('/faculty/cs')
+            ->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('كلية علوم الحاسب')
+            ->assertSee('مسار هندسة البرمجيات');
+
+        // Dentistry Flagship (#095683, dentistry_arch, 420+ stations, 14 clinics, NAQAAE + ADEE)
+        $this->withSession(['locale' => 'en'])
+            ->get('/faculty/dentistry')
+            ->assertOk()
+            ->assertSee('--pub-accent: #095683', false)
+            ->assertSee('data-pub-3d-scene="dentistry_arch"', false)
+            ->assertSee('420+')
+            ->assertSee('ADEE')
+            ->assertSee('Bachelor of Oral & Dental Medicine and Surgery (BDS)');
+
+        $this->get('/faculty/dentistry/about')->assertOk()->assertSee('NAQAAE');
+        $this->get('/faculty/dentistry/facilities')->assertOk()->assertSee('Advanced Oral Radiology');
+
+        $this->withSession(['locale' => 'ar'])
+            ->get('/faculty/dentistry')
+            ->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('كلية طب الأسنان')
+            ->assertSee('مستشفى طب الفم والأسنان الجامعي');
+    }
 }

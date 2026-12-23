@@ -14,7 +14,7 @@
 @section('content')
 {{-- Internal Editorial Hero: About the Faculty --}}
 <section class="ed-hero ed-hero-pattern-architectural_grid">
-    <div class="container">
+    <div class="container-ed">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb small mb-0">
                 <li class="breadcrumb-item"><a href="{{ $faculty->publicUrl() }}" class="text-muted">{{ $faculty->translated('short_name') ?: $faculty->translated('name') }}</a></li>
@@ -51,7 +51,7 @@
 
 {{-- Editorial Overview & Academic Pillars --}}
 <section id="overview" class="ed-section bg-white">
-    <div class="container">
+    <div class="container-ed">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-pub-reveal>
                 <div class="ed-kicker mb-3">{{ $isAr ? 'منظومة التعليم التطبيقي' : 'Applied Academic Philosophy' }}</div>
@@ -78,7 +78,7 @@
 {{-- Departments Directory --}}
 @if($departments->isNotEmpty())
 <section id="departments" class="ed-section ed-section-stone border-top border-bottom">
-    <div class="container">
+    <div class="container-ed">
         <div class="mb-5" data-pub-reveal>
             <div class="ed-kicker mb-2">{{ $isAr ? 'الهيكل الأكاديمي' : 'Academic Structure' }}</div>
             <h2 class="ed-h2 mb-0">{{ $isAr ? 'الأقسام العلمية بالكلية' : 'Academic Departments' }}</h2>
@@ -108,7 +108,7 @@
 {{-- Accreditation Dossier --}}
 @if($accreditations->isNotEmpty())
 <section id="accreditation" class="ed-section ed-section-ink">
-    <div class="container">
+    <div class="container-ed">
         <div class="mb-5" data-pub-reveal>
             <div class="ed-kicker ed-kicker-light mb-2">{{ $isAr ? 'الجودة والاعتماد' : 'Accreditation & Validation' }}</div>
             <h2 class="ed-h2 text-white mb-0">{{ $isAr ? 'شهادات الاعتماد والاعتراف الأكاديمي' : 'Official Recognition & Quality Standards' }}</h2>

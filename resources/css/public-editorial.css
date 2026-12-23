@@ -1,52 +1,74 @@
 /* ==========================================================================
-   MSA University — Award-Winning Editorial & Interactive Design System
-   Inspired by modern academic editorial craft (HBS) & immersive storytelling.
-   100% original MSA identity · Exact Per-Faculty Accent Colors · RTL/LTR Native
+   MSA University — Bespoke Agency-Grade Editorial & Interactive Design System
+   Master Palette: Deep Navy (#062B4B) · Refined Gold (#C88A36) · Warm Ivory (#FAF8F3)
+   + Configurable Exact Faculty Brand Accent (--pub-accent)
    ========================================================================== */
 
 :root {
     --ed-ink: #062B4B;
-    --ed-ink-deep: #041A2E;
+    --ed-ink-deep: #041B30;
     --ed-paper: #FFFFFF;
-    --ed-stone: #F6F7F9;
-    --ed-line: #E2E7EE;
-    --ed-muted: #52647A;
+    --ed-ivory: #FAF8F3;
+    --ed-ivory-deep: #F1EBDD;
+    --ed-line: #E4DFD5;
+    --ed-muted: #506176;
+    --ed-gold: #C88A36;
     --ed-accent: var(--pub-accent, #DCA127);
-    --ed-accent-ink: #062B4B;
-    --ed-space-section: clamp(4.5rem, 8.5vw, 7.75rem);
-    --ed-radius-lg: 22px;
-    --ed-radius-md: 14px;
+    --ed-space-section: clamp(4.25rem, 7.5vw, 7rem);
+    --ed-radius-lg: 20px;
+    --ed-radius-md: 12px;
 }
 
-/* Monumental Editorial Typography */
+/* Full-Viewport Editorial Container (1480px wide authority) */
+.container-ed {
+    width: 100%;
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1.1rem, 3.2vw, 3.25rem);
+}
+
+/* Expressive Editorial Typography Hierarchy */
 .ed-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    font-size: 0.76rem;
+    gap: 0.7rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ed-ink);
 }
 
 .ed-kicker::before {
     content: '';
-    width: 28px;
-    height: 3px;
+    width: 32px;
+    height: 2.5px;
     background-color: var(--pub-accent);
-    border-radius: 2px;
     flex-shrink: 0;
 }
 
 .ed-kicker-light {
-    color: #E2E8F0;
+    color: #E5E9F0;
+}
+
+.ed-display-hero {
+    font-size: clamp(2.85rem, 6vw, 5.65rem);
+    font-weight: 800;
+    line-height: 0.99;
+    letter-spacing: -0.04em;
+    color: #FFFFFF;
+}
+
+html[dir="rtl"] .ed-display-hero {
+    letter-spacing: 0;
+    line-height: 1.14;
+    font-size: clamp(2.5rem, 5.1vw, 4.75rem);
 }
 
 .ed-display {
-    font-size: clamp(2.45rem, 5.2vw, 4.75rem);
+    font-size: clamp(2.35rem, 4.8vw, 4.35rem);
     font-weight: 800;
-    line-height: 1.06;
+    line-height: 1.05;
     letter-spacing: -0.035em;
     color: var(--ed-ink);
 }
@@ -57,23 +79,23 @@ html[dir="rtl"] .ed-display {
 }
 
 .ed-h2 {
-    font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+    font-size: clamp(1.9rem, 3.6vw, 3.35rem);
     font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.028em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--ed-ink);
 }
 
 html[dir="rtl"] .ed-h2 {
     letter-spacing: 0;
-    line-height: 1.24;
+    line-height: 1.22;
 }
 
 .ed-lead {
-    font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+    font-size: clamp(1.04rem, 1.35vw, 1.24rem);
     line-height: 1.72;
     color: var(--ed-muted);
-    max-width: 58ch;
+    max-width: 56ch;
 }
 
 .ed-section {
@@ -81,12 +103,16 @@ html[dir="rtl"] .ed-h2 {
     position: relative;
 }
 
+.ed-section-ivory {
+    background-color: var(--ed-ivory);
+}
+
 .ed-section-stone {
-    background-color: var(--ed-stone);
+    background-color: var(--ed-ivory);
 }
 
 .ed-section-ink {
-    background-color: var(--pub-brand-deep, #062B4B);
+    background-color: var(--ed-ink);
     color: #FFFFFF;
 }
 
@@ -96,15 +122,15 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-section-ink .ed-lead {
-    color: #D8E2EE;
+    color: #CFD9E6;
 }
 
-/* Primary Buttons Driven 100% by Faculty's Exact Official Hex Color + Auto YIQ Contrast */
+/* Faculty-Accent Primary CTA + Auto YIQ Contrast */
 .ed-btn-accent {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.92rem 1.75rem;
+    padding: 0.95rem 1.85rem;
     border-radius: 999px;
     background-color: var(--pub-accent);
     color: var(--pub-accent-ink, #FFFFFF);
@@ -115,9 +141,9 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-btn-accent:hover {
-    filter: brightness(0.93);
+    filter: brightness(0.94);
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px -10px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.55);
+    box-shadow: 0 16px 32px -12px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.58);
     color: var(--pub-accent-ink, #FFFFFF);
 }
 
@@ -125,7 +151,7 @@ html[dir="rtl"] .ed-h2 {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.92rem 1.7rem;
+    padding: 0.95rem 1.75rem;
     border-radius: 999px;
     background-color: transparent;
     color: var(--ed-ink);
@@ -143,7 +169,7 @@ html[dir="rtl"] .ed-h2 {
 
 .ed-btn-outline-light {
     color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.38);
 }
 
 .ed-btn-outline-light:hover {
@@ -152,20 +178,112 @@ html[dir="rtl"] .ed-h2 {
 }
 
 /* ==========================================================================
-   1. EDITORIAL CINEMATIC HERO (Asymmetric Paper + Accent + Photo + Optional 3D)
+   1. FULL-VIEWPORT IMMERSIVE HERO WITH SEAMLESS INTEGRATED 3D CANVAS (NO BOX!)
    ========================================================================== */
+.ed-hero-immersive {
+    position: relative;
+    min-height: clamp(620px, 86svh, 860px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 78% 42%, rgba(var(--pub-accent-rgb, 220, 161, 39), 0.24), transparent 52%),
+                linear-gradient(125deg, #041B30 0%, #062B4B 58%, #08345B 100%);
+    color: #FFFFFF;
+    overflow: hidden;
+    border-bottom: 4px solid var(--pub-accent);
+}
+
+/* Atmospheric Real Campus Photography Blended Seamlessly on the Far Edge */
+.ed-hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.24;
+    filter: saturate(0.85) contrast(1.04);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ed-hero-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4, 27, 48, 0.94) 0%, rgba(6, 43, 75, 0.78) 52%, rgba(4, 27, 48, 0.35) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+html[dir="rtl"] .ed-hero-bg-scrim {
+    background: linear-gradient(270deg, rgba(4, 27, 48, 0.94) 0%, rgba(6, 43, 75, 0.78) 52%, rgba(4, 27, 48, 0.35) 100%);
+}
+
+/* Seamless Full-Bleed 3D WebGL Canvas Integrated Directly into Hero Space (Zero Card Box!) */
+.ed-hero-3d-stage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 56%;
+    z-index: 3;
+    pointer-events: auto;
+}
+
+.ed-hero-3d-stage canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.ed-hero-content {
+    position: relative;
+    z-index: 4;
+    padding-top: clamp(3.5rem, 7vw, 6.25rem);
+    padding-bottom: 2.5rem;
+    pointer-events: none;
+}
+
+.ed-hero-content a,
+.ed-hero-content button {
+    pointer-events: auto;
+}
+
+.ed-hero-accent-mark {
+    color: var(--pub-accent);
+    position: relative;
+    display: inline-block;
+}
+
+/* Light-text high-contrast fallback when faculty accent is deep/dark on dark navy hero */
+.theme-dentistry .ed-hero-accent-mark { color: #67C5F5; }
+.theme-biotechnology .ed-hero-accent-mark { color: #A5B4FC; }
+.theme-pharmacy .ed-hero-accent-mark { color: #4ADE80; }
+.theme-physical-therapy .ed-hero-accent-mark { color: #B5CE6A; }
+.theme-languages .ed-hero-accent-mark { color: #FCA5A5; }
+.theme-management .ed-hero-accent-mark { color: #5EEAD4; }
+.theme-arts-design .ed-hero-accent-mark { color: #F0ABFC; }
+
+.ed-hero-footer-bar {
+    position: relative;
+    z-index: 4;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(4, 27, 48, 0.52);
+    backdrop-filter: blur(10px);
+}
+
+/* Editorial Internal Page Hero (Warm Ivory + Fine Grid) */
 .ed-hero {
     position: relative;
-    background-color: var(--ed-paper);
-    padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3.5rem, 6.5vw, 6rem);
+    background-color: var(--ed-ivory);
+    padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(3rem, 5.5vw, 4.75rem);
     border-bottom: 1px solid var(--ed-line);
     overflow-x: clip;
 }
 
 .ed-hero-pattern-architectural_grid {
     background-image:
-        linear-gradient(to right, rgba(6, 43, 75, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(6, 43, 75, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(6, 43, 75, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 43, 75, 0.04) 1px, transparent 1px);
     background-size: 56px 56px;
 }
 
@@ -174,123 +292,16 @@ html[dir="rtl"] .ed-h2 {
     background-size: 28px 28px;
 }
 
-.ed-hero-accent-underline {
-    position: relative;
-    display: inline-block;
-    z-index: 1;
-}
-
-.ed-hero-accent-underline::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.08em;
-    height: 0.24em;
-    background-color: var(--pub-accent);
-    opacity: 0.36;
-    z-index: -1;
-    border-radius: 3px;
-}
-
-.ed-hero-stage {
-    position: relative;
-    border-radius: var(--ed-radius-lg);
-    overflow: hidden;
-    background-color: var(--ed-ink);
-    min-height: 440px;
-    box-shadow: 0 32px 64px -28px rgba(6, 43, 75, 0.35);
-    border: 1px solid rgba(6, 43, 75, 0.12);
-}
-
-.ed-hero-stage-photo {
-    width: 100%;
-    height: 100%;
-    min-height: 440px;
-    object-fit: cover;
-    display: block;
-}
-
-.ed-hero-stage-caption {
-    position: absolute;
-    bottom: 0;
-    inset-inline: 0;
-    padding: 1.5rem 1.75rem;
-    background: linear-gradient(180deg, transparent 0%, rgba(4, 26, 46, 0.88) 100%);
-    color: #FFFFFF;
-}
-
-/* Optional Reusable 3D WebGL Stage (Soaked in Faculty's Exact Official Color Palette) */
-.ed-3d-shell {
-    position: relative;
-    border-radius: var(--ed-radius-lg);
-    overflow: hidden;
-    background: radial-gradient(circle at 72% 22%, rgba(var(--pub-accent-rgb, 220, 161, 39), 0.42), transparent 58%),
-                linear-gradient(145deg, var(--pub-brand-deep, #062B4B) 0%, #07111C 100%);
-    min-height: 440px;
-    border: 2px solid rgba(var(--pub-accent-rgb, 220, 161, 39), 0.35);
-    box-shadow: 0 28px 58px -24px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.38);
-}
-
-.ed-3d-fallback {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.42;
-    transition: opacity 600ms ease;
-}
-
-.ed-3d-shell.is-3d-ready .ed-3d-fallback {
-    opacity: 0.16;
-}
-
-.ed-3d-canvas-host {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 440px;
-}
-
-.ed-3d-badge {
-    position: absolute;
-    top: 1.25rem;
-    inset-inline-start: 1.25rem;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(4, 26, 46, 0.78);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #F8FAFC;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.ed-3d-badge-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 99px;
-    background-color: var(--pub-accent);
-}
-
 /* ==========================================================================
-   2. EDITORIAL FACTS STRIP (Verified Institutional Metrics, Hairline Rules)
+   2. FULL-WIDTH VERIFIED INSTITUTIONAL METRICS STRIP (Ivory + Gold/Accent Rules)
    ========================================================================== */
 .ed-metrics-strip {
-    border-top: 3px solid var(--pub-accent);
+    background-color: var(--ed-ivory);
     border-bottom: 1px solid var(--ed-line);
-    background-color: var(--ed-paper);
 }
 
 .ed-metric-cell {
-    padding: 2rem 1.5rem;
+    padding: 2.25rem 1.75rem;
     border-inline-end: 1px solid var(--ed-line);
 }
 
@@ -299,39 +310,39 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-metric-num {
-    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-size: clamp(2.35rem, 4vw, 3.6rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
     color: var(--ed-ink);
     line-height: 1;
 }
 
 .ed-metric-accent-bar {
-    width: 32px;
+    width: 38px;
     height: 3px;
     background-color: var(--pub-accent);
-    margin: 0.65rem 0;
-    border-radius: 2px;
+    margin: 0.75rem 0;
 }
 
 .ed-metric-label {
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--ed-muted);
 }
 
 /* ==========================================================================
-   3. EDITORIAL PROGRAM EXPLORER (Asymmetric Index + Sticky Spotlight — NO Grid Wall)
+   3. INTERACTIVE ACADEMIC PROGRAMS EXPLORER (Live Image + Description Cross-Fade)
    ========================================================================== */
 .ed-program-row {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.65rem 1.25rem;
+    padding: 1.5rem 1.25rem;
     border-bottom: 1px solid var(--ed-line);
     color: var(--ed-ink);
-    transition: background-color 220ms ease, padding-inline-start 220ms ease, border-color 220ms ease;
+    cursor: pointer;
+    transition: background-color 220ms ease, padding-inline-start 220ms ease;
     position: relative;
 }
 
@@ -348,12 +359,12 @@ html[dir="rtl"] .ed-h2 {
     width: 4px;
     background-color: var(--pub-accent);
     transform: scaleY(0);
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ed-program-row:hover,
 .ed-program-row.is-active {
-    background-color: var(--ed-stone);
+    background-color: var(--ed-ivory);
     padding-inline-start: 1.75rem;
 }
 
@@ -363,12 +374,12 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-program-num {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 800;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     color: var(--pub-accent);
-    min-width: 2rem;
-    padding-top: 0.2rem;
+    min-width: 2.2rem;
+    padding-top: 0.25rem;
 }
 
 .ed-program-spotlight {
@@ -377,45 +388,131 @@ html[dir="rtl"] .ed-h2 {
     border-radius: var(--ed-radius-lg);
     overflow: hidden;
     border-top: 4px solid var(--pub-accent);
+    box-shadow: 0 28px 56px -28px rgba(6, 43, 75, 0.42);
+}
+
+.ed-program-stage-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #041B30;
+}
+
+.ed-program-stage-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 320ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-program-stage-media.is-switching img {
+    opacity: 0.25;
+    transform: scale(1.04);
 }
 
 /* ==========================================================================
-   4. IMMERSIVE TIMELINE STORYTELLING (Scroll-Activated Editorial Milestones)
+   4. SCROLL-DRIVEN STUDENT JOURNEY TIMELINE (Sticky Photo + Animated Progress Rail)
    ========================================================================== */
-.ed-timeline-item {
+.ed-journey-rail {
     position: relative;
-    padding: 1.75rem 0 1.75rem 2.5rem;
-    border-bottom: 1px solid var(--ed-line);
-    transition: opacity 280ms ease;
+    padding-inline-start: 2.5rem;
 }
 
-html[dir="rtl"] .ed-timeline-item {
-    padding: 1.75rem 2.5rem 1.75rem 0;
+.ed-journey-rail-track {
+    position: absolute;
+    inset-inline-start: 0.5rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 3px;
+    background-color: var(--ed-line);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ed-journey-rail-fill {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--pub-accent) 0%, var(--ed-gold) 100%);
+    transition: height 120ms linear;
+}
+
+.ed-timeline-item {
+    position: relative;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--ed-line);
+    opacity: 0.58;
+    transition: opacity 320ms ease;
+}
+
+.ed-timeline-item:last-child {
+    border-bottom: 0;
+}
+
+.ed-timeline-item.is-active,
+.ed-timeline-item:hover {
+    opacity: 1;
 }
 
 .ed-timeline-item::before {
     content: '';
     position: absolute;
-    inset-inline-start: 0.35rem;
-    top: 2.1rem;
-    width: 12px;
-    height: 12px;
+    inset-inline-start: -2.32rem;
+    top: 2.45rem;
+    width: 14px;
+    height: 14px;
     border-radius: 99px;
-    background-color: var(--ed-line);
-    border: 2px solid var(--ed-paper);
-    box-shadow: 0 0 0 2px var(--ed-line);
-    transition: background-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+    background-color: var(--ed-paper);
+    border: 3px solid var(--ed-line);
+    transition: border-color 280ms ease, background-color 280ms ease, transform 280ms ease;
+    z-index: 2;
 }
 
-.ed-timeline-item.is-active::before,
-.ed-timeline-item:hover::before {
+.ed-timeline-item.is-active::before {
     background-color: var(--pub-accent);
-    box-shadow: 0 0 0 4px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.25);
-    transform: scale(1.18);
+    border-color: var(--ed-ink);
+    transform: scale(1.25);
+}
+
+.ed-timeline-big-num {
+    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ed-ivory-deep);
+    transition: color 280ms ease;
+}
+
+.ed-timeline-item.is-active .ed-timeline-big-num {
+    color: var(--pub-accent);
+}
+
+.ed-sticky-photo-stack {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: var(--ed-radius-lg);
+    overflow: hidden;
+    background-color: var(--ed-ink);
+    box-shadow: 0 24px 52px -24px rgba(6, 43, 75, 0.35);
+}
+
+.ed-sticky-photo-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 550ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-sticky-photo-stack img.is-current {
+    opacity: 1;
+    transform: scale(1);
 }
 
 /* ==========================================================================
-   5. EDITORIAL PHOTOGRAPHY FRAMES, FACILITIES BENTO & MAGAZINE NEWSROOM
+   5. EDITORIAL PHOTOGRAPHY FRAMES & DIGITAL MAGAZINE NEWSROOM
    ========================================================================== */
 .ed-photo-frame {
     position: relative;
@@ -431,111 +528,103 @@ html[dir="rtl"] .ed-timeline-item {
     display: block;
 }
 
-.ed-news-lead {
+.ed-mag-lead {
     position: relative;
     border-radius: var(--ed-radius-lg);
     overflow: hidden;
-    min-height: 460px;
+    min-height: 500px;
     display: flex;
     align-items: flex-end;
     background-color: var(--ed-ink);
     color: #FFFFFF;
 }
 
-.ed-news-lead img {
+.ed-mag-lead img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ed-news-lead:hover img {
+.ed-mag-lead:hover img {
     transform: scale(1.04);
 }
 
-.ed-news-lead-body {
+.ed-mag-lead-body {
     position: relative;
     z-index: 2;
-    padding: 2.25rem;
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
     width: 100%;
-    background: linear-gradient(180deg, transparent 0%, rgba(4, 26, 46, 0.72) 45%, rgba(4, 26, 46, 0.95) 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(4, 27, 48, 0.72) 48%, rgba(4, 27, 48, 0.96) 100%);
 }
 
-.ed-news-list-row {
-    display: block;
-    padding: 1.35rem 0;
-    border-bottom: 1px solid var(--ed-line);
+.ed-mag-secondary {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     color: var(--ed-ink);
-    transition: color 200ms ease;
+    border-bottom: 1px solid var(--ed-line);
+    padding-bottom: 1.25rem;
 }
 
-.ed-news-list-row:hover h3 {
+.ed-mag-secondary:hover h3 {
     color: var(--pub-accent);
 }
 
-/* Editorial Accent Pill (100% Exact Official Hex Color + Auto YIQ Contrast) */
 .ed-tag {
     display: inline-flex;
     align-items: center;
-    padding: 0.28rem 0.78rem;
+    padding: 0.3rem 0.8rem;
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     background-color: var(--pub-accent);
     color: var(--pub-accent-ink, #FFFFFF);
 }
 
-/* Exact Faculty-Branded Utility Bar & Footer */
-.pub-utility-branded {
-    background-color: var(--pub-accent) !important;
-    color: var(--pub-accent-ink, #FFFFFF) !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-}
-
-.pub-utility-branded a {
-    color: var(--pub-accent-ink, #FFFFFF) !important;
-}
-
-.pub-utility-branded a:hover {
-    opacity: 0.8;
-    color: var(--pub-accent-ink, #FFFFFF) !important;
-}
-
-.pub-footer {
-    background-color: var(--pub-brand-deep, #041D34);
-    border-top: 4px solid var(--pub-accent);
-}
-
+/* Fullscreen Multilevel Mega-Links */
 .pub-fs-menu {
-    background-color: var(--pub-brand-deep, #062B4B);
+    background: linear-gradient(155deg, #041B30 0%, #062B4B 100%);
 }
 
-.pub-accent-bar {
-    height: 4px;
-    width: 100%;
-    background: var(--pub-accent);
+.ed-fs-mega-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #F1F5F9;
+    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    transition: color 200ms ease, padding-inline-start 220ms ease;
 }
 
-.pub-scroll-progress {
-    background: var(--pub-accent);
+.ed-fs-mega-link:hover {
+    color: var(--pub-accent);
+    padding-inline-start: 0.75rem;
 }
 
-/* Sub-Page Internal Navigation Strip (Sticky Section Sub-Nav) */
+.ed-fs-arrow {
+    color: var(--ed-gold);
+    font-size: 1.15rem;
+}
+
+/* Sub-Nav & Accent Ribbons */
 .ed-subnav {
-    background-color: var(--ed-stone);
+    background-color: var(--ed-ivory);
     border-bottom: 1px solid var(--ed-line);
 }
 
 .ed-subnav-link {
     display: inline-block;
-    padding: 0.85rem 0.25rem;
-    font-size: 0.85rem;
+    padding: 0.95rem 0.25rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--ed-muted);
-    border-bottom: 2px solid transparent;
+    border-bottom: 2.5px solid transparent;
     transition: color 200ms ease, border-color 200ms ease;
     white-space: nowrap;
 }
@@ -546,23 +635,33 @@ html[dir="rtl"] .ed-timeline-item {
     border-bottom-color: var(--pub-accent);
 }
 
-/* Mobile Responsive Polish */
+.pub-footer {
+    background-color: var(--ed-ink-deep);
+    border-top: 4px solid var(--pub-accent);
+}
+
+.pub-accent-bar,
+.pub-scroll-progress {
+    background: linear-gradient(90deg, var(--pub-accent) 0%, var(--ed-gold) 100%);
+}
+
+/* Responsive Tablet & Mobile Polish (Zero Horizontal Overflow) */
 @media (max-width: 991.98px) {
+    .ed-hero-immersive {
+        min-height: auto;
+    }
+
+    .ed-hero-3d-stage {
+        display: none;
+    }
+
     .ed-metric-cell {
         border-inline-end: 0;
         border-bottom: 1px solid var(--ed-line);
-        padding: 1.4rem 1rem;
+        padding: 1.35rem 1rem;
     }
 
-    .ed-hero-stage,
-    .ed-hero-stage-photo,
-    .ed-3d-shell,
-    .ed-3d-canvas-host {
-        min-height: 300px;
-        height: 300px;
-    }
-
-    .ed-news-lead {
+    .ed-mag-lead {
         min-height: 340px;
     }
 }
