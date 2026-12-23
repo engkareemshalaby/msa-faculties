@@ -34,6 +34,10 @@ class Facility extends Model
         'gallery_ids',
         'status',
         'sort_order',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -45,6 +49,7 @@ class Facility extends Model
             'capacity' => 'integer',
             'sort_order' => 'integer',
             'gallery_ids' => 'array',
+            'import_metadata' => 'array',
         ];
     }
 

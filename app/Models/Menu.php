@@ -22,6 +22,10 @@ class Menu extends Model
         'slug',
         'location',
         'is_active',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -31,6 +35,7 @@ class Menu extends Model
     {
         return [
             'is_active' => 'boolean',
+            'import_metadata' => 'array',
         ];
     }
 

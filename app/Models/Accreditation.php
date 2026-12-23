@@ -31,6 +31,10 @@ class Accreditation extends Model
         'document_id',
         'status',
         'sort_order',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -42,6 +46,7 @@ class Accreditation extends Model
             'granted_at' => 'date',
             'expires_at' => 'date',
             'sort_order' => 'integer',
+            'import_metadata' => 'array',
         ];
     }
 

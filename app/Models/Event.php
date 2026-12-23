@@ -46,6 +46,10 @@ class Event extends Model
         'meta_title_ar',
         'meta_description_en',
         'meta_description_ar',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -60,6 +64,7 @@ class Event extends Model
             'gallery_ids' => 'array',
             'is_featured' => 'boolean',
             'capacity' => 'integer',
+            'import_metadata' => 'array',
         ];
     }
 

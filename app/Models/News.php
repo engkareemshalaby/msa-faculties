@@ -46,6 +46,10 @@ class News extends Model
         'canonical_url',
         'og_image_id',
         'no_index',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -59,6 +63,7 @@ class News extends Model
             'no_index' => 'boolean',
             'published_at' => 'datetime',
             'scheduled_at' => 'datetime',
+            'import_metadata' => 'array',
         ];
     }
 

@@ -42,6 +42,10 @@ class Page extends Model
         'og_image_id',
         'no_index',
         'sort_order',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -55,6 +59,7 @@ class Page extends Model
             'published_at' => 'datetime',
             'scheduled_at' => 'datetime',
             'sort_order' => 'integer',
+            'import_metadata' => 'array',
         ];
     }
 

@@ -196,6 +196,14 @@ class Faculty extends Model
         return $this->hasMany(AnalyticsSetting::class);
     }
 
+    /**
+     * @return HasMany<MigrationSourceRecord, $this>
+     */
+    public function migrationSourceRecords(): HasMany
+    {
+        return $this->hasMany(MigrationSourceRecord::class);
+    }
+
     public function logoUrl(): ?string
     {
         if (! $this->logo_path) {

@@ -14,6 +14,11 @@
 /.zed
 /auth.json
 /MSA-faculty-images
+/MSA_Remaining_Faculties_Content.json
+/MSA_Remaining_Faculties_Content_Guide.md
+/MSA_Remaining_Faculties_Content.zip
+/MSA_Remaining_Faculties_Content
+/storage/app/import
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json

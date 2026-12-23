@@ -41,6 +41,10 @@ class Research extends Model
         'status',
         'is_featured',
         'author_id',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -51,6 +55,7 @@ class Research extends Model
         return [
             'publication_year' => 'integer',
             'is_featured' => 'boolean',
+            'import_metadata' => 'array',
         ];
     }
 

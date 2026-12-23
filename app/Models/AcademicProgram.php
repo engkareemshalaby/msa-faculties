@@ -42,6 +42,10 @@ class AcademicProgram extends Model
         'meta_title_ar',
         'meta_description_en',
         'meta_description_ar',
+        'source_url',
+        'review_status',
+        'source_hash',
+        'import_metadata',
     ];
 
     /**
@@ -53,6 +57,7 @@ class AcademicProgram extends Model
             'duration_years' => 'integer',
             'credit_hours' => 'integer',
             'sort_order' => 'integer',
+            'import_metadata' => 'array',
         ];
     }
 
