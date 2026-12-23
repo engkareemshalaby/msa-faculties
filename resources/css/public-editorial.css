@@ -86,7 +86,7 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-section-ink {
-    background-color: var(--ed-ink);
+    background-color: var(--pub-brand-deep, #062B4B);
     color: #FFFFFF;
 }
 
@@ -96,10 +96,10 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-section-ink .ed-lead {
-    color: #C7D4E5;
+    color: #D8E2EE;
 }
 
-/* Primary Buttons Driven by Faculty's Exact Official Accent Color */
+/* Primary Buttons Driven 100% by Faculty's Exact Official Hex Color + Auto YIQ Contrast */
 .ed-btn-accent {
     display: inline-flex;
     align-items: center;
@@ -107,7 +107,7 @@ html[dir="rtl"] .ed-h2 {
     padding: 0.92rem 1.75rem;
     border-radius: 999px;
     background-color: var(--pub-accent);
-    color: #062B4B;
+    color: var(--pub-accent-ink, #FFFFFF);
     font-weight: 700;
     font-size: 0.92rem;
     border: 2px solid var(--pub-accent);
@@ -115,30 +115,10 @@ html[dir="rtl"] .ed-h2 {
 }
 
 .ed-btn-accent:hover {
-    filter: brightness(0.95);
+    filter: brightness(0.93);
     transform: translateY(-2px);
     box-shadow: 0 14px 28px -10px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.55);
-    color: #062B4B;
-}
-
-/* High-contrast white label on dark official faculty colors (Dentistry, Pharmacy, Biotech, Languages, PT, Management) */
-.theme-dentistry .ed-btn-accent,
-.theme-dentistry .ed-btn-accent:hover,
-.theme-pharmacy .ed-btn-accent,
-.theme-pharmacy .ed-btn-accent:hover,
-.theme-biotechnology .ed-btn-accent,
-.theme-biotechnology .ed-btn-accent:hover,
-.theme-languages .ed-btn-accent,
-.theme-languages .ed-btn-accent:hover,
-.theme-physical-therapy .ed-btn-accent,
-.theme-physical-therapy .ed-btn-accent:hover,
-.theme-management .ed-btn-accent,
-.theme-management .ed-btn-accent:hover,
-.theme-arts-design .ed-btn-accent,
-.theme-arts-design .ed-btn-accent:hover,
-.theme-mass-communication .ed-btn-accent,
-.theme-mass-communication .ed-btn-accent:hover {
-    color: #FFFFFF;
+    color: var(--pub-accent-ink, #FFFFFF);
 }
 
 .ed-btn-outline {
@@ -240,15 +220,16 @@ html[dir="rtl"] .ed-h2 {
     color: #FFFFFF;
 }
 
-/* Optional Reusable 3D WebGL Stage (with seamless static fallback) */
+/* Optional Reusable 3D WebGL Stage (Soaked in Faculty's Exact Official Color Palette) */
 .ed-3d-shell {
     position: relative;
     border-radius: var(--ed-radius-lg);
     overflow: hidden;
-    background: radial-gradient(circle at 70% 25%, rgba(var(--pub-accent-rgb, 220, 161, 39), 0.24), transparent 55%),
-                linear-gradient(145deg, #062B4B 0%, #04192C 100%);
+    background: radial-gradient(circle at 72% 22%, rgba(var(--pub-accent-rgb, 220, 161, 39), 0.42), transparent 58%),
+                linear-gradient(145deg, var(--pub-brand-deep, #062B4B) 0%, #07111C 100%);
     min-height: 440px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(var(--pub-accent-rgb, 220, 161, 39), 0.35);
+    box-shadow: 0 28px 58px -24px rgba(var(--pub-accent-rgb, 220, 161, 39), 0.38);
 }
 
 .ed-3d-fallback {
@@ -494,28 +475,52 @@ html[dir="rtl"] .ed-timeline-item {
     color: var(--pub-accent);
 }
 
-/* Editorial Accent Pill */
+/* Editorial Accent Pill (100% Exact Official Hex Color + Auto YIQ Contrast) */
 .ed-tag {
     display: inline-flex;
     align-items: center;
-    padding: 0.28rem 0.75rem;
+    padding: 0.28rem 0.78rem;
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     background-color: var(--pub-accent);
-    color: #062B4B;
+    color: var(--pub-accent-ink, #FFFFFF);
 }
 
-.theme-dentistry .ed-tag,
-.theme-pharmacy .ed-tag,
-.theme-biotechnology .ed-tag,
-.theme-languages .ed-tag,
-.theme-physical-therapy .ed-tag,
-.theme-management .ed-tag,
-.theme-arts-design .ed-tag,
-.theme-mass-communication .ed-tag {
-    color: #FFFFFF;
+/* Exact Faculty-Branded Utility Bar & Footer */
+.pub-utility-branded {
+    background-color: var(--pub-accent) !important;
+    color: var(--pub-accent-ink, #FFFFFF) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.pub-utility-branded a {
+    color: var(--pub-accent-ink, #FFFFFF) !important;
+}
+
+.pub-utility-branded a:hover {
+    opacity: 0.8;
+    color: var(--pub-accent-ink, #FFFFFF) !important;
+}
+
+.pub-footer {
+    background-color: var(--pub-brand-deep, #041D34);
+    border-top: 4px solid var(--pub-accent);
+}
+
+.pub-fs-menu {
+    background-color: var(--pub-brand-deep, #062B4B);
+}
+
+.pub-accent-bar {
+    height: 4px;
+    width: 100%;
+    background: var(--pub-accent);
+}
+
+.pub-scroll-progress {
+    background: var(--pub-accent);
 }
 
 /* Sub-Page Internal Navigation Strip (Sticky Section Sub-Nav) */

@@ -8,9 +8,20 @@
         : ($layout['uk_partner_en'] ?? 'MSA University — Accredited Academic Excellence');
     $themeClass = 'theme-'.preg_replace('/[^a-z0-9\-]/', '', strtolower($faculty->slug));
     $hexClean = ltrim($facultyAccent, '#');
-    $accentRgb = strlen($hexClean) === 6
-        ? hexdec(substr($hexClean, 0, 2)).', '.hexdec(substr($hexClean, 2, 2)).', '.hexdec(substr($hexClean, 4, 2))
-        : '200, 138, 54';
+    $r = strlen($hexClean) === 6 ? hexdec(substr($hexClean, 0, 2)) : 220;
+    $g = strlen($hexClean) === 6 ? hexdec(substr($hexClean, 2, 2)) : 161;
+    $b = strlen($hexClean) === 6 ? hexdec(substr($hexClean, 4, 2)) : 39;
+    $accentRgb = "{$r}, {$g}, {$b}";
+    $yiq = (($r * 299) + ($g * 587) + ($b * 114)) / 1000;
+    $accentInk = $yiq >= 148 ? '#062B4B' : '#FFFFFF';
+    // Derive a rich, high-contrast deep surface soaked in THIS faculty's exact official hex color
+    $blendWeight = $yiq >= 148 ? 0.22 : 0.56;
+    $baseR = 7; $baseG = 20; $baseB = 34;
+    $deepR = (int) round($r * $blendWeight + $baseR * (1 - $blendWeight));
+    $deepG = (int) round($g * $blendWeight + $baseG * (1 - $blendWeight));
+    $deepB = (int) round($b * $blendWeight + $baseB * (1 - $blendWeight));
+    $brandDeep = sprintf('#%02X%02X%02X', $deepR, $deepG, $deepB);
+    $brandDeepRgb = "{$deepR}, {$deepG}, {$deepB}";
     $navPrograms = $programs ?? collect();
     $navPages = $publishedPages ?? collect();
     $animationIntensity = $layout['animation_intensity'] ?? 'refined';
@@ -37,11 +48,19 @@
     <style>
         :root {
             --pub-navy: {{ $faculty->primary_color ?: '#062B4B' }};
-            --pub-gold: #C88A36;
+            --pub-gold: {{ $facultyAccent }};
+            --pub-gold-bright: {{ $facultyAccent }};
+            --pub-gold-deep: {{ $facultyAccent }};
             --pub-accent: {{ $facultyAccent }};
             --pub-accent-rgb: {{ $accentRgb }};
+            --pub-accent-ink: {{ $accentInk }};
             --pub-accent-soft: rgba({{ $accentRgb }}, 0.14);
-            --pub-accent-border: rgba({{ $accentRgb }}, 0.36);
+            --pub-accent-border: rgba({{ $accentRgb }}, 0.42);
+            --pub-brand-deep: {{ $brandDeep }};
+            --pub-brand-deep-rgb: {{ $brandDeepRgb }};
+            --pub-brand-tint: rgba({{ $accentRgb }}, 0.055);
+            --ed-ink: {{ $brandDeep }};
+            --ed-stone: rgba({{ $accentRgb }}, 0.055);
         }
     </style>
     @stack('head')
@@ -51,21 +70,19 @@
 <div id="pubScrollProgress" class="pub-scroll-progress" aria-hidden="true"></div>
 <div class="pub-accent-bar" aria-hidden="true"></div>
 
-{{-- Utility Top Strip --}}
-<div class="pub-utility py-2">
+{{-- Utility Top Strip (Exact Official Faculty Color Identity Band) --}}
+<div class="pub-utility pub-utility-branded py-2">
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="d-flex align-items-center gap-3">
-            <span class="d-inline-flex align-items-center gap-2">
-                <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);flex-shrink:0;"></span>
-                <span>{{ $ukPartner }}</span>
-            </span>
+        <div class="d-flex align-items-center gap-2">
+            <span class="fw-bold font-monospace px-2 py-0 rounded" style="background: rgba(255,255,255,0.18); font-size:0.7rem;">{{ $faculty->code }}</span>
+            <span class="fw-medium">{{ $ukPartner }}</span>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <a href="{{ route('locale.switch', $nextLocale) }}" class="fw-semibold">
+            <a href="{{ route('locale.switch', $nextLocale) }}" class="fw-bold">
                 {{ $isAr ? 'English' : 'العربية' }}
             </a>
-            <span class="opacity-25">|</span>
-            <a href="{{ route('admin.dashboard') }}">
+            <span class="opacity-50">|</span>
+            <a href="{{ route('admin.dashboard') }}" class="fw-medium">
                 {{ $isAr ? 'لوحة الإدارة' : 'CMS Portal' }}
             </a>
         </div>

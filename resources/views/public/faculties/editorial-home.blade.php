@@ -1,0 +1,272 @@
+@extends('layouts.public-faculty')
+
+@php
+    $isAr = app()->getLocale() === 'ar';
+    $layout = $faculty->homepage_layout ?? [];
+    $pattern = $layout['visual_pattern'] ?? 'architectural_grid';
+    $scene3d = $layout['scene_3d'] ?? 'none';
+    $heroPhoto = $faculty->heroImageUrl();
+    $studioPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-studio.webp'))
+        ? asset('images/faculties/engineering-studio.webp')
+        : $heroPhoto;
+    $expoPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-expo.webp'))
+        ? asset('images/faculties/engineering-expo.webp')
+        : $heroPhoto;
+
+    $headlineEn = $layout['headline_en'] ?? $faculty->name_en;
+    $headlineAr = $layout['headline_ar'] ?? $faculty->name_ar;
+    $highlightEn = $layout['highlight_en'] ?? ($faculty->short_name_en ?: $faculty->code);
+    $highlightAr = $layout['highlight_ar'] ?? ($faculty->short_name_ar ?: $faculty->code);
+    $partnerLabel = $isAr
+        ? ($layout['uk_partner_ar'] ?? 'جامعة أكتوبر للعلوم الحديثة والآداب — MSA')
+        : ($layout['uk_partner_en'] ?? 'MSA University · Accredited Academic Excellence');
+
+    $stats = $layout['stats'] ?? [
+        ['value' => (string) max($programs->count(), 1), 'label_en' => 'Degree Programs', 'label_ar' => 'برامج أكاديمية'],
+        ['value' => (string) max($departments->count(), 1), 'label_en' => 'Academic Departments', 'label_ar' => 'أقسام علمية'],
+        ['value' => (string) max($facilities->count(), 1), 'label_en' => 'Specialized Facilities', 'label_ar' => 'معامل ومرافق متخصصة'],
+        ['value' => '2', 'label_en' => 'Dual Recognition', 'label_ar' => 'اعتماد محلي ودولي'],
+    ];
+
+    $journeySteps = $layout['journey'] ?? [
+        [
+            'yr' => '01',
+            'title_en' => 'Core Disciplinary Foundations',
+            'title_ar' => 'التأسيس الأكاديمي والعلمي',
+            'desc_en' => 'Build command over essential theory, scientific methods, and modern digital tools inside '.$faculty->name_en.'.',
+            'desc_ar' => 'بناء أساس علمي ومعرفي راسخ في مبادئ التخصص والأدوات الرقمية الحديثة داخل '.$faculty->name_ar.'.',
+        ],
+        [
+            'yr' => '02',
+            'title_en' => 'Specialized Tracks & Applied Labs',
+            'title_ar' => 'التخصص الدقيق والمعامل التخصصية',
+            'desc_en' => 'Translate concepts into hands-on laboratory experiments, clinical or studio practice, and collaborative projects.',
+            'desc_ar' => 'تحويل النظريات إلى تطبيق عملي داخل المعامل والاستوديوهات والعيادات التخصصية والمشروعات الجماعية.',
+        ],
+        [
+            'yr' => '03',
+            'title_en' => 'Field Training & Applied Research',
+            'title_ar' => 'التدريب الميداني والبحث التطبيقي',
+            'desc_en' => 'Connect classroom rigor with field placements, industry workshops, and faculty-mentored research.',
+            'desc_ar' => 'ربط الدراسة بسوق العمل عبر التدريب الميداني المعتمد وورش العمل والأبحاث التطبيقية.',
+        ],
+        [
+            'yr' => '04',
+            'title_en' => 'Graduation Capstone & Career Launch',
+            'title_ar' => 'مشروع التخرج والانطلاق المهني',
+            'desc_en' => 'Present an externally benchmarked graduation project or portfolio aligned with Egyptian and international quality standards.',
+            'desc_ar' => 'مناقشة مشروع التخرج وفق المعايير الوطنية والدولية للانطلاق نحو سوق العمل أو الدراسات العليا.',
+        ],
+    ];
+@endphp
+
+@section('content')
+{{-- 1. MONUMENTAL EDITORIAL HERO (Exact Faculty Official Hex Color + Optional Lazy Three.js 3D + WebP Fallback) --}}
+<section class="ed-hero ed-hero-pattern-{{ $pattern }}">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="ed-kicker mb-4">{{ $partnerLabel }}</div>
+
+                <h1 class="ed-display mb-4">
+                    @if($isAr)
+                        {!! str_replace(e($highlightAr), '<span class="ed-hero-accent-underline">'.e($highlightAr).'</span>', e($headlineAr)) !!}
+                    @else
+                        {!! str_replace(e($highlightEn), '<span class="ed-hero-accent-underline">'.e($highlightEn).'</span>', e($headlineEn)) !!}
+                    @endif
+                </h1>
+
+                <p class="ed-lead mb-4">{{ $faculty->translated('description') }}</p>
+
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a href="#programs" class="ed-btn-accent">
+                        <span>{{ $isAr ? 'استكشف البرامج الأكاديمية' : 'Explore Degree Programs' }}</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a href="{{ $faculty->publicUrl('about') }}" class="ed-btn-outline">
+                        <span>{{ $isAr ? 'عن الكلية' : 'About the Faculty' }}</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <x-pub.scene-3d
+                    :faculty="$faculty"
+                    :scene="$scene3d"
+                    :fallbackImage="$heroPhoto"
+                    :label="$faculty->code.' // '.strtoupper($faculty->secondary_color ?: '#DCA127').($scene3d !== 'none' ? ($isAr ? ' · نموذج 3D تفاعلي' : ' · Interactive 3D') : '')"
+                    :caption="$faculty->translated('name').' — '.($isAr ? 'جامعة MSA' : 'MSA University')"
+                />
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 2. VERIFIED INSTITUTIONAL METRICS STRIP --}}
+<section class="ed-metrics-strip">
+    <div class="container">
+        <div class="row g-0">
+            @foreach($stats as $fact)
+                <div class="col-6 col-lg-3 ed-metric-cell">
+                    <div class="ed-metric-num" data-count-up="{{ $fact['value'] }}">{{ $fact['value'] }}</div>
+                    <div class="ed-metric-accent-bar"></div>
+                    <div class="ed-metric-label">{{ $isAr ? $fact['label_ar'] : $fact['label_en'] }}</div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- 3. ASYMMETRIC EDITORIAL PROGRAM EXPLORER --}}
+<x-pub.program-explorer
+    :faculty="$faculty"
+    :programs="$programs"
+    :eyebrow="$isAr ? 'الأقسام والبرامج الأكاديمية' : 'Academic Disciplines'"
+    :heading="$isAr ? 'البرامج والتخصصات في '.$faculty->translated('name') : 'Degree Programs in '.$faculty->translated('name')"
+    :lead="$faculty->translated('description')"
+    :spotlightPhoto="$studioPhoto"
+/>
+
+{{-- 4. IMMERSIVE CURRICULUM STORYTELLING (ScrollTrigger Active Timeline) --}}
+<section id="journey" class="ed-section ed-section-stone border-top border-bottom">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-5 sticky-lg-top" style="top: 100px;" data-pub-reveal>
+                <div class="ed-kicker mb-3">{{ $isAr ? 'المسار الأكاديمي' : 'Academic Journey' }}</div>
+                <h2 class="ed-h2 mb-3">{{ $isAr ? 'رحلة الطالب من التأسيس إلى التخرج' : 'From Foundations to Professional Readiness' }}</h2>
+                <p class="ed-lead mb-4">
+                    {{ $isAr ? 'مسار دراسي متكامل يوازن بين التأصيل العلمي والتدريب العملي والمشروعات الميدانية وفق معايير الجودة الوطنية والدولية.' : 'A structured progression linking rigorous theory, hands-on campus facilities, practical training, and capstone mastery.' }}
+                </p>
+
+                @if($studioPhoto)
+                <div class="ed-photo-frame" style="aspect-ratio: 16/10;" data-pub-img-reveal>
+                    <img src="{{ $studioPhoto }}" alt="{{ $faculty->translated('name') }}" loading="lazy">
+                </div>
+                @endif
+            </div>
+
+            <div class="col-lg-7">
+                @foreach($journeySteps as $step)
+                    <div class="ed-timeline-item" data-pub-timeline-step>
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <span class="ed-tag">{{ $isAr ? 'المرحلة '.$step['yr'] : 'STAGE '.$step['yr'] }}</span>
+                        </div>
+                        <h3 class="h4 fw-bold mb-2" style="color: var(--ed-ink);">{{ $isAr ? $step['title_ar'] : $step['title_en'] }}</h3>
+                        <p class="mb-0" style="color: var(--ed-muted); line-height: 1.75;">{{ $isAr ? $step['desc_ar'] : $step['desc_en'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 5. IMMERSIVE LABORATORIES, FACILITIES & RESEARCH SHOWCASE --}}
+<section id="facilities" class="ed-section bg-white">
+    <div class="container">
+        <div class="row g-4 align-items-end mb-5" data-pub-reveal>
+            <div class="col-lg-7">
+                <div class="ed-kicker mb-3">{{ $isAr ? 'المعامل والمرافق التعليمية' : 'Laboratories & Campus Facilities' }}</div>
+                <h2 class="ed-h2 mb-0">{{ $isAr ? 'بيئة تطبيقية مجهزة بأحدث التقنيات' : 'Purpose-Built Spaces for Applied Learning' }}</h2>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+                <a href="{{ $faculty->publicUrl('facilities') }}" class="ed-btn-accent">
+                    <span>{{ $isAr ? 'استكشف كل المعامل والمرافق' : 'Explore All Facilities' }}</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4 g-lg-5 align-items-center mb-5">
+            <div class="col-lg-7">
+                @if($heroPhoto)
+                <div class="ed-photo-frame" style="aspect-ratio: 16/10;" data-pub-img-reveal>
+                    <img src="{{ $heroPhoto }}" alt="{{ $faculty->translated('name') }}" loading="lazy">
+                </div>
+                @endif
+            </div>
+            <div class="col-lg-5" data-pub-stagger>
+                <div class="small fw-bold text-uppercase mb-3" style="letter-spacing: 0.12em; color: var(--pub-accent);">{{ $isAr ? 'البنية المعملية' : 'Specialized Infrastructure' }}</div>
+                @foreach($facilities->take(3) as $lab)
+                    <div class="py-3 border-bottom" data-pub-stagger-item>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small font-monospace fw-bold" style="color: var(--pub-accent);">{{ $lab->department?->code ?? $faculty->code }} LAB</span>
+                            @if($lab->capacity)<span class="small text-muted">{{ $isAr ? 'السعة:' : 'Capacity:' }} {{ $lab->capacity }}</span>@endif
+                        </div>
+                        <h3 class="h5 fw-bold mb-1" style="color: var(--ed-ink);">{{ $lab->translated('name') }}</h3>
+                        <p class="small text-muted mb-1">{{ $lab->translated('equipment') ?: strip_tags((string) $lab->translated('description')) }}</p>
+                        <div class="small fw-semibold" style="color: var(--ed-ink);">{{ $lab->translated('location') }}</div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        @if($research->isNotEmpty() || $expoPhoto !== $heroPhoto)
+        <div class="row g-4 g-lg-5 align-items-center pt-4 border-top">
+            <div class="col-lg-5 order-2 order-lg-1" data-pub-reveal>
+                <div class="ed-kicker mb-3">{{ $isAr ? 'البحث العلمي ومشاريع التخرج' : 'Applied Research & Student Projects' }}</div>
+                <h3 class="h2 fw-bold mb-3" style="color: var(--ed-ink);">{{ $isAr ? 'إسهامات بحثية ومشاريع تطبيقية' : 'Research Publications & Capstone Innovation' }}</h3>
+                <div class="d-flex flex-column gap-3">
+                    @foreach($research->take(3) as $paper)
+                        <div class="p-3 rounded-3" style="background-color: var(--ed-stone); border-inline-start: 3px solid var(--pub-accent);">
+                            <div class="small font-monospace fw-bold mb-1" style="color: var(--ed-ink);">{{ $paper->publication_year }} @if($paper->doi) &middot; {{ $paper->doi }} @endif</div>
+                            <div class="fw-bold small mb-1" style="color: var(--ed-ink);">{{ $paper->translated('title') }}</div>
+                            <div class="small text-muted">{{ $paper->translated('authors') }}</div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="col-lg-7 order-1 order-lg-2">
+                @if($expoPhoto)
+                <div class="ed-photo-frame" style="aspect-ratio: 16/10;" data-pub-img-reveal>
+                    <img src="{{ $expoPhoto }}" alt="{{ $faculty->translated('name') }}" loading="lazy">
+                </div>
+                @endif
+            </div>
+        </div>
+        @endif
+    </div>
+</section>
+
+{{-- 6. ACCREDITATION & QUALITY ASSURANCE BAND (Deep Faculty Color Atmosphere) --}}
+@if($accreditations->isNotEmpty())
+<section id="accreditation" class="ed-section ed-section-ink">
+    <div class="container">
+        <div class="row g-4 align-items-end mb-5" data-pub-reveal>
+            <div class="col-lg-8">
+                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'الاعتماد والجودة الأكاديمية' : 'Accreditation & Academic Partnerships' }}</div>
+                <h2 class="ed-h2 text-white mb-0">{{ $isAr ? 'اعتراف محلي ودولي يوثّق تميز الخريجين' : 'National & International Recognition' }}</h2>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ $faculty->publicUrl('about') }}#accreditation" class="ed-btn-outline ed-btn-outline-light py-2 px-4 small">
+                    {{ $isAr ? 'ملف الاعتماد الكامل' : 'Accreditation Dossier' }} &rarr;
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4" data-pub-stagger>
+            @foreach($accreditations as $acc)
+                <div class="col-lg-4" data-pub-stagger-item>
+                    <div class="p-4 p-md-5 h-100 rounded-4" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-top: 3px solid var(--pub-accent);">
+                        <div class="mb-3"><span class="ed-tag">{{ $acc->certificate_number ?: 'ACCREDITED' }}</span></div>
+                        <h3 class="h4 fw-bold text-white mb-2">{{ $acc->translated('title') }}</h3>
+                        <div class="small fw-semibold mb-3" style="color: #F1F5F9;">{{ $acc->translated('body') }}</div>
+                        <p class="small mb-0" style="color: #D8E2EE; line-height: 1.7;">{{ $acc->translated('summary') }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- 7. MAGAZINE EDITORIAL NEWSROOM & EVENTS --}}
+<x-pub.news-editorial
+    :faculty="$faculty"
+    :news="$news"
+    :events="$events"
+    :leadPhoto="$expoPhoto"
+/>
+
+{{-- 8. ADMISSIONS CALL TO ACTION --}}
+<x-pub.admissions-cta :faculty="$faculty" />
+@endsection

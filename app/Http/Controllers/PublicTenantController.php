@@ -17,7 +17,6 @@ use App\Models\Research;
 use App\Models\SeoSetting;
 use App\Services\TenantContext;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\View as ViewFacade;
 use Illuminate\View\View;
 
 class PublicTenantController extends Controller
@@ -87,10 +86,7 @@ class PublicTenantController extends Controller
             ->limit(6)
             ->get();
 
-        $slugView = 'public.faculties.'.$faculty->slug;
-        $viewName = ViewFacade::exists($slugView) ? $slugView : 'public.faculties.engineering';
-
-        return view($viewName, array_merge($shell, [
+        return view('public.faculties.editorial-home', array_merge($shell, [
             'departments' => $departments,
             'facilities' => $facilities,
             'accreditations' => $accreditations,

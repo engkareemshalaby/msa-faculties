@@ -146,17 +146,17 @@ class TenantIsolationAndDomainsTest extends TestCase
         $this->seed(DemoFacultiesSeeder::class);
 
         $expected = [
-            'dentistry' => ['#095683', 'images/branding/faculties/dentistry.png', 'DENT // 3D CAD/CAM CLINIC'],
-            'physical-therapy' => ['#718637', 'images/branding/faculties/physical-therapy.png', 'PT // KINETIC GAIT'],
-            'pharmacy' => ['#0F8F46', 'images/branding/faculties/pharmacy.png', 'PHARM // MOLECULAR SYNTHESIS'],
-            'biotechnology' => ['#45499F', 'images/branding/faculties/biotechnology.png', 'BIOT // DNA HELIX SEQUENCER'],
-            'nutrition' => ['#BC9D85', 'images/branding/faculties/nutrition.png', 'NFT // NUTRIENT'],
+            'dentistry' => ['#095683', 'images/branding/faculties/dentistry.png', 'data-pub-3d-scene="dentistry_arch"'],
+            'physical-therapy' => ['#718637', 'images/branding/faculties/physical-therapy.png', 'data-pub-3d-scene="pt_kinematics"'],
+            'pharmacy' => ['#0F8F46', 'images/branding/faculties/pharmacy.png', 'data-pub-3d-scene="pharmacy_molecular"'],
+            'biotechnology' => ['#45499F', 'images/branding/faculties/biotechnology.png', 'data-pub-3d-scene="biotech_dna"'],
+            'nutrition' => ['#BC9D85', 'images/branding/faculties/nutrition.png', 'data-pub-3d-scene="nutrition_botanical"'],
             'engineering' => ['#DCA127', 'images/branding/faculties/engineering.png', 'data-pub-3d-scene="engineering_robotics"'],
-            'cs' => ['#6FCCDD', 'images/branding/faculties/cs.png', 'msa-cs://neural-core'],
-            'arts-design' => ['#AB4C9D', 'images/branding/faculties/arts-design.png', 'ART // GOLDEN RATIO ATELIER'],
-            'management' => ['#08799B', 'images/branding/faculties/management.png', 'MGT // EXECUTIVE MARKET INDEX'],
-            'mass-communication' => ['#F15A25', 'images/branding/faculties/mass-communication.png', 'MC // STUDIO CONTROL ROOM'],
-            'languages' => ['#AB1F24', 'images/branding/faculties/languages.png', 'LANG // GLOBAL MERIDIAN'],
+            'cs' => ['#6FCCDD', 'images/branding/faculties/cs.png', 'data-pub-3d-scene="cs_neural"'],
+            'arts-design' => ['#AB4C9D', 'images/branding/faculties/arts-design.png', 'data-pub-3d-scene="arts_sculpture"'],
+            'management' => ['#08799B', 'images/branding/faculties/management.png', 'data-pub-3d-scene="management_dataviz"'],
+            'mass-communication' => ['#F15A25', 'images/branding/faculties/mass-communication.png', 'data-pub-3d-scene="media_lens"'],
+            'languages' => ['#AB1F24', 'images/branding/faculties/languages.png', 'data-pub-3d-scene="languages_typography"'],
         ];
 
         $this->assertSame(11, Faculty::query()->whereIn('slug', array_keys($expected))->count());
@@ -164,7 +164,7 @@ class TenantIsolationAndDomainsTest extends TestCase
         foreach ($expected as $slug => [$hex, $logo, $signature]) {
             $this->get('/faculty/'.$slug)
                 ->assertOk()
-                ->assertSee($hex, false)
+                ->assertSee('--pub-accent: '.$hex, false)
                 ->assertSee($logo, false)
                 ->assertSee('images/faculties/'.$slug.'.webp', false)
                 ->assertDontSee('msa-logo-wide.png', false)
