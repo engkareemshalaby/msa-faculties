@@ -60,6 +60,13 @@ Route::prefix(trim((string) config('tenancy.local_dev_prefix', 'faculty'), '/').
         Route::get('/', [PublicTenantController::class, 'home'])->name('public.faculty.home');
         Route::get('/robots.txt', [PublicTenantController::class, 'robots'])->name('public.faculty.robots');
         Route::get('/sitemap.xml', [PublicTenantController::class, 'sitemap'])->name('public.faculty.sitemap');
+        Route::get('/programs/{program_slug}', [PublicTenantController::class, 'program'])->name('public.faculty.program');
+        Route::get('/news', [PublicTenantController::class, 'newsIndex'])->name('public.faculty.news.index');
+        Route::get('/news/{news_slug}', [PublicTenantController::class, 'newsShow'])->name('public.faculty.news.show');
+        Route::get('/events', [PublicTenantController::class, 'eventsIndex'])->name('public.faculty.events.index');
+        Route::get('/events/{event_slug}', [PublicTenantController::class, 'eventShow'])->name('public.faculty.events.show');
+        Route::get('/p/{page_slug}', [PublicTenantController::class, 'pageShow'])->name('public.faculty.page');
+        Route::get('/{page_slug}', [PublicTenantController::class, 'pageShow'])->name('public.faculty.page.direct');
     });
 
 // Authentication Routes

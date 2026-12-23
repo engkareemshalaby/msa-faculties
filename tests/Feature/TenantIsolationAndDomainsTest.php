@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\AcademicProgram;
 use App\Models\Domain;
+use App\Models\Event;
 use App\Models\Faculty;
 use App\Models\FacultyUser;
 use App\Models\News;
 use App\Models\Page;
+use App\Models\PageSection;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\DemoFacultiesSeeder;
@@ -143,26 +146,83 @@ class TenantIsolationAndDomainsTest extends TestCase
         $this->seed(DemoFacultiesSeeder::class);
 
         $expected = [
-            'dentistry' => ['#095683', 'images/branding/faculties/dentistry.png'],
-            'physical-therapy' => ['#718637', 'images/branding/faculties/physical-therapy.png'],
-            'pharmacy' => ['#0F8F46', 'images/branding/faculties/pharmacy.png'],
-            'biotechnology' => ['#45499F', 'images/branding/faculties/biotechnology.png'],
-            'nutrition' => ['#BC9D85', 'images/branding/faculties/nutrition.png'],
-            'engineering' => ['#DCA127', 'images/branding/faculties/engineering.png'],
-            'cs' => ['#6FCCDD', 'images/branding/faculties/cs.png'],
-            'arts-design' => ['#AB4C9D', 'images/branding/faculties/arts-design.png'],
-            'management' => ['#08799B', 'images/branding/faculties/management.png'],
-            'mass-communication' => ['#F15A25', 'images/branding/faculties/mass-communication.png'],
-            'languages' => ['#AB1F24', 'images/branding/faculties/languages.png'],
+            'dentistry' => ['#095683', 'images/branding/faculties/dentistry.png', 'DENT // 3D CAD/CAM CLINIC'],
+            'physical-therapy' => ['#718637', 'images/branding/faculties/physical-therapy.png', 'PT // KINETIC GAIT'],
+            'pharmacy' => ['#0F8F46', 'images/branding/faculties/pharmacy.png', 'PHARM // MOLECULAR SYNTHESIS'],
+            'biotechnology' => ['#45499F', 'images/branding/faculties/biotechnology.png', 'BIOT // DNA HELIX SEQUENCER'],
+            'nutrition' => ['#BC9D85', 'images/branding/faculties/nutrition.png', 'NFT // NUTRIENT'],
+            'engineering' => ['#DCA127', 'images/branding/faculties/engineering.png', 'ENG // ARCHITECTURAL BLUEPRINT'],
+            'cs' => ['#6FCCDD', 'images/branding/faculties/cs.png', 'msa-cs://neural-core'],
+            'arts-design' => ['#AB4C9D', 'images/branding/faculties/arts-design.png', 'ART // GOLDEN RATIO ATELIER'],
+            'management' => ['#08799B', 'images/branding/faculties/management.png', 'MGT // EXECUTIVE MARKET INDEX'],
+            'mass-communication' => ['#F15A25', 'images/branding/faculties/mass-communication.png', 'MC // STUDIO CONTROL ROOM'],
+            'languages' => ['#AB1F24', 'images/branding/faculties/languages.png', 'LANG // GLOBAL MERIDIAN'],
         ];
 
         $this->assertSame(11, Faculty::query()->whereIn('slug', array_keys($expected))->count());
 
-        foreach ($expected as $slug => [$hex, $logo]) {
+        foreach ($expected as $slug => [$hex, $logo, $signature]) {
             $this->get('/faculty/'.$slug)
                 ->assertOk()
                 ->assertSee($hex, false)
-                ->assertSee($logo, false);
+                ->assertSee($logo, false)
+                ->assertSee($signature, false);
         }
+    }
+
+    public function test_public_internal_pages_and_strict_cross_tenant_isolation(): void
+    {
+        $this->seed(DemoFacultiesSeeder::class);
+
+        $eng = Faculty::query()->where('slug', 'engineering')->firstOrFail();
+        $cs = Faculty::query()->where('slug', 'cs')->firstOrFail();
+
+        $engProgram = AcademicProgram::query()->where('faculty_id', $eng->id)->where('status', 'published')->firstOrFail();
+        $engNews = News::query()->where('faculty_id', $eng->id)->where('status', 'published')->firstOrFail();
+        $engEvent = Event::query()->where('faculty_id', $eng->id)->where('status', 'published')->firstOrFail();
+
+        $cmsPage = Page::factory()->create([
+            'faculty_id' => $eng->id,
+            'title_en' => 'About MSA Engineering',
+            'slug_en' => 'about-engineering',
+            'status' => 'published',
+        ]);
+        PageSection::query()->create([
+            'page_id' => $cmsPage->id,
+            'faculty_id' => $eng->id,
+            'type' => 'rich_text',
+            'title_en' => 'Our Mission',
+            'content_en' => ['body' => '<p>Engineering excellence since 1996.</p>'],
+            'sort_order' => 1,
+            'is_enabled' => true,
+        ]);
+
+        $draftPage = Page::factory()->create([
+            'faculty_id' => $eng->id,
+            'slug_en' => 'internal-draft-only',
+            'status' => 'draft',
+        ]);
+
+        // Public internal pages render cleanly
+        $this->get('/faculty/engineering/programs/'.$engProgram->slug_en)
+            ->assertOk()
+            ->assertSee($engProgram->name_en);
+
+        $this->get('/faculty/engineering/news')->assertOk()->assertSee($engNews->title_en);
+        $this->get('/faculty/engineering/news/'.$engNews->slug_en)->assertOk()->assertSee($engNews->title_en);
+
+        $this->get('/faculty/engineering/events')->assertOk()->assertSee($engEvent->title_en);
+        $this->get('/faculty/engineering/events/'.$engEvent->slug_en)->assertOk()->assertSee($engEvent->title_en);
+
+        $this->get('/faculty/engineering/p/about-engineering')
+            ->assertOk()
+            ->assertSee('Our Mission')
+            ->assertSee('Engineering excellence since 1996.');
+
+        // Strict isolation: CS cannot access Engineering's program or news, and drafts return 404
+        $this->get('/faculty/cs/programs/'.$engProgram->slug_en)->assertNotFound();
+        $this->get('/faculty/cs/news/'.$engNews->slug_en)->assertNotFound();
+        $this->get('/faculty/engineering/p/'.$draftPage->slug_en)->assertNotFound();
+        $this->assertNotEquals($eng->id, $cs->id);
     }
 }

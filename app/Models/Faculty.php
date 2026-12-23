@@ -224,4 +224,12 @@ class Faculty extends Model
 
         return url('/'.$prefix.'/'.$this->slug);
     }
+
+    public function publicUrl(string $path = ''): string
+    {
+        $base = rtrim($this->localDevUrl(), '/');
+        $suffix = ltrim($path, '/');
+
+        return $suffix === '' ? $base : $base.'/'.$suffix;
+    }
 }

@@ -850,3 +850,150 @@ a {
         transform: none !important;
     }
 }
+
+/* ==========================================================================
+   11 Bespoke Per-Faculty Hero Surfaces, Internal Page Prose & Micro-Animations
+   ========================================================================== */
+.pub-cs-matrix {
+    background-color: #051D33;
+    background-image:
+        radial-gradient(circle at 82% 18%, rgba(111, 204, 221, 0.16), transparent 45%),
+        radial-gradient(rgba(111, 204, 221, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 26px 26px;
+}
+
+.pub-clinical-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 75% 20%, rgba(9, 86, 131, 0.42), transparent 52%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+.pub-kinetic-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 80% 25%, rgba(113, 134, 55, 0.3), transparent 50%),
+        repeating-linear-gradient(-30deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 28px);
+}
+
+.pub-pharma-hex {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 78% 22%, rgba(15, 143, 70, 0.28), transparent 48%),
+        radial-gradient(rgba(52, 211, 153, 0.1) 1.2px, transparent 1.2px);
+    background-size: 100% 100%, 30px 30px;
+}
+
+.pub-biotech-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 80% 22%, rgba(69, 73, 159, 0.42), transparent 52%),
+        linear-gradient(to right, rgba(165, 180, 252, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px;
+}
+
+.pub-nutrition-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 76% 24%, rgba(188, 157, 133, 0.28), transparent 52%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 34px;
+}
+
+.pub-arts-atelier {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 82% 20%, rgba(171, 76, 157, 0.36), transparent 48%),
+        linear-gradient(to right, rgba(240, 171, 252, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(240, 171, 252, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 54px 54px, 54px 54px;
+}
+
+.pub-exec-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 80% 22%, rgba(8, 121, 155, 0.38), transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px;
+}
+
+.pub-broadcast-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 80% 20%, rgba(241, 90, 37, 0.28), transparent 48%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 32px);
+}
+
+.pub-languages-hero {
+    background-color: var(--pub-navy);
+    background-image:
+        radial-gradient(circle at 80% 20%, rgba(171, 31, 36, 0.32), transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 42px 42px, 42px 42px;
+}
+
+.pub-accent-top-card {
+    border-top: 3px solid var(--pub-accent);
+}
+
+.pub-onair-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: #F15A25;
+    box-shadow: 0 0 0 0 rgba(241, 90, 37, 0.7);
+    animation: pubOnAirPulse 1.8s infinite;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+@keyframes pubOnAirPulse {
+    0% { box-shadow: 0 0 0 0 rgba(241, 90, 37, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(241, 90, 37, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(241, 90, 37, 0); }
+}
+
+.pub-cursor {
+    animation: pubBlink 1s steps(2, start) infinite;
+}
+
+@keyframes pubBlink {
+    to { visibility: hidden; }
+}
+
+.svg-wave-bar {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: pubWavePulse 1.8s ease-in-out infinite alternate;
+}
+
+.svg-wave-bar:nth-child(2n) { animation-delay: 0.25s; }
+.svg-wave-bar:nth-child(3n) { animation-delay: 0.5s; }
+
+@keyframes pubWavePulse {
+    from { transform: scaleY(0.68); opacity: 0.72; }
+    to { transform: scaleY(1.06); opacity: 1; }
+}
+
+.pub-prose {
+    line-height: 1.8;
+    font-size: 0.98rem;
+    color: #24364C;
+}
+
+.pub-prose h2,
+.pub-prose h3 {
+    color: var(--pub-navy);
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.pub-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}

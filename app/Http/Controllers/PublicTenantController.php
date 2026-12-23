@@ -17,6 +17,7 @@ use App\Models\Research;
 use App\Models\SeoSetting;
 use App\Services\TenantContext;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\View as ViewFacade;
 use Illuminate\View\View;
 
 class PublicTenantController extends Controller
@@ -25,27 +26,19 @@ class PublicTenantController extends Controller
 
     public function home(): View
     {
-        $faculty = $this->tenantContext->faculty();
-        if (! $faculty) {
-            abort(404);
-        }
+        $faculty = $this->requireFaculty();
 
         return $this->renderFacultyHome($faculty);
     }
 
     public function renderFacultyHome(Faculty $faculty): View
     {
+        $shell = $this->sharedShellData($faculty);
+
         $departments = Department::query()
             ->where('faculty_id', $faculty->id)
             ->where('status', 'published')
             ->withCount('academicPrograms')
-            ->orderBy('sort_order')
-            ->get();
-
-        $programs = AcademicProgram::query()
-            ->where('faculty_id', $faculty->id)
-            ->where('status', 'published')
-            ->with('department')
             ->orderBy('sort_order')
             ->get();
 
@@ -94,44 +87,127 @@ class PublicTenantController extends Controller
             ->limit(6)
             ->get();
 
-        $primaryMenu = Menu::query()
-            ->where('faculty_id', $faculty->id)
-            ->where('is_active', true)
-            ->with(['rootItems.children'])
-            ->first();
+        $slugView = 'public.faculties.'.$faculty->slug;
+        $viewName = ViewFacade::exists($slugView) ? $slugView : 'public.faculties.engineering';
 
-        $seo = SeoSetting::query()->where('faculty_id', $faculty->id)->first();
-        $consentRequired = AnalyticsSetting::query()
-            ->where(fn ($q) => $q->where('faculty_id', $faculty->id)->orWhereNull('faculty_id'))
-            ->where('is_enabled', true)
-            ->where('consent_required', true)
-            ->exists();
-
-        $template = $faculty->homepage_layout['template'] ?? ($faculty->slug === 'engineering' ? 'engineering_architectural' : 'academic_flagship');
-
-        return view('public.templates.engineering', [
-            'faculty' => $faculty,
-            'template' => $template,
+        return view($viewName, array_merge($shell, [
             'departments' => $departments,
-            'programs' => $programs,
             'facilities' => $facilities,
             'accreditations' => $accreditations,
             'news' => $news,
             'events' => $events,
             'research' => $research,
             'faqs' => $faqs,
-            'primaryMenu' => $primaryMenu,
-            'seo' => $seo,
-            'consentRequired' => $consentRequired,
-        ]);
+        ]));
+    }
+
+    public function program(string $facultySlug, string $programSlug): View
+    {
+        $faculty = $this->requireFaculty();
+        $program = AcademicProgram::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->where(fn ($q) => $q->where('slug_en', $programSlug)->orWhere('slug_ar', $programSlug))
+            ->with(['department', 'featuredImage'])
+            ->firstOrFail();
+
+        return view('public.pages.program-show', array_merge($this->sharedShellData($faculty), [
+            'program' => $program,
+        ]));
+    }
+
+    public function newsIndex(): View
+    {
+        $faculty = $this->requireFaculty();
+        $articles = News::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with(['category', 'featuredImage', 'author'])
+            ->orderByDesc('published_at')
+            ->paginate(9);
+
+        return view('public.pages.news-index', array_merge($this->sharedShellData($faculty), [
+            'articles' => $articles,
+        ]));
+    }
+
+    public function newsShow(string $facultySlug, string $newsSlug): View
+    {
+        $faculty = $this->requireFaculty();
+        $article = News::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->where(fn ($q) => $q->where('slug_en', $newsSlug)->orWhere('slug_ar', $newsSlug))
+            ->with(['category', 'tags', 'featuredImage', 'author'])
+            ->firstOrFail();
+
+        $relatedNews = News::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->where('id', '!=', $article->id)
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
+
+        return view('public.pages.news-show', array_merge($this->sharedShellData($faculty), [
+            'article' => $article,
+            'relatedNews' => $relatedNews,
+        ]));
+    }
+
+    public function eventsIndex(): View
+    {
+        $faculty = $this->requireFaculty();
+        $eventsList = Event::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->orderBy('starts_at')
+            ->paginate(10);
+
+        return view('public.pages.events-index', array_merge($this->sharedShellData($faculty), [
+            'eventsList' => $eventsList,
+        ]));
+    }
+
+    public function eventShow(string $facultySlug, string $eventSlug): View
+    {
+        $faculty = $this->requireFaculty();
+        $event = Event::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->where(fn ($q) => $q->where('slug_en', $eventSlug)->orWhere('slug_ar', $eventSlug))
+            ->with(['featuredImage'])
+            ->firstOrFail();
+
+        return view('public.pages.event-show', array_merge($this->sharedShellData($faculty), [
+            'event' => $event,
+        ]));
+    }
+
+    public function pageShow(string $facultySlug, string $pageSlug): View
+    {
+        $faculty = $this->requireFaculty();
+        $page = Page::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->where(fn ($q) => $q->where('slug_en', $pageSlug)->orWhere('slug_ar', $pageSlug))
+            ->with(['sections'])
+            ->firstOrFail();
+
+        $shell = $this->sharedShellData($faculty);
+        $news = News::query()->where('faculty_id', $faculty->id)->where('status', 'published')->orderByDesc('published_at')->limit(3)->get();
+        $events = Event::query()->where('faculty_id', $faculty->id)->where('status', 'published')->orderBy('starts_at')->limit(3)->get();
+
+        return view('public.pages.cms-page', array_merge($shell, [
+            'page' => $page,
+            'news' => $news,
+            'events' => $events,
+        ]));
     }
 
     public function robots(): Response
     {
-        $faculty = $this->tenantContext->faculty();
-        if (! $faculty) {
-            abort(404);
-        }
+        $faculty = $this->requireFaculty();
 
         $seo = SeoSetting::query()->where('faculty_id', $faculty->id)->first();
         $content = $seo?->robots_txt ?: "User-agent: *\nDisallow: /admin\nAllow: /\n";
@@ -145,10 +221,7 @@ class PublicTenantController extends Controller
 
     public function sitemap(): Response
     {
-        $faculty = $this->tenantContext->faculty();
-        if (! $faculty) {
-            abort(404);
-        }
+        $faculty = $this->requireFaculty();
 
         $baseUrl = url('/faculty/'.$faculty->slug);
         $urls = [
@@ -161,6 +234,13 @@ class PublicTenantController extends Controller
             ->get()
             ->each(function (Page $page) use (&$urls, $baseUrl): void {
                 $urls[] = ['loc' => $baseUrl.'/'.$page->slug_en, 'lastmod' => $page->updated_at?->toAtomString()];
+            });
+
+        AcademicProgram::query()->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->get()
+            ->each(function (AcademicProgram $prog) use (&$urls, $baseUrl): void {
+                $urls[] = ['loc' => $baseUrl.'/programs/'.$prog->slug_en, 'lastmod' => $prog->updated_at?->toAtomString()];
             });
 
         News::query()->where('faculty_id', $faculty->id)
@@ -190,5 +270,57 @@ class PublicTenantController extends Controller
         $xml .= '</urlset>';
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    private function requireFaculty(): Faculty
+    {
+        $faculty = $this->tenantContext->faculty();
+        if (! $faculty) {
+            abort(404);
+        }
+
+        return $faculty;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function sharedShellData(Faculty $faculty): array
+    {
+        $programs = AcademicProgram::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->with('department')
+            ->orderBy('sort_order')
+            ->get();
+
+        $publishedPages = Page::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('status', 'published')
+            ->where('is_homepage', false)
+            ->orderBy('sort_order')
+            ->get();
+
+        $primaryMenu = Menu::query()
+            ->where('faculty_id', $faculty->id)
+            ->where('is_active', true)
+            ->with(['rootItems.children'])
+            ->first();
+
+        $seo = SeoSetting::query()->where('faculty_id', $faculty->id)->first();
+        $consentRequired = AnalyticsSetting::query()
+            ->where(fn ($q) => $q->where('faculty_id', $faculty->id)->orWhereNull('faculty_id'))
+            ->where('is_enabled', true)
+            ->where('consent_required', true)
+            ->exists();
+
+        return [
+            'faculty' => $faculty,
+            'programs' => $programs,
+            'publishedPages' => $publishedPages,
+            'primaryMenu' => $primaryMenu,
+            'seo' => $seo,
+            'consentRequired' => $consentRequired,
+        ];
     }
 }
