@@ -14,17 +14,13 @@
 @section('content')
 {{-- 1. COMPUTER SCIENCE NEURAL MATRIX + TERMINAL HERO --}}
 <section class="pub-hero pub-cs-matrix">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
-                        <span>{{ $isAr ? 'معتمدة من جامعة جرينتش — المملكة المتحدة' : 'B.Sc. (Hons) · University of Greenwich, UK' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
+                    <span>{{ $isAr ? 'معتمدة من جامعة جرينتش — المملكة المتحدة' : 'B.Sc. (Hons) · University of Greenwich, UK' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -99,6 +95,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'معامل الذكاء الاصطناعي والأمن السيبراني والحوسبة الفائقة' : 'AI Research Labs, Cyber Range & High-Performance Computing',
+])
 
 {{-- 2. TECH RESEARCH PILLARS BENTO --}}
 <section id="tech-stack" class="pub-section border-bottom" style="background: var(--pub-surface-soft);">

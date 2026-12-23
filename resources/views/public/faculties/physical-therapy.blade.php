@@ -14,17 +14,13 @@
 @section('content')
 {{-- 1. PHYSICAL THERAPY KINETIC BIOMECHANICS HERO --}}
 <section class="pub-hero pub-kinetic-hero">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
-                        <span>{{ $isAr ? 'الميكانيكا الحيوية والتأهيل الإكلينيكي — MSA' : 'Clinical Rehabilitation & Biomechanics — MSA' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
+                    <span>{{ $isAr ? 'الميكانيكا الحيوية والتأهيل الإكلينيكي — MSA' : 'Clinical Rehabilitation & Biomechanics — MSA' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -91,6 +87,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'مركز الميكانيكا الحيوية وتحليل الحركة والعلاج المائي' : 'Biomechanics, Gait Analysis & Rehabilitation Center',
+])
 
 {{-- 2. REHABILITATION PILLARS --}}
 <section id="rehab-pillars" class="pub-section border-bottom" style="background: var(--pub-surface-soft);">

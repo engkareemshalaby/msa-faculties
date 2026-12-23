@@ -232,4 +232,23 @@ class Faculty extends Model
 
         return $suffix === '' ? $base : $base.'/'.$suffix;
     }
+
+    public function heroImageUrl(): ?string
+    {
+        $configured = $this->homepage_layout['hero_image'] ?? null;
+        if (is_string($configured) && $configured !== '') {
+            return str_starts_with($configured, 'images/')
+                ? asset($configured)
+                : Storage::disk('public')->url($configured);
+        }
+
+        foreach (['webp', 'jpg', 'png'] as $ext) {
+            $rel = 'images/faculties/'.$this->slug.'.'.$ext;
+            if (is_file(public_path($rel))) {
+                return asset($rel);
+            }
+        }
+
+        return null;
+    }
 }

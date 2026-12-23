@@ -14,17 +14,13 @@
 @section('content')
 {{-- 1. BIOTECHNOLOGY GENOMICS DNA HELIX HERO --}}
 <section class="pub-hero pub-biotech-hero">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:#818CF8;"></span>
-                        <span>{{ $isAr ? 'الرائدة في التكنولوجيا الحيوية · جامعة جرينتش' : 'First in Egypt · Validated by University of Greenwich, UK' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:#818CF8;"></span>
+                    <span>{{ $isAr ? 'الرائدة في التكنولوجيا الحيوية · جامعة جرينتش' : 'First in Egypt · Validated by University of Greenwich, UK' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -86,6 +82,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'مركز الجينوم وتقنيات PCR وزراعة الأنسجة الجزيئية' : 'Genomics, PCR Sequencing & Molecular Research Center',
+])
 
 {{-- 2. FOUR BIOTECH FRONTIERS --}}
 <section id="frontiers" class="pub-section border-bottom" style="background: var(--pub-surface-soft);">

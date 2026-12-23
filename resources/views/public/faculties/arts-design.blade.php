@@ -14,17 +14,13 @@
 @section('content')
 {{-- 1. ARTS & DESIGN AVANT-GARDE ATELIER GALLERY HERO --}}
 <section class="pub-hero pub-arts-atelier">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:#E879F9;"></span>
-                        <span>{{ $isAr ? 'بشهادة مزدوجة من جامعة بيدفوردشير — المملكة المتحدة' : 'B.A. (Hons) · University of Bedfordshire, UK' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:#E879F9;"></span>
+                    <span>{{ $isAr ? 'بشهادة مزدوجة من جامعة بيدفوردشير — المملكة المتحدة' : 'B.A. (Hons) · University of Bedfordshire, UK' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -88,6 +84,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'استوديوهات التصميم وجاليري المعرض السنوي لكلية الفنون' : 'Creative Design Ateliers & Annual Exhibition Gallery',
+])
 
 {{-- 2. STUDIO DISCIPLINES GALLERY GRID --}}
 <section id="studios" class="pub-section border-bottom" style="background: var(--pub-surface-soft);">

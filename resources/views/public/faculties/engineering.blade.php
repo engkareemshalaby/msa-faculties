@@ -30,17 +30,13 @@
 @section('content')
 {{-- 1. ENGINEERING ARCHITECTURAL BLUEPRINT HERO --}}
 <section class="pub-hero pub-blueprint">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);flex-shrink:0;"></span>
-                        <span>{{ $isAr ? 'معتمدة من جامعة جرينتش — المملكة المتحدة' : 'Dual-Validated by University of Greenwich, UK' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);flex-shrink:0;"></span>
+                    <span>{{ $isAr ? 'معتمدة من جامعة جرينتش — المملكة المتحدة' : 'Dual-Validated by University of Greenwich, UK' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -133,6 +129,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'استوديوهات التصميم المعماري ومعامل الروبوتات والابتكار' : 'Architectural Studios, Robotics & Engineering Innovation Labs',
+])
 
 {{-- 3. FILTERABLE 6-MAJOR ENGINEERING EXPLORER --}}
 <section id="programs" class="pub-section">

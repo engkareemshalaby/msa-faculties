@@ -75,16 +75,10 @@
 <header id="pubHeader" class="pub-header">
     <div class="container pub-header-inner">
         <a href="{{ $faculty->publicUrl() }}" class="pub-brand">
-            <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="{{ __('cms.app.university') }}">
-            @if($faculty->logoUrl())
-                <span class="pub-brand-divider"></span>
-                <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal">
-            @else
-                <span class="pub-brand-divider d-none d-sm-block"></span>
-            @endif
-            <div class="d-none d-md-block">
-                <div class="pub-brand-faculty">{{ $faculty->translated('name') }}</div>
-                <div class="pub-brand-sub">{{ $isAr ? 'جامعة أكتوبر للعلوم الحديثة والآداب' : 'MSA University' }} &middot; <span style="color: var(--pub-accent); font-weight: 700;">{{ $faculty->code }}</span></div>
+            <img src="{{ $faculty->logoUrl() ?? asset(config('cms.branding.logo_compact')) }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal">
+            <div class="min-w-0">
+                <div class="pub-brand-faculty text-truncate">{{ $faculty->translated('name') }}</div>
+                <div class="pub-brand-sub text-truncate">{{ $isAr ? 'جامعة أكتوبر للعلوم الحديثة والآداب' : 'MSA University' }} &middot; <span style="color: var(--pub-accent); font-weight: 700;">{{ $faculty->code }}</span></div>
             </div>
         </a>
 
@@ -129,11 +123,11 @@
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center pb-4 border-bottom border-secondary-subtle">
             <div class="d-flex align-items-center gap-3">
-                @if($faculty->logoUrl())
-                    <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal rounded-circle bg-white p-1">
-                @endif
-                <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="MSA" style="height:36px;">
-                <span class="badge text-bg-dark d-none sm-inline-block" style="border: 1px solid var(--pub-accent);">{{ $faculty->translated('name') }}</span>
+                <img src="{{ $faculty->logoUrl() ?? asset(config('cms.branding.logo_compact')) }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal rounded-circle bg-white p-1">
+                <div>
+                    <div class="fw-bold text-white lh-sm">{{ $faculty->translated('name') }}</div>
+                    <div class="small" style="color: #9FB0C8;">{{ $isAr ? 'جامعة أكتوبر للعلوم الحديثة والآداب' : 'MSA University' }}</div>
+                </div>
             </div>
             <button type="button" class="pub-btn-ghost-dark" data-pub-menu-close>
                 {{ $isAr ? 'إغلاق' : 'Close' }} &times;
@@ -196,10 +190,11 @@
         <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
             <div class="col-lg-5">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal rounded-circle bg-white p-1">
-                    @endif
-                    <img src="{{ asset(config('cms.branding.logo_wide')) }}" alt="MSA University" style="height:40px;">
+                    <img src="{{ $faculty->logoUrl() ?? asset(config('cms.branding.logo_compact')) }}" alt="{{ $faculty->translated('name') }}" class="pub-faculty-seal rounded-circle bg-white p-1">
+                    <div>
+                        <div class="fw-bold text-white">{{ $faculty->translated('name') }}</div>
+                        <div class="small" style="color: #9FB0C8;">{{ $isAr ? 'جامعة أكتوبر للعلوم الحديثة والآداب' : 'MSA University' }}</div>
+                    </div>
                 </div>
                 <p class="small mb-0">{{ $faculty->translated('description') }}</p>
             </div>

@@ -8,17 +8,13 @@
 @section('content')
 {{-- 1. PHARMACY MOLECULAR LATTICE HERO --}}
 <section class="pub-hero pub-pharma-hex">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:#22C55E;"></span>
-                        <span>{{ $isAr ? 'PharmD · شهادة مزدوجة من جامعة جرينتش' : 'PharmD · Dual-Validated by University of Greenwich, UK' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:#22C55E;"></span>
+                    <span>{{ $isAr ? 'PharmD · شهادة مزدوجة من جامعة جرينتش' : 'PharmD · Dual-Validated by University of Greenwich, UK' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -87,6 +83,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'معامل الصياغة الدوائية وتحليل الأدوية والبحث الإكلينيكي' : 'Pharmaceutical Formulation, HPLC & Drug Discovery Labs',
+])
 
 {{-- 2. PHARMD TRACKS COMPARISON --}}
 <section id="programs" class="pub-section">

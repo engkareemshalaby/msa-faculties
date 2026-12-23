@@ -166,6 +166,8 @@ class TenantIsolationAndDomainsTest extends TestCase
                 ->assertOk()
                 ->assertSee($hex, false)
                 ->assertSee($logo, false)
+                ->assertSee('images/faculties/'.$slug.'.jpg', false)
+                ->assertDontSee('msa-logo-wide.png', false)
                 ->assertSee($signature, false);
         }
     }

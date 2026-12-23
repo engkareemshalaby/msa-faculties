@@ -13,17 +13,13 @@
 @section('content')
 {{-- 1. DENTISTRY CLINICAL DIGITAL SCAN HERO --}}
 <section class="pub-hero pub-clinical-hero">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
-                        <span>{{ $isAr ? 'مستشفى وعيادات طب الأسنان الرقمية — MSA' : 'Digital Dentistry Hospital & Clinical Excellence' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
+                    <span>{{ $isAr ? 'مستشفى وعيادات طب الأسنان الرقمية — MSA' : 'Digital Dentistry Hospital & Clinical Excellence' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -86,6 +82,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'مستشفى طب الأسنان الرقمي وعيادات المحاكاة CAD/CAM' : 'Digital Dentistry Hospital & CAD/CAM Simulation Clinics',
+])
 
 {{-- 2. CLINICAL PROGRESSION HORIZONTAL CARDS --}}
 <section id="clinical-path" class="pub-section border-bottom" style="background: var(--pub-surface-soft);">

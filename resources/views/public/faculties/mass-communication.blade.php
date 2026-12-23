@@ -14,17 +14,13 @@
 @section('content')
 {{-- 1. MASS COMMUNICATION ON-AIR BROADCAST STUDIO HERO --}}
 <section class="pub-hero pub-broadcast-hero">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span class="pub-onair-dot"></span>
-                        <span>{{ $isAr ? 'ON AIR · شهادة مزدوجة من جامعة بيدفوردشير' : 'ON AIR · Validated by University of Bedfordshire, UK' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span class="pub-onair-dot"></span>
+                    <span>{{ $isAr ? 'ON AIR · شهادة مزدوجة من جامعة بيدفوردشير' : 'ON AIR · Validated by University of Bedfordshire, UK' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -98,6 +94,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'استوديوهات البث التلفزيوني 4K وغرف التحكم والراديو' : '4K Television Broadcast Studios & Digital Control Room',
+])
 
 {{-- 2. PROGRAMS & BROADCAST STUDIOS --}}
 <section id="programs" class="pub-section">

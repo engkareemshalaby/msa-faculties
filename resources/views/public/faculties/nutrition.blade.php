@@ -14,17 +14,13 @@
 @section('content')
 {{-- 1. NUTRITION & FOOD TECHNOLOGY WELLNESS SCIENCE HERO --}}
 <section class="pub-hero pub-nutrition-hero">
+    @if($faculty->heroImageUrl())<img src="{{ $faculty->heroImageUrl() }}" alt="" class="pub-hero-photo-backdrop" aria-hidden="true">@endif
     <div class="container">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-reveal>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    @if($faculty->logoUrl())
-                        <img src="{{ $faculty->logoUrl() }}" alt="{{ $faculty->translated('name') }}" class="pub-hero-seal">
-                    @endif
-                    <div class="pub-hero-eyebrow mb-0">
-                        <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
-                        <span>{{ $isAr ? 'علوم التغذية العلاجية وسلامة الغذاء — MSA' : 'Clinical Nutrition & Food Science — MSA' }}</span>
-                    </div>
+                <div class="pub-hero-eyebrow">
+                    <span style="width:8px;height:8px;border-radius:99px;background:var(--pub-accent);"></span>
+                    <span>{{ $isAr ? 'علوم التغذية العلاجية وسلامة الغذاء — MSA' : 'Clinical Nutrition & Food Science — MSA' }}</span>
                 </div>
 
                 <h1 class="pub-hero-title">
@@ -100,6 +96,10 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.campus-showcase', [
+    'title' => $isAr ? 'معامل كيمياء الغذاء والتغذية العلاجية والتحليل الحسي' : 'Food Chemistry, Clinical Dietetics & Sensory Labs',
+])
 
 {{-- 2. PROGRAMS & FOOD LABS --}}
 <section id="programs" class="pub-section">
