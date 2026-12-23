@@ -4,6 +4,8 @@
     $isAr = app()->getLocale() === 'ar';
     $layout = $faculty->homepage_layout ?? [];
     $leadership = $layout['leadership'] ?? null;
+    $deptPortraits = $layout['department_portraits'] ?? [];
+    $staffDirectory = $layout['research_resources']['staff_directory'] ?? null;
 @endphp
 
 @section('meta_title', ($isAr ? 'القيادة وهيئة التدريس' : 'Leadership & Academic Staff').' | '.$faculty->translated('name'))
@@ -20,26 +22,36 @@
         </nav>
 
         <div class="row g-4 g-lg-5 align-items-center">
-            <div class="col-lg-7">
+            <div class="col-lg-6">
                 <div class="ed-kicker mb-3">{{ $isAr ? 'المجتمع الأكاديمي' : 'Academic Community' }}</div>
                 <h1 class="ed-display mb-3">{{ $isAr ? 'القيادة الأكاديمية والأقسام العلمية' : 'Faculty Leadership & Academic Departments' }}</h1>
-                <p class="ed-lead mb-0">
-                    {{ $isAr ? 'نخبة من الأساتذة والباحثين يقودون الأقسام العلمية والمعامل التخصصية والإشراف على مشاريع التخرج داخل '.$faculty->translated('name').'.' : 'Dedicated professors, researchers, and department leaders mentoring students across laboratories, studios, and UK-validated capstone cohorts.' }}
+                <p class="ed-lead mb-4">
+                    {{ $isAr ? 'نخبة من الأساتذة والباحثين يقودون الأقسام العلمية والمعامل التخصصية والإشراف على مشاريع التخرج داخل '.$faculty->translated('name').'.' : 'Dedicated professors, researchers, and department leaders mentoring students across laboratories, studios, and capstone cohorts.' }}
                 </p>
+                @if(!empty($staffDirectory['url']))
+                    <a href="{{ $staffDirectory['url'] }}" target="_blank" rel="noopener noreferrer" class="ed-btn-accent">
+                        {{ $isAr ? ($staffDirectory['label_ar'] ?? 'الدليل الرسمي لأعضاء هيئة التدريس') : ($staffDirectory['label_en'] ?? 'Official MSA Staff Directory') }} &nearr;
+                    </a>
+                @endif
             </div>
             @if(!empty($leadership['image']))
-                <div class="col-lg-5">
-                    <div class="p-4 rounded-4 bg-white border shadow-sm" style="border-top: 4px solid var(--pub-accent) !important;">
-                        <div class="row g-3 align-items-center">
-                            <div class="col-5">
+                <div class="col-lg-6">
+                    <div class="p-4 p-md-5 rounded-4 bg-white border shadow-sm" style="border-top: 4px solid var(--pub-accent) !important;">
+                        <div class="row g-3 g-md-4 align-items-center">
+                            <div class="col-sm-4">
                                 <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
                                     <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}" loading="eager">
                                 </div>
                             </div>
-                            <div class="col-7">
-                                <span class="ed-tag mb-2">{{ $isAr ? 'عمادة الكلية' : 'Leadership' }}</span>
+                            <div class="col-sm-8">
+                                <span class="ed-tag mb-2">{{ $isAr ? 'عمادة الكلية' : 'Dean of the Faculty' }}</span>
                                 <h2 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}</h2>
-                                <p class="small mb-0" style="color: var(--ed-muted); line-height: 1.65;">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                                <p class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                                @if(!empty($leadership['welcome_en']) || !empty($leadership['welcome_ar']))
+                                    <p class="small mb-0" style="color: var(--ed-muted); line-height: 1.65;">
+                                        {{ $isAr ? ($leadership['welcome_ar'] ?? $leadership['welcome_en']) : ($leadership['welcome_en'] ?? $leadership['welcome_ar']) }}
+                                    </p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -49,28 +61,40 @@
     </div>
 </section>
 
-{{-- Academic Departments & Faculty Directory --}}
+{{-- Academic Departments & Department Leaders --}}
 <section class="ed-section bg-white">
     <div class="container-ed">
         <div class="mb-5" data-pub-reveal>
             <div class="ed-kicker mb-2">{{ $isAr ? 'الهيكل العلمي' : 'Academic Departments' }}</div>
-            <h2 class="ed-h2 mb-0">{{ $isAr ? 'الأقسام العلمية وفرق التدريس' : 'Departments & Academic Units' }}</h2>
+            <h2 class="ed-h2 mb-0">{{ $isAr ? 'الأقسام العلمية وقيادات البرامج' : 'Departments & Program Leadership' }}</h2>
         </div>
 
         <div class="row g-4" data-pub-stagger>
             @foreach($departments as $idx => $dept)
+                @php($portrait = $deptPortraits[$dept->code] ?? null)
                 <div class="col-md-6 col-lg-4" data-pub-stagger-item>
-                    <div class="p-4 rounded-4 h-100 border" style="background: var(--ed-ivory); border-top: 3px solid var(--pub-accent) !important;">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="ed-program-num">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                            <span class="badge rounded-pill bg-white border" style="color: var(--ed-ink);">{{ $dept->code }}</span>
+                    <div class="p-4 rounded-4 h-100 border d-flex flex-column justify-content-between" style="background: var(--ed-ivory); border-top: 3px solid var(--pub-accent) !important;">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="ed-program-num">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="badge rounded-pill bg-white border" style="color: var(--ed-ink);">{{ $dept->code }}</span>
+                            </div>
+                            <h3 class="h5 fw-bold mb-2" style="color: var(--ed-ink);">{{ $dept->translated('name') }}</h3>
+                            <p class="ed-body-copy small mb-3">{{ strip_tags((string) $dept->translated('description')) }}</p>
                         </div>
-                        <h3 class="h5 fw-bold mb-2" style="color: var(--ed-ink);">{{ $dept->translated('name') }}</h3>
-                        <p class="ed-body-copy mb-3">{{ strip_tags((string) $dept->translated('description')) }}</p>
                         @if($dept->head_name_en || $dept->head_name_ar)
-                            <div class="pt-3 border-top small">
-                                <div class="text-muted">{{ $isAr ? 'رئيس القسم' : 'Department Chair' }}</div>
-                                <div class="fw-bold" style="color: var(--ed-ink);">{{ $isAr ? ($dept->head_name_ar ?: $dept->head_name_en) : ($dept->head_name_en ?: $dept->head_name_ar) }}</div>
+                            <div class="pt-3 border-top d-flex align-items-center gap-3">
+                                @if($portrait && is_file(public_path($portrait)))
+                                    <img src="{{ asset($portrait) }}" alt="{{ $dept->head_name_en }}" class="rounded-3 flex-shrink-0" style="width: 54px; height: 64px; object-fit: cover; border: 2px solid var(--pub-accent);" loading="lazy">
+                                @else
+                                    <div class="rounded-3 d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 48px; height: 48px; background: var(--ed-ink); color: #FFF; border: 2px solid var(--pub-accent);">
+                                        {{ $dept->code }}
+                                    </div>
+                                @endif
+                                <div class="small min-w-0">
+                                    <div class="text-muted">{{ $isAr ? 'قيادة القسم / البرنامج' : 'Department / Program Leader' }}</div>
+                                    <div class="fw-bold" style="color: var(--ed-ink);">{{ $isAr ? ($dept->head_name_ar ?: $dept->head_name_en) : ($dept->head_name_en ?: $dept->head_name_ar) }}</div>
+                                </div>
                             </div>
                         @endif
                     </div>

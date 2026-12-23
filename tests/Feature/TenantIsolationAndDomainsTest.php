@@ -338,4 +338,73 @@ class TenantIsolationAndDomainsTest extends TestCase
             ->assertSee('كلية طب الأسنان')
             ->assertSee('مستشفى طب الفم والأسنان الجامعي');
     }
+
+    public function test_engineering_renders_verified_official_content_from_migration_reference(): void
+    {
+        $this->seed(DemoFacultiesSeeder::class);
+
+        // About page: Dean Prof. Dr. Nahed Sobhi, Vision/Mission, Values, Admission Certificates, RIBA Part 1 & both official certificates
+        $this->withSession(['locale' => 'en'])
+            ->get('/faculty/engineering/about')
+            ->assertOk()
+            ->assertSee('Prof. Dr. Nahed Sobhi')
+            ->assertSee('eng-dean-nahed-sobhi.webp', false)
+            ->assertSee('eng-cert-naqaae.webp', false)
+            ->assertSee('eng-cert-fae.webp', false)
+            ->assertSee('RIBA Part 1')
+            ->assertSee('Egyptian Thanaweya Amma')
+            ->assertSee('https://newcomers.msa.edu.eg/', false);
+
+        // Programs index: 6 B.Sc. majors + 3 Postgraduate Sustainable Architecture pathways (FDES, ADES, MSc)
+        $this->get('/faculty/engineering/programs')
+            ->assertOk()
+            ->assertSee('168')
+            ->assertSee('165')
+            ->assertSee('FDES')
+            ->assertSee('ADES')
+            ->assertSee('Master of Sciences in Sustainable Architecture Design');
+
+        // Program details: ASE RIBA note + CSE 4 official elective tracks + verified PDF handbooks
+        $this->get('/faculty/engineering/programs/bsc-architectural-systems-engineering')
+            ->assertOk()
+            ->assertSee('RIBA Part 1')
+            ->assertSee('Prof. Dr. Maysa Omar')
+            ->assertSee('ASE-student-handbook 2026-2027');
+
+        $this->get('/faculty/engineering/programs/bsc-computer-systems-engineering')
+            ->assertOk()
+            ->assertSee('Dr. Samer Ibrahim Mohamed, FHEA, PMP, ITIL')
+            ->assertSee('CSE 4531 Computer Vision')
+            ->assertSee('CSE 5634 Deep Learning')
+            ->assertSee('CSE-Program-Educational-Objectives.pdf');
+
+        // Staff page: Dean + all department leaders + official staff directory link
+        $this->get('/faculty/engineering/staff')
+            ->assertOk()
+            ->assertSee('Prof. Dr. Nahed Sobhi')
+            ->assertSee('Assoc. Prof. Emad Helal')
+            ->assertSee('Dr. Ahmed Mohamed Diaa Eldeen')
+            ->assertSee('Dr. Mohamed Elsaed Hassan')
+            ->assertSee('Prof. Mostafa Zaki')
+            ->assertSee('apex.msa.edu.eg', false);
+
+        // Research page: MSA Engineering Journal, Outstanding Hub, Achievement Books (no fabricated DOIs)
+        $this->get('/faculty/engineering/research')
+            ->assertOk()
+            ->assertSee('MSA Engineering Journal')
+            ->assertSee('https://msaeng.journals.ekb.eg/', false)
+            ->assertSee('Engineering Outstanding Hub')
+            ->assertSee('2024/2025')
+            ->assertDontSee('10.1109/MSA.ENG');
+
+        // Verified official news & conference event
+        $this->get('/faculty/engineering/news')
+            ->assertOk()
+            ->assertSee('IBM Data Engineering Series')
+            ->assertSee('Unconditional RIBA Part 1 Validation');
+
+        $this->get('/faculty/engineering/events')
+            ->assertOk()
+            ->assertSee('Second Engineering Conference');
+    }
 }

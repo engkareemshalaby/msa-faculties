@@ -177,14 +177,38 @@
 </section>
 
 {{-- 3. INTERACTIVE ACADEMIC PROGRAMS EXPLORER (Distinct Official Per-Program Photos) --}}
+@php
+    $explorerPrograms = $programs->where('degree_type', 'bachelor')->values();
+    if ($explorerPrograms->isEmpty()) {
+        $explorerPrograms = $programs;
+    }
+    $hasPostgraduate = $programs->where('degree_type', '!=', 'bachelor')->isNotEmpty();
+@endphp
 <x-pub.program-explorer
     :faculty="$faculty"
-    :programs="$programs"
+    :programs="$explorerPrograms"
     :eyebrow="$isAr ? 'استكشاف البرامج التفاعلي' : 'Interactive Program Explorer'"
     :heading="$isAr ? 'اختر تخصصك داخل '.$faculty->translated('name') : 'Discover Your Path in '.$faculty->translated('name')"
     :lead="$isAr ? 'اختر أي تخصص لمعاينة تفاصيله وصورته ومدة الدراسة والانتقال إلى خطته الأكاديمية الكاملة.' : 'Select any degree program to inspect its curriculum focus, studio photography, and career pathways.'"
     :photoPool="$journeyPhotos"
 />
+@if($hasPostgraduate)
+    <div class="bg-white pb-5">
+        <div class="container-ed">
+            <div class="p-4 rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: var(--ed-ivory); border: 1px solid var(--ed-line); border-inline-start: 4px solid var(--pub-accent);">
+                <div>
+                    <span class="ed-tag mb-1">{{ $isAr ? 'الدراسات العليا' : 'Postgraduate Studies' }}</span>
+                    <div class="fw-bold mt-1" style="color: var(--ed-ink);">
+                        {{ $isAr ? 'مسارات الدبلوم الأساسي والمتقدم وماجستير العلوم متاحة أيضًا' : 'Postgraduate Diplomas (FDES / ADES) & Master of Sciences (MSc) Pathways Available' }}
+                    </div>
+                </div>
+                <a href="{{ $faculty->publicUrl('programs') }}#postgraduate" class="ed-btn-outline py-2 px-4 small">
+                    {{ $isAr ? 'استعرض مسارات الدراسات العليا' : 'View Postgraduate Pathways' }} &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+@endif
 
 {{-- 4. SCROLL-DRIVEN STUDENT JOURNEY TIMELINE (Sticky Cross-Fading Photography + Live Progress Rail) --}}
 <section id="journey" class="ed-section ed-section-ivory border-top border-bottom" data-pub-journey>
@@ -350,13 +374,14 @@
         @endif
 
         <div class="row g-4" data-pub-stagger>
+            @php($accColClass = $accreditations->count() === 4 ? 'col-md-6 col-xl-3' : 'col-lg-4')
             @foreach($accreditations as $acc)
-                <div class="col-lg-4" data-pub-stagger-item>
-                    <div class="p-4 p-md-5 h-100 rounded-4" style="background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.13); border-top: 3px solid var(--pub-accent);">
+                <div class="{{ $accColClass }}" data-pub-stagger-item>
+                    <div class="p-4 h-100 rounded-4" style="background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.13); border-top: 3px solid var(--pub-accent);">
                         <div class="mb-3"><span class="ed-tag">{{ $acc->certificate_number ?: 'ACCREDITED' }}</span></div>
-                        <h3 class="h4 fw-bold text-white mb-2">{{ $acc->translated('title') }}</h3>
+                        <h3 class="h5 fw-bold text-white mb-2">{{ $acc->translated('title') }}</h3>
                         <div class="small fw-semibold mb-3" style="color: var(--ed-gold);">{{ $acc->translated('body') }}</div>
-                        <p class="ed-body-copy-light mb-0">{{ $acc->translated('summary') }}</p>
+                        <p class="ed-body-copy-light small mb-0">{{ $acc->translated('summary') }}</p>
                     </div>
                 </div>
             @endforeach

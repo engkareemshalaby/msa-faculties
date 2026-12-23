@@ -6,6 +6,11 @@
     $heroPhoto = $faculty->heroImageUrl();
     $leadership = $layout['leadership'] ?? null;
     $certificates = $layout['certificates'] ?? [];
+    $vision = $isAr ? ($layout['vision_ar'] ?? null) : ($layout['vision_en'] ?? null);
+    $mission = $isAr ? ($layout['mission_ar'] ?? null) : ($layout['mission_en'] ?? null);
+    $values = $layout['values'] ?? [];
+    $strategicGoals = $layout['strategic_goals'] ?? [];
+    $admissionCerts = $layout['admission_certificates'] ?? [];
     $studioPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-studio.webp'))
         ? asset('images/faculties/engineering-studio.webp')
         : $heroPhoto;
@@ -46,40 +51,51 @@
 <nav class="ed-subnav" aria-label="About section navigation">
     <div class="container d-flex gap-4 overflow-x-auto">
         <a href="#overview" class="ed-subnav-link active">{{ $isAr ? 'نبذة عن الكلية' : 'Overview' }}</a>
+        @if($vision || $mission)
+            <a href="#vision-mission" class="ed-subnav-link">{{ $isAr ? 'الرؤية والرسالة' : 'Vision & Mission' }}</a>
+        @endif
         <a href="#departments" class="ed-subnav-link">{{ $isAr ? 'الأقسام العلمية' : 'Departments' }}</a>
+        @if(!empty($admissionCerts))
+            <a href="#admissions" class="ed-subnav-link">{{ $isAr ? 'شروط القبول' : 'Admissions' }}</a>
+        @endif
         <a href="#accreditation" class="ed-subnav-link">{{ $isAr ? 'الاعتماد الأكاديمي' : 'Accreditations' }}</a>
         <a href="#faqs" class="ed-subnav-link">{{ $isAr ? 'الأسئلة الشائعة' : 'FAQs' }}</a>
     </div>
 </nav>
 
-{{-- Editorial Overview & Academic Pillars --}}
+{{-- Editorial Overview & Dean's Welcome Note --}}
 <section id="overview" class="ed-section bg-white">
     <div class="container-ed">
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6" data-pub-reveal>
                 <div class="ed-kicker mb-3">{{ $isAr ? 'منظومة التعليم التطبيقي' : 'Applied Academic Philosophy' }}</div>
                 <h2 class="ed-h2 mb-3">{{ $isAr ? 'تأهيل أكاديمي ومهني وفق المعايير العالمية' : 'Rigorous Scholarship Paired With Practical Mastery' }}</h2>
-                <p class="ed-lead mb-4">
-                    {{ $isAr ? 'تلتزم الكلية بتقديم تعليم جامعي متكامل يربط بين المناهج الحديثة والتدريب المعملي والبحث العلمي التطبيقي لإعداد خريجين قادرين على المنافسة محليًا ودوليًا.' : 'Our academic model unites rigorous foundational theory, modern laboratories, multidisciplinary design projects, and international quality benchmarks.' }}
+                <p class="ed-body-copy mb-4">
+                    {{ $faculty->translated('description') }}
                 </p>
                 <div class="d-flex flex-wrap gap-3">
                     <a href="{{ $faculty->publicUrl('programs') }}" class="ed-btn-accent">{{ $isAr ? 'تصفح البرامج الدراسية' : 'Explore Degree Programs' }} &rarr;</a>
-                    <a href="{{ $faculty->publicUrl('facilities') }}" class="ed-btn-outline">{{ $isAr ? 'المعامل والمرافق' : 'Labs & Facilities' }}</a>
+                    <a href="{{ $faculty->publicUrl('staff') }}" class="ed-btn-outline">{{ $isAr ? 'القيادة وهيئة التدريس' : 'Leadership & Staff' }}</a>
                 </div>
             </div>
             <div class="col-lg-6">
                 @if(!empty($leadership['image']))
                     <div class="p-4 p-md-5 rounded-4 border" style="background: var(--ed-ivory); border-top: 4px solid var(--pub-accent) !important;" data-pub-reveal>
                         <div class="row g-4 align-items-center">
-                            <div class="col-sm-5">
+                            <div class="col-sm-4">
                                 <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
                                     <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}" loading="lazy">
                                 </div>
                             </div>
-                            <div class="col-sm-7">
-                                <div class="ed-kicker mb-2">{{ $isAr ? 'القيادة الأكاديمية' : 'Academic Leadership' }}</div>
-                                <h3 class="h4 fw-bold mb-2" style="color: var(--ed-ink);">{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}</h3>
-                                <p class="small text-muted mb-0" style="line-height: 1.75;">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                            <div class="col-sm-8">
+                                <div class="ed-kicker mb-2">{{ $isAr ? 'كلمة عمادة الكلية' : 'Dean’s Welcome Note' }}</div>
+                                <h3 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}</h3>
+                                <p class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                                @if(!empty($leadership['welcome_en']) || !empty($leadership['welcome_ar']))
+                                    <p class="small mb-0" style="color: var(--ed-muted); line-height: 1.75;">
+                                        {{ $isAr ? ($leadership['welcome_ar'] ?? $leadership['welcome_en']) : ($leadership['welcome_en'] ?? $leadership['welcome_ar']) }}
+                                    </p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -92,6 +108,70 @@
         </div>
     </div>
 </section>
+
+{{-- Vision, Mission, Core Values & Strategic Goals --}}
+@if($vision || $mission || !empty($values) || !empty($strategicGoals))
+<section id="vision-mission" class="ed-section ed-section-ivory border-top">
+    <div class="container-ed">
+        <div class="row g-4 mb-4">
+            @if($vision)
+                <div class="col-lg-6" data-pub-reveal>
+                    <div class="p-4 p-md-5 bg-white rounded-4 h-100 border" style="border-top: 4px solid var(--pub-accent) !important;">
+                        <div class="ed-kicker mb-2">{{ $isAr ? 'الرؤية المؤسسية' : 'Faculty Vision' }}</div>
+                        <h3 class="h4 fw-bold mb-3" style="color: var(--ed-ink);">{{ $isAr ? 'رؤية الكلية' : 'Our Vision' }}</h3>
+                        <p class="ed-body-copy mb-0">{{ $vision }}</p>
+                    </div>
+                </div>
+            @endif
+            @if($mission)
+                <div class="col-lg-6" data-pub-reveal>
+                    <div class="p-4 p-md-5 bg-white rounded-4 h-100 border" style="border-top: 4px solid var(--ed-ink) !important;">
+                        <div class="ed-kicker mb-2">{{ $isAr ? 'الرسالة الأكاديمية' : 'Faculty Mission' }}</div>
+                        <h3 class="h4 fw-bold mb-3" style="color: var(--ed-ink);">{{ $isAr ? 'رسالة الكلية' : 'Our Mission' }}</h3>
+                        <p class="ed-body-copy mb-0">{{ $mission }}</p>
+                    </div>
+                </div>
+            @endif
+        </div>
+
+        @if(!empty($values) || !empty($strategicGoals))
+            <div class="row g-4">
+                @if(!empty($values))
+                    <div class="col-lg-5" data-pub-reveal>
+                        <div class="p-4 bg-white rounded-4 h-100 border">
+                            <div class="ed-kicker mb-3">{{ $isAr ? 'القيم الجوهرية' : 'Core Institutional Values' }}</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach($values as $val)
+                                    <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background: var(--ed-ivory); color: var(--ed-ink); border: 1px solid var(--ed-line); font-size: 0.84rem;">
+                                        {{ $isAr ? ($val['ar'] ?? $val['en']) : ($val['en'] ?? $val['ar']) }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endif
+                @if(!empty($strategicGoals))
+                    <div class="col-lg-7" data-pub-reveal>
+                        <div class="p-4 bg-white rounded-4 h-100 border">
+                            <div class="ed-kicker mb-3">{{ $isAr ? 'الأهداف الاستراتيجية' : 'Strategic Goals' }}</div>
+                            <div class="row g-2">
+                                @foreach($strategicGoals as $gIdx => $goal)
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start gap-2 small" style="color: var(--ed-ink); line-height: 1.65;">
+                                            <span class="font-monospace fw-bold" style="color: var(--pub-accent);">{{ str_pad((string) ($gIdx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                            <span>{{ $isAr ? ($goal['ar'] ?? $goal['en']) : ($goal['en'] ?? $goal['ar']) }}</span>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        @endif
+    </div>
+</section>
+@endif
 
 {{-- Departments Directory --}}
 @if($departments->isNotEmpty())
@@ -112,9 +192,51 @@
                         </div>
                         <h3 class="h5 fw-bold mb-2" style="color: var(--ed-ink);">{{ $dept->translated('name') }}</h3>
                         <p class="small text-muted mb-3">{{ strip_tags((string) $dept->translated('description')) }}</p>
-                        <div class="small fw-semibold" style="color: var(--ed-ink);">
-                            {{ $dept->academic_programs_count }} {{ $isAr ? 'برنامج أكاديمي' : 'Degree Program(s)' }}
-                        </div>
+                        @if($dept->head_name_en || $dept->head_name_ar)
+                            <div class="small mb-2" style="color: var(--ed-muted);">
+                                <span class="fw-semibold" style="color: var(--ed-ink);">{{ $isAr ? ($dept->head_name_ar ?: $dept->head_name_en) : ($dept->head_name_en ?: $dept->head_name_ar) }}</span>
+                            </div>
+                        @endif
+                        @if($dept->academic_programs_count > 0)
+                            <div class="small fw-semibold" style="color: var(--ed-gold);">
+                                {{ $dept->academic_programs_count }} {{ $isAr ? 'برنامج أكاديمي' : 'Degree Program(s)' }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- Published Admission Requirements by Certificate --}}
+@if(!empty($admissionCerts))
+<section id="admissions" class="ed-section bg-white border-bottom">
+    <div class="container-ed">
+        <div class="row g-4 align-items-end mb-4" data-pub-reveal>
+            <div class="col-lg-8">
+                <div class="ed-kicker mb-2">{{ $isAr ? 'متطلبات القبول المنشورة' : 'Published Admission Requirements' }}</div>
+                <h2 class="ed-h2 mb-2">{{ $isAr ? 'الشهادات المقبولة للالتحاق بالكلية' : 'Accepted Secondary Qualifications' }}</h2>
+                <p class="ed-body-copy mb-0">
+                    {{ $isAr ? 'ملخص الشروط المنشورة عبر دليل القبول الرسمي؛ يُرجى التأكد من شروط الدفعة السارية مع مكتب القبول بجامعة MSA.' : 'Summary of requirements published on the official faculty admission guide; verify current intake rules and score equivalences with the MSA Admission Office.' }}
+                </p>
+            </div>
+            @if(!empty($layout['apply_url']))
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ $layout['apply_url'] }}" target="_blank" rel="noopener noreferrer" class="ed-btn-accent">
+                        {{ $isAr ? 'بوابة التقديم الإلكتروني' : 'Online Admissions Portal' }} &nearr;
+                    </a>
+                </div>
+            @endif
+        </div>
+
+        <div class="row g-3" data-pub-stagger>
+            @foreach($admissionCerts as $cert)
+                <div class="col-md-6 col-lg-3" data-pub-stagger-item>
+                    <div class="p-4 rounded-4 h-100 border" style="background: var(--ed-ivory); border-top: 3px solid var(--pub-accent) !important;">
+                        <h3 class="h6 fw-bold mb-2" style="color: var(--ed-ink);">{{ $isAr ? ($cert['name_ar'] ?? $cert['name_en']) : ($cert['name_en'] ?? $cert['name_ar']) }}</h3>
+                        <p class="small mb-0" style="color: var(--ed-muted); line-height: 1.65;">{{ $isAr ? ($cert['summary_ar'] ?? $cert['summary_en']) : ($cert['summary_en'] ?? $cert['summary_ar']) }}</p>
                     </div>
                 </div>
             @endforeach
@@ -132,13 +254,14 @@
             <h2 class="ed-h2 text-white mb-0">{{ $isAr ? 'شهادات الاعتماد والاعتراف الأكاديمي' : 'Official Recognition & Quality Standards' }}</h2>
         </div>
         <div class="row g-4" data-pub-stagger>
+            @php($accCol = $accreditations->count() === 4 ? 'col-md-6 col-xl-3' : 'col-lg-4')
             @foreach($accreditations as $acc)
-                <div class="col-lg-4" data-pub-stagger-item>
+                <div class="{{ $accCol }}" data-pub-stagger-item>
                     <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--pub-accent);">
                         <span class="ed-tag mb-3">{{ $acc->certificate_number ?: 'ACCREDITED' }}</span>
                         <h3 class="h5 fw-bold text-white mb-2">{{ $acc->translated('title') }}</h3>
                         <div class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $acc->translated('body') }}</div>
-                        <p class="small mb-0" style="color: #C7D4E5;">{{ $acc->translated('summary') }}</p>
+                        <p class="small mb-0" style="color: #C7D4E5; line-height: 1.7;">{{ $acc->translated('summary') }}</p>
                     </div>
                 </div>
             @endforeach
@@ -150,11 +273,11 @@
                 <div class="row g-4">
                     @foreach($certificates as $cert)
                         <div class="col-md-6 col-lg-5" data-pub-reveal>
-                            <a href="{{ asset($cert['image']) }}" target="_blank" rel="noopener" class="d-block p-3 rounded-4 text-decoration-none" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);">
+                            <a href="{{ asset($cert['image']) }}" target="_blank" rel="noopener" class="d-block p-3 rounded-4 text-decoration-none h-100" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);">
                                 <div class="rounded-3 overflow-hidden mb-3 bg-white">
                                     <img src="{{ asset($cert['image']) }}" alt="{{ $isAr ? $cert['title_ar'] : $cert['title_en'] }}" class="w-100" style="aspect-ratio: 4/3; object-fit: contain;" loading="lazy">
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center text-white small fw-semibold">
+                                <div class="d-flex justify-content-between align-items-center text-white small fw-semibold gap-2">
                                     <span>{{ $isAr ? $cert['title_ar'] : $cert['title_en'] }}</span>
                                     <span style="color: var(--pub-accent);">&nearr;</span>
                                 </div>

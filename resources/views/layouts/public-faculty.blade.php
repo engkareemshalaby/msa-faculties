@@ -124,7 +124,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
                 <span>{{ $isAr ? 'القائمة' : 'Menu' }}</span>
             </button>
-            <a href="{{ $faculty->publicUrl() }}#apply" class="ed-btn-accent py-2 px-3 small d-none d-md-inline-flex">
+            @php($headerApplyUrl = $layout['apply_url'] ?? ($faculty->publicUrl().'#apply'))
+            <a href="{{ $headerApplyUrl }}" @if(str_starts_with($headerApplyUrl, 'http')) target="_blank" rel="noopener noreferrer" @endif class="ed-btn-accent py-2 px-3 small d-none d-md-inline-flex">
                 {{ $isAr ? 'قدّم الآن' : 'Apply Now' }}
             </a>
         </div>

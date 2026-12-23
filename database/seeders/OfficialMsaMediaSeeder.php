@@ -82,19 +82,39 @@ class OfficialMsaMediaSeeder extends Seeder
             }
 
             $registerMedia($eng, 'images/faculties/official/eng-gse.webp', 'General Systems Engineering Preparatory Year', 'السنة الإعدادية الهندسية الموحدة', ['official', 'foundation']);
+            $registerMedia($eng, 'images/faculties/official/eng-cert-naqaae.webp', 'MSA Faculty of Engineering NAQAAE Accreditation Certificate', 'شهادة اعتماد الهيئة القومية لضمان الجودة NAQAAE لكلية الهندسة', ['official', 'accreditation']);
             $registerMedia($eng, 'images/faculties/official/eng-cert-fae.webp', 'Federation of Arab Engineers Accreditation Certificate 2026', 'شهادة اعتماد اتحاد المهندسين العرب 2026', ['official', 'accreditation']);
+            $outstandingMedia = $registerMedia($eng, 'images/faculties/official/eng-outstanding-hub.webp', 'Faculty of Engineering Outstanding Hub Research Initiative', 'مبادرة Outstanding Hub للبحث العلمي بكلية الهندسة', ['official', 'research']);
             $gradMedia = $registerMedia($eng, 'images/faculties/official/msa-greenwich-graduates.webp', 'MSA Graduates at University of Greenwich London', 'خريجو جامعة MSA في جامعة جرينتش بلندن', ['official', 'graduates']);
 
-            // Assign distinct non-repeating featured images to Engineering newsroom articles
-            $engNewsPool = array_values(array_filter([
+            // Register official Engineering leadership & department head portraits
+            $registerMedia($eng, 'images/faculties/official/eng-dean-nahed-sobhi.webp', 'Prof. Dr. Nahed Sobhi — Dean of Faculty of Engineering', 'أ.د. ناهد صبحي — عميدة كلية الهندسة', ['official', 'leadership']);
+            $registerMedia($eng, 'images/faculties/official/eng-head-maysa-omar.webp', 'Prof. Dr. Maysa Omar — Architectural Systems Engineering', 'أ.د. مايسة عمر — هندسة النظم المعمارية', ['official', 'leadership']);
+            $registerMedia($eng, 'images/faculties/official/eng-head-emad-helal.webp', 'Assoc. Prof. Emad Helal — Civil Engineering Systems', 'أ.م.د. عماد هلال — هندسة النظم المدنية', ['official', 'leadership']);
+            $registerMedia($eng, 'images/faculties/official/eng-head-ahmed-diaa.webp', 'Dr. Ahmed Mohamed Diaa Eldeen — Electrical Communication & Electronics', 'د. أحمد محمد ضياء الدين — هندسة الاتصالات والإلكترونيات', ['official', 'leadership']);
+            $registerMedia($eng, 'images/faculties/official/eng-head-mohamed-elsaed.webp', 'Dr. Mohamed Elsaed Hassan — Industrial Systems Engineering', 'د. محمد السعيد حسن — هندسة النظم الصناعية', ['official', 'leadership']);
+            $registerMedia($eng, 'images/faculties/official/eng-head-mostafa-zaki.webp', 'Prof. Mostafa Zaki — Mechatronics Systems Engineering', 'أ.د. مصطفى زكي — هندسة نظم الميكاترونكس', ['official', 'leadership']);
+
+            // Assign topic-matched distinct official images to Engineering newsroom articles
+            $engNewsBySlug = [
+                'riba-part-1-unconditional-validation-architectural-engineering' => $engMediaByCode['ASE'] ?? null,
+                'project-management-feasibility-studies-construction-projects' => $engMediaByCode['CES'] ?? null,
+                'ibm-data-engineering-series-cse' => $engMediaByCode['CSE'] ?? null,
+                'green-technology-cooperation-with-china' => $engMediaByCode['ISE'] ?? null,
+                'second-engineering-conference-intelligent-sustainable-environment' => $engMediaByCode['ECE'] ?? null,
+                'students-research-publications-peer-reviewed-journals' => $outstandingMedia,
+                'faculty-of-engineering-graduation-projects-showcase' => $gradMedia,
+            ];
+            $engNewsFallback = array_values(array_filter([
                 $engMediaByCode['MSE'] ?? null,
                 $engMediaByCode['ECE'] ?? null,
                 $engMediaByCode['CES'] ?? null,
                 $gradMedia,
             ]));
-            News::query()->where('faculty_id', $eng->id)->orderByDesc('published_at')->get()->each(function (News $item, int $idx) use ($engNewsPool): void {
-                if (isset($engNewsPool[$idx])) {
-                    $item->update(['featured_image_id' => $engNewsPool[$idx]->id]);
+            News::query()->where('faculty_id', $eng->id)->orderByDesc('published_at')->get()->each(function (News $item, int $idx) use ($engNewsBySlug, $engNewsFallback): void {
+                $matched = $engNewsBySlug[$item->slug_en] ?? ($engNewsFallback[$idx % max(count($engNewsFallback), 1)] ?? null);
+                if ($matched) {
+                    $item->update(['featured_image_id' => $matched->id]);
                 }
             });
 
@@ -109,9 +129,10 @@ class OfficialMsaMediaSeeder extends Seeder
             $layout['lab_showcase_image'] = 'images/faculties/engineering-studio.webp';
             $layout['story_image'] = 'images/faculties/official/msa-greenwich-graduates.webp';
             $layout['news_images'] = [
-                'images/faculties/official/eng-mse.webp',
-                'images/faculties/official/eng-ece.webp',
+                'images/faculties/official/eng-ase.webp',
                 'images/faculties/official/eng-ces.webp',
+                'images/faculties/official/eng-cse.webp',
+                'images/faculties/official/eng-outstanding-hub.webp',
             ];
             $layout['gallery_images'] = [
                 'images/faculties/engineering-studio.webp',
@@ -121,8 +142,13 @@ class OfficialMsaMediaSeeder extends Seeder
             ];
             $layout['certificates'] = [
                 [
+                    'image' => 'images/faculties/official/eng-cert-naqaae.webp',
+                    'title_en' => 'NAQAAE Institutional Accreditation Certificate (Initial Award: April 2021)',
+                    'title_ar' => 'شهادة الاعتماد المؤسسي من الهيئة القومية لضمان الجودة NAQAAE (منح أولي: أبريل 2021)',
+                ],
+                [
                     'image' => 'images/faculties/official/eng-cert-fae.webp',
-                    'title_en' => 'Federation of Arab Engineers Accreditation (2026)',
+                    'title_en' => 'Federation of Arab Engineers (ACAET) Accreditation Certificate (2026)',
                     'title_ar' => 'شهادة اعتماد اتحاد المهندسين العرب (2026)',
                 ],
             ];
