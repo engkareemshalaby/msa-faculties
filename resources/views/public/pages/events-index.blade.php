@@ -23,11 +23,15 @@
     <div class="container-ed">
         <div class="row g-4">
             @forelse($eventsList as $event)
+                @php($evDate = $event->starts_at ?? $event->published_at)
                 <div class="col-lg-6">
                     <a href="{{ $faculty->publicUrl('events/'.$event->slug_en) }}" class="d-flex align-items-start gap-4 p-4 rounded-4 border text-decoration-none h-100" style="background: var(--ed-ivory); border-top: 3px solid var(--pub-accent) !important; color: var(--ed-ink);">
-                        <div class="text-center px-3 py-2 rounded-3 bg-white border flex-shrink-0" style="min-width: 74px;">
-                            <div class="h3 fw-bold mb-0 lh-1" style="color: var(--ed-ink);">{{ $event->starts_at?->format('d') }}</div>
-                            <div class="small text-uppercase fw-bold" style="color: var(--pub-accent);">{{ $event->starts_at?->format('M') }}</div>
+                        <div class="text-center px-3 py-2 rounded-3 bg-white border flex-shrink-0" style="min-width: 78px;">
+                            <div class="h3 fw-bold mb-0 lh-1" style="color: var(--ed-ink);">{{ $evDate?->format('d') ?? '—' }}</div>
+                            <div class="small text-uppercase fw-bold" style="color: var(--pub-accent);">{{ $evDate?->format('M') ?? '' }}</div>
+                            @if(! $event->starts_at && $event->published_at)
+                                <div class="text-muted" style="font-size: 0.62rem;">{{ $isAr ? 'أُعلن' : 'Posted' }}</div>
+                            @endif
                         </div>
                         <div class="min-w-0">
                             <h2 class="h4 fw-bold mb-2">{{ $event->translated('title') }}</h2>

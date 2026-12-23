@@ -44,8 +44,8 @@
         ->all();
 
     // Verified official partner & accreditation logos
-    $isGreenwich = in_array($faculty->slug, ['engineering', 'cs', 'pharmacy', 'biotechnology', 'nutrition'], true);
-    $isBedfordshire = in_array($faculty->slug, ['physical-therapy', 'arts-design', 'management', 'mass-communication', 'languages'], true);
+    $isGreenwich = in_array($faculty->slug, ['engineering', 'cs', 'pharmacy', 'biotechnology', 'nutrition', 'management'], true);
+    $isBedfordshire = in_array($faculty->slug, ['physical-therapy', 'arts-design', 'mass-communication', 'languages'], true);
     $partnerBadges = [];
     if ($isGreenwich && is_file(public_path('images/branding/partners/university-of-greenwich.webp'))) {
         $partnerBadges[] = [
@@ -278,17 +278,29 @@
                 </div>
             </div>
             <div class="col-lg-5" data-pub-stagger>
-                @foreach($facilities->take(3) as $lab)
+                @forelse($facilities->take(4) as $lab)
                     <div class="py-3 border-bottom" data-pub-stagger-item>
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="ed-tag">{{ $lab->department?->code ?? $faculty->code }} LAB</span>
+                            <span class="ed-tag">{{ $lab->department?->code ?? $faculty->code }}</span>
                             @if($lab->capacity)<span class="small fw-semibold" style="color: var(--ed-muted);">{{ $isAr ? 'السعة:' : 'Capacity:' }} {{ $lab->capacity }}</span>@endif
                         </div>
-                        <h3 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $lab->translated('name') }}</h3>
-                        <p class="ed-body-copy mb-2">{{ $lab->translated('equipment') ?: strip_tags((string) $lab->translated('description')) }}</p>
-                        <div class="small fw-bold" style="color: var(--ed-ink);">{{ $lab->translated('location') }}</div>
+                        <h3 class="h5 fw-bold mb-1" style="color: var(--ed-ink);">{{ $lab->translated('name') }}</h3>
+                        @if($lab->translated('equipment') || strip_tags((string) $lab->translated('description')))
+                            <p class="ed-body-copy small mb-1">{{ $lab->translated('equipment') ?: strip_tags((string) $lab->translated('description')) }}</p>
+                        @endif
+                        @if($lab->translated('location'))
+                            <div class="small fw-bold" style="color: var(--ed-ink);">{{ $lab->translated('location') }}</div>
+                        @endif
                     </div>
-                @endforeach
+                @empty
+                    <div class="p-4 rounded-4 border" style="background: var(--ed-ivory); border-top: 3px solid var(--pub-accent) !important;">
+                        <div class="ed-kicker mb-2">{{ $isAr ? 'بيئة التعلم والتطبيق' : 'Applied Learning Environment' }}</div>
+                        <p class="ed-body-copy mb-3">{{ $faculty->translated('description') }}</p>
+                        <a href="{{ $faculty->publicUrl('about') }}#documents" class="ed-btn-outline py-2 px-3 small">
+                            {{ $isAr ? 'الأدلة والوثائق الرسمية' : 'Official Handbooks & Documents' }} &rarr;
+                        </a>
+                    </div>
+                @endforelse
             </div>
         </div>
 

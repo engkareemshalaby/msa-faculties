@@ -67,7 +67,7 @@ class PublicTenantController extends Controller
         $events = Event::query()
             ->where('faculty_id', $faculty->id)
             ->where('status', 'published')
-            ->orderBy('starts_at')
+            ->orderByRaw('COALESCE(starts_at, published_at) DESC')
             ->limit(4)
             ->get();
 
@@ -241,7 +241,7 @@ class PublicTenantController extends Controller
         $eventsList = Event::query()
             ->where('faculty_id', $faculty->id)
             ->where('status', 'published')
-            ->orderBy('starts_at')
+            ->orderByRaw('COALESCE(starts_at, published_at) DESC')
             ->paginate(10);
 
         return view('public.pages.events-index', array_merge($this->sharedShellData($faculty), [

@@ -16,7 +16,11 @@
             </ol>
         </nav>
         <div class="d-flex flex-wrap gap-2 mb-3">
-            <span class="ed-tag">{{ $event->starts_at?->format('d F Y · H:i') }}</span>
+            @if($event->starts_at)
+                <span class="ed-tag">{{ $event->starts_at->format('d F Y') }}</span>
+            @elseif($event->published_at)
+                <span class="ed-tag">{{ $isAr ? 'أُعلن بتاريخ:' : 'Announced:' }} {{ $event->published_at->format('d F Y') }}</span>
+            @endif
             @if($event->translated('location'))<span class="badge rounded-pill px-3 py-2" style="background: rgba(255,255,255,0.12); color: #FFF;">{{ $event->translated('location') }}</span>@endif
         </div>
         <h1 class="ed-display text-white mb-3">{{ $event->translated('title') }}</h1>
@@ -37,8 +41,8 @@
                 <div class="p-4 rounded-4 border" style="background: var(--ed-ivory); border-top: 4px solid var(--pub-accent) !important;">
                     <h3 class="h5 fw-bold mb-3" style="color: var(--ed-ink);">{{ $isAr ? 'معلومات الحضور' : 'Schedule & Venue' }}</h3>
                     <dl class="small mb-4">
-                        <dt style="color: var(--ed-muted);">{{ $isAr ? 'البداية' : 'Starts' }}</dt>
-                        <dd class="fw-bold mb-3" style="color: var(--ed-ink);">{{ $event->starts_at?->format('d M Y, H:i') ?? '—' }}</dd>
+                        <dt style="color: var(--ed-muted);">{{ $event->starts_at ? ($isAr ? 'موعد الفعالية' : 'Event Date') : ($isAr ? 'تاريخ الإعلان' : 'Announcement Date') }}</dt>
+                        <dd class="fw-bold mb-3" style="color: var(--ed-ink);">{{ ($event->starts_at ?? $event->published_at)?->format('d M Y') ?? '—' }}</dd>
                         @if($event->ends_at)
                             <dt style="color: var(--ed-muted);">{{ $isAr ? 'النهاية' : 'Ends' }}</dt>
                             <dd class="fw-bold mb-3" style="color: var(--ed-ink);">{{ $event->ends_at->format('d M Y, H:i') }}</dd>

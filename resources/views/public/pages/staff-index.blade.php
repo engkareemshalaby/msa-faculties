@@ -34,19 +34,21 @@
                     </a>
                 @endif
             </div>
-            @if(!empty($leadership['image']))
+            @if(!empty($leadership['name_en']) || !empty($leadership['name_ar']))
                 <div class="col-lg-6">
                     <div class="p-4 p-md-5 rounded-4 bg-white border shadow-sm" style="border-top: 4px solid var(--pub-accent) !important;">
                         <div class="row g-3 g-md-4 align-items-center">
-                            <div class="col-sm-4">
-                                <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
-                                    <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}" loading="eager">
+                            @if(!empty($leadership['image']) && is_file(public_path($leadership['image'])))
+                                <div class="col-sm-4">
+                                    <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
+                                        <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? ($leadership['name_ar'] ?? $leadership['name_en']) : ($leadership['name_en'] ?? $leadership['name_ar']) }}" loading="eager">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-8">
+                            @endif
+                            <div class="{{ !empty($leadership['image']) && is_file(public_path($leadership['image'])) ? 'col-sm-8' : 'col-12' }}">
                                 <span class="ed-tag mb-2">{{ $isAr ? 'عمادة الكلية' : 'Dean of the Faculty' }}</span>
-                                <h2 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}</h2>
-                                <p class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                                <h2 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $isAr ? ($leadership['name_ar'] ?? $leadership['name_en']) : ($leadership['name_en'] ?? $leadership['name_ar']) }}</h2>
+                                <p class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $isAr ? ($leadership['role_ar'] ?? '') : ($leadership['role_en'] ?? '') }}</p>
                                 @if(!empty($leadership['welcome_en']) || !empty($leadership['welcome_ar']))
                                     <p class="small mb-0" style="color: var(--ed-muted); line-height: 1.65;">
                                         {{ $isAr ? ($leadership['welcome_ar'] ?? $leadership['welcome_en']) : ($leadership['welcome_en'] ?? $leadership['welcome_ar']) }}

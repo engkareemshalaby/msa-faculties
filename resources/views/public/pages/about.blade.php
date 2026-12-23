@@ -11,6 +11,9 @@
     $values = $layout['values'] ?? [];
     $strategicGoals = $layout['strategic_goals'] ?? [];
     $admissionCerts = $layout['admission_certificates'] ?? [];
+    $fieldsOfStudy = $layout['fields_of_study'] ?? [];
+    $facultyDocuments = $layout['faculty_documents'] ?? [];
+    $studentActivities = $layout['student_activities'] ?? [];
     $studioPhoto = $faculty->slug === 'engineering' && is_file(public_path('images/faculties/engineering-studio.webp'))
         ? asset('images/faculties/engineering-studio.webp')
         : $heroPhoto;
@@ -58,6 +61,9 @@
         @if(!empty($admissionCerts))
             <a href="#admissions" class="ed-subnav-link">{{ $isAr ? 'شروط القبول' : 'Admissions' }}</a>
         @endif
+        @if(!empty($facultyDocuments))
+            <a href="#documents" class="ed-subnav-link">{{ $isAr ? 'الأدلة والوثائق' : 'Handbooks & PDFs' }}</a>
+        @endif
         <a href="#accreditation" class="ed-subnav-link">{{ $isAr ? 'الاعتماد الأكاديمي' : 'Accreditations' }}</a>
         <a href="#faqs" class="ed-subnav-link">{{ $isAr ? 'الأسئلة الشائعة' : 'FAQs' }}</a>
     </div>
@@ -79,18 +85,20 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                @if(!empty($leadership['image']))
+                @if(!empty($leadership['name_en']) || !empty($leadership['name_ar']))
                     <div class="p-4 p-md-5 rounded-4 border" style="background: var(--ed-ivory); border-top: 4px solid var(--pub-accent) !important;" data-pub-reveal>
                         <div class="row g-4 align-items-center">
-                            <div class="col-sm-4">
-                                <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
-                                    <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}" loading="lazy">
+                            @if(!empty($leadership['image']) && is_file(public_path($leadership['image'])))
+                                <div class="col-sm-4">
+                                    <div class="ed-photo-frame" style="aspect-ratio: 4/5;">
+                                        <img src="{{ asset($leadership['image']) }}" alt="{{ $isAr ? ($leadership['name_ar'] ?? $leadership['name_en']) : ($leadership['name_en'] ?? $leadership['name_ar']) }}" loading="lazy">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-8">
+                            @endif
+                            <div class="{{ !empty($leadership['image']) && is_file(public_path($leadership['image'])) ? 'col-sm-8' : 'col-12' }}">
                                 <div class="ed-kicker mb-2">{{ $isAr ? 'كلمة عمادة الكلية' : 'Dean’s Welcome Note' }}</div>
-                                <h3 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $isAr ? $leadership['name_ar'] : $leadership['name_en'] }}</h3>
-                                <p class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $isAr ? $leadership['role_ar'] : $leadership['role_en'] }}</p>
+                                <h3 class="h4 fw-bold mb-1" style="color: var(--ed-ink);">{{ $isAr ? ($leadership['name_ar'] ?? $leadership['name_en']) : ($leadership['name_en'] ?? $leadership['name_ar']) }}</h3>
+                                <p class="small fw-semibold mb-2" style="color: var(--ed-gold);">{{ $isAr ? ($leadership['role_ar'] ?? '') : ($leadership['role_en'] ?? '') }}</p>
                                 @if(!empty($leadership['welcome_en']) || !empty($leadership['welcome_ar']))
                                     <p class="small mb-0" style="color: var(--ed-muted); line-height: 1.75;">
                                         {{ $isAr ? ($leadership['welcome_ar'] ?? $leadership['welcome_en']) : ($leadership['welcome_en'] ?? $leadership['welcome_ar']) }}
@@ -204,6 +212,75 @@
                         @endif
                     </div>
                 </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- Academic Fields of Study (Explicitly Distinguished From Organizational Departments) --}}
+@if(!empty($fieldsOfStudy))
+<section id="fields-of-study" class="ed-section bg-white border-bottom">
+    <div class="container-ed" data-pub-reveal>
+        <div class="ed-kicker mb-2">{{ $isAr ? 'المجالات والتخصصات العلمية' : 'Academic Study Areas' }}</div>
+        <h2 class="ed-h2 mb-3">{{ $isAr ? 'مجالات الدراسة داخل الكلية' : 'Core Fields of Study' }}</h2>
+        <p class="ed-body-copy mb-4">
+            {{ $isAr ? 'تمثل هذه المجالات المحاور العلمية التي يغطيها البرنامج الدراسي (وهي مجالات دراسية وليست درجات بكالوريوس مستقلة).' : 'Core disciplinary areas covered within the faculty’s curriculum (academic study fields, distinct from standalone degree awards).' }}
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach($fieldsOfStudy as $fs)
+                <span class="badge rounded-pill px-4 py-2 fw-semibold" style="background: var(--ed-ivory); color: var(--ed-ink); border: 1px solid var(--ed-line); font-size: 0.9rem;">
+                    {{ $isAr ? ($fs['ar'] ?? $fs['en']) : ($fs['en'] ?? $fs['ar']) }}
+                </span>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- Official Faculty Handbooks, Bylaws & Specifications --}}
+@if(!empty($facultyDocuments))
+<section id="documents" class="ed-section ed-section-ivory border-bottom">
+    <div class="container-ed" data-pub-reveal>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <div class="ed-kicker mb-2">{{ $isAr ? 'الوثائق الرسمية واللوائح' : 'Official Handbooks & Bylaws' }}</div>
+                <h2 class="ed-h2 mb-0">{{ $isAr ? 'الأدلة الدراسية والخطط واللوائح (PDF)' : 'Student Handbooks, Plans & Specifications' }}</h2>
+            </div>
+            <span class="badge rounded-pill px-3 py-2" style="background: var(--ed-ink); color: #FFF;">{{ count($facultyDocuments) }} {{ $isAr ? 'وثيقة رسمية' : 'Official Document(s)' }}</span>
+        </div>
+        <div class="row g-3">
+            @foreach(array_slice($facultyDocuments, 0, 12) as $doc)
+                <div class="col-md-6 col-lg-4">
+                    <a href="{{ $doc['url'] }}" target="_blank" rel="noopener noreferrer"
+                       class="p-3 bg-white rounded-3 border d-flex align-items-center justify-content-between gap-3 text-decoration-none h-100"
+                       style="color: var(--ed-ink); border-inline-start: 3px solid var(--pub-accent) !important;">
+                        <div class="min-w-0">
+                            <div class="fw-bold small text-truncate">{{ $isAr ? ($doc['label_ar'] ?? $doc['label_en']) : ($doc['label_en'] ?? $doc['label_ar']) }}</div>
+                            <div class="small font-monospace text-truncate" style="color: var(--ed-muted); font-size: 0.74rem;">{{ $doc['filename'] ?? 'PDF' }}</div>
+                        </div>
+                        <span class="badge rounded-pill flex-shrink-0" style="background: var(--ed-ink); color: #FFF;">PDF &nearr;</span>
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- Student Activities & Clubs --}}
+@if(!empty($studentActivities))
+<section class="ed-section bg-white border-bottom">
+    <div class="container-ed" data-pub-reveal>
+        <div class="ed-kicker mb-2">{{ $isAr ? 'الحياة الجامعية والأنشطة' : 'Student Life & Initiatives' }}</div>
+        <h2 class="h3 fw-bold mb-4" style="color: var(--ed-ink);">{{ $isAr ? 'الأنشطة الطلابية والمسابقات' : 'Student Activities, Models & Competitions' }}</h2>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach($studentActivities as $act)
+                <a href="{{ $act['url'] ?: '#' }}" @if(!empty($act['url'])) target="_blank" rel="noopener noreferrer" @endif
+                   class="badge rounded-pill px-4 py-2 text-decoration-none fw-semibold"
+                   style="background: var(--ed-ivory); color: var(--ed-ink); border: 1px solid var(--ed-line); font-size: 0.88rem;">
+                    {{ $isAr ? ($act['ar'] ?? $act['en']) : ($act['en'] ?? $act['ar']) }} @if(!empty($act['url'])) &nearr; @endif
+                </a>
             @endforeach
         </div>
     </div>

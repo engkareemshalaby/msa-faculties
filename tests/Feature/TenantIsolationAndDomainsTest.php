@@ -199,7 +199,7 @@ class TenantIsolationAndDomainsTest extends TestCase
         $this->get('/faculty/cs/about')
             ->assertOk()
             ->assertSee('images/faculties/official/cs-cert-naqaae.webp', false)
-            ->assertSee('images/faculties/official/cs-leadership.webp', false);
+            ->assertSee('images/faculties/official/cs-dean-ali-bastawissy.webp', false);
 
         $this->get('/faculty/physical-therapy/about')
             ->assertOk()

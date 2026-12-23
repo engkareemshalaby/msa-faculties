@@ -49,8 +49,8 @@
                 <div class="p-4 rounded-4 text-white" style="background-color: var(--ed-ink); border-top: 4px solid var(--pub-accent);">
                     <div class="row g-3 text-center mb-3">
                         <div class="col-6 border-end border-secondary-subtle">
-                            <div class="h2 fw-bold mb-0" style="color: var(--pub-accent);">{{ $program->duration_years ?: 4 }}</div>
-                            <div class="small text-white-50">{{ $isAr ? 'سنوات الدراسة' : 'Nominal Years' }}</div>
+                            <div class="h2 fw-bold mb-0" style="color: var(--pub-accent);">{{ $program->duration_years ?: ($program->import_metadata['minimum_years_raw'] ?? '—') }}</div>
+                            <div class="small text-white-50">{{ $isAr ? 'سنوات الدراسة' : 'Years' }}</div>
                         </div>
                         <div class="col-6">
                             <div class="h2 fw-bold mb-0 text-white">{{ $program->credit_hours ?: '—' }}</div>

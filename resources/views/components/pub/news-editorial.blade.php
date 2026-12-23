@@ -80,10 +80,11 @@
                     <div class="small fw-bold text-uppercase mb-3" style="letter-spacing:0.12em; color: var(--ed-muted);">{{ $isAr ? 'الفعاليات القادمة' : 'Upcoming Events' }}</div>
                     <div class="d-flex flex-column gap-3">
                         @foreach($events->take(2) as $event)
+                            @php($evDate = $event->starts_at ?? $event->published_at)
                             <a href="{{ $faculty->publicUrl('events/'.$event->slug_en) }}" class="d-flex align-items-start gap-3 text-decoration-none" style="color: var(--ed-ink);">
-                                <div class="text-center px-3 py-2 rounded-3 flex-shrink-0" style="background-color: var(--ed-ivory); border-top: 3px solid var(--pub-accent); min-width: 62px;">
-                                    <div class="h5 fw-bold mb-0 lh-1">{{ $event->starts_at?->format('d') }}</div>
-                                    <div class="small text-uppercase fw-semibold text-muted" style="font-size:0.68rem;">{{ $event->starts_at?->format('M') }}</div>
+                                <div class="text-center px-3 py-2 rounded-3 flex-shrink-0" style="background-color: var(--ed-ivory); border-top: 3px solid var(--pub-accent); min-width: 66px;">
+                                    <div class="h5 fw-bold mb-0 lh-1">{{ $evDate?->format('d') ?? '—' }}</div>
+                                    <div class="small text-uppercase fw-semibold text-muted" style="font-size:0.68rem;">{{ $evDate?->format('M') ?? '' }}</div>
                                 </div>
                                 <div class="min-w-0">
                                     <div class="fw-bold small mb-1">{{ $event->translated('title') }}</div>
