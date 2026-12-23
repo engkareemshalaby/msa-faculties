@@ -280,6 +280,16 @@ html[dir="rtl"] .ed-hero-bg-scrim {
     overflow-x: clip;
 }
 
+.ed-hero.ed-section-ink {
+    background-color: var(--ed-ink);
+    color: #FFFFFF;
+    border-bottom-color: var(--pub-accent);
+}
+
+.ed-hero.ed-section-ink .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.45);
+}
+
 .ed-hero-pattern-architectural_grid {
     background-image:
         linear-gradient(to right, rgba(6, 43, 75, 0.04) 1px, transparent 1px),

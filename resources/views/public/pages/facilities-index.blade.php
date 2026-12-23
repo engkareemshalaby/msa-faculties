@@ -34,8 +34,19 @@
         </nav>
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6">
-                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'البنية المعملية التطبيقية' : 'Applied Campus Infrastructure' }}</div>
-                <h1 class="ed-display text-white mb-3">{{ $isAr ? 'المعامل المتخصصة واستوديوهات التصميم' : 'Laboratories, Studios & Prototyping Spaces' }}</h1>
+                <div class="ed-kicker ed-kicker-light mb-3">{{ $isAr ? 'البنية التطبيقية والمرافق' : 'Applied Campus Infrastructure' }}</div>
+                @php
+                    $facHeading = match ($faculty->slug) {
+                        'dentistry' => $isAr ? 'مستشفى طب الأسنان والعيادات ووحدات التشخيص' : 'Dental Hospital, Clinics & Diagnostic Units',
+                        'physical-therapy' => $isAr ? 'مراكز التأهيل ومعامل الميكانيكا الحيوية' : 'Rehabilitation Centers & Biomechanics Labs',
+                        'pharmacy', 'biotechnology', 'nutrition' => $isAr ? 'المعامل البحثية والعلمية المتخصصة' : 'Specialized Scientific & Research Laboratories',
+                        'mass-communication' => $isAr ? 'استوديوهات البث التلفزيوني والراديو والإنتاج' : 'Broadcast Studios, Radio & Production Spaces',
+                        'languages' => $isAr ? 'كابينات الترجمة الفورية ومعامل الصوتيات' : 'Interpretation Booths & Linguistics Labs',
+                        'management' => $isAr ? 'قاعات محاكاة الأعمال والتداول المالي' : 'Financial Trading Labs & Executive Spaces',
+                        default => $isAr ? 'المعامل المتخصصة واستوديوهات التصميم' : 'Laboratories, Studios & Prototyping Spaces',
+                    };
+                @endphp
+                <h1 class="ed-display text-white mb-3">{{ $facHeading }}</h1>
                 <p class="ed-lead mb-0">
                     {{ $isAr ? 'بيئة عملية مجهزة بأحدث أجهزة القياس والمحاكاة والبرمجيات الهندسية والعلمية لدعم التجارب الدراسية ومشروعات التخرج.' : 'Purpose-built laboratories, computing workstations, and studio environments supporting curriculum experiments and student prototypes.' }}
                 </p>
